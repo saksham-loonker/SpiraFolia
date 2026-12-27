@@ -1,0 +1,8 @@
+8320 ours right 97.38 within one 99.60 covered 80.65; same wrap, 30 to 100: 99.52 (44077); same wrap, 100 to 300: 98.93 (176254); same wrap, 300 to 1000: 97.89 (727497); next wrap, below 100: 99.36 (16643); two or three wraps, below 150: 99.00 (12437);
+8320 sw right 96.29 within one 99.60 covered 80.80; same wrap, 30 to 100: 99.50 (44946); same wrap, 100 to 300: 99.35 (180823); same wrap, 300 to 1000: 98.52 (753099); next wrap, below 100: 98.91 (17051); two or three wraps, below 150: 98.47 (12604);
+8320 swj right 96.23 within one 99.58 covered 80.80; same wrap, 30 to 100: 99.36 (44946); same wrap, 100 to 300: 99.21 (180823); same wrap, 300 to 1000: 98.31 (753099); next wrap, below 100: 98.46 (17051); two or three wraps, below 150: 97.44 (12604);
+peak GB 4.590496
+9984 ours right 90.31 within one 99.16 covered 73.19; same wrap, 30 to 100: 98.40 (43053); same wrap, 100 to 300: 96.66 (191541); same wrap, 300 to 1000: 94.97 (640017); next wrap, below 100: 97.42 (13623); two or three wraps, below 150: 93.45 (9510);
+9984 sw right 89.41 within one 99.67 covered 74.35; same wrap, 30 to 100: 97.51 (43147); same wrap, 100 to 300: 96.09 (191092); same wrap, 300 to 1000: 94.16 (642281); next wrap, below 100: 97.30 (13954); two or three wraps, below 150: 92.87 (9895);
+9984 swj right 88.45 within one 99.58 covered 74.35; same wrap, 30 to 100: 96.23 (43147); same wrap, 100 to 300: 94.89 (191092); same wrap, 300 to 1000: 92.24 (642281); next wrap, below 100: 93.78 (13954); two or three wraps, below 150: 85.91 (9895);
+peak GB 4.706084
