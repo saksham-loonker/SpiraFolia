@@ -215,8 +215,8 @@ class Joint:
             p = s.patches(k)
             first[k] = n
             n += len(p['cnt'])
-            C.append(p['C'])
-            cnt.append(p['cnt'].astype(np.float64))
+            C.append(p['C'].astype(np.float32))
+            cnt.append(p['cnt'].astype(np.float32))
             node.append(s.at[k] + s.group[k])
         for k in s.ks:
             r = s.relations(k)
@@ -262,12 +262,16 @@ class Joint:
             x = r.solve(x)
             ok &= r.optimal
             p = r
+        else:
+            q = c = None
         o = detach.options(os.environ.get('FOLIATION_DETACH'))
         if o:
+            phi = p.phi
+            del p, q, c  # the memory of the first problems is needed for the second one
             strip, info = s.detached(x, o)
             f = np.where(strip, 0.0, f)  # otherwise the weights of the settled problem
             r = s.problem(a, b, f[e[2]] * f[e[3]])
-            r.phi = p.phi
+            r.phi = phi
             y = r.solve(x)
             ok &= r.optimal
             if log:

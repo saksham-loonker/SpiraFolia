@@ -1,0 +1,46 @@
+points scored 222139, wrong share 0.0632
+
+smax=8000: {'sheets': 127480, 'small': 4917, 'between_two_walls': 2466, 'strips': 1281, 'points_in_strips': 1281555, 'points': 334362153}
+  patches in strips 41081 (0.383% of points)
+  on a strip:          wrong 0.0360 of 116 points
+  within 20 voxels:    wrong 0.2572 of 412 points
+  within 60, outside:  wrong 0.1384 of 2011 points
+  within 60, inside:   wrong 0.3164 of 1988 points
+  further than 60:     wrong 0.0584 of 218024 points
+  share of all wrong points within 20 voxels of a strip: 0.0138, of right ones: 0.0027
+
+smax=30000: {'sheets': 127480, 'small': 5228, 'between_two_walls': 2746, 'strips': 1361, 'points_in_strips': 3051889, 'points': 334362153}
+  patches in strips 89976 (0.913% of points)
+  on a strip:          wrong 0.3090 of 161 points
+  within 20 voxels:    wrong 0.2670 of 595 points
+  within 60, outside:  wrong 0.1128 of 2518 points
+  within 60, inside:   wrong 0.2510 of 2323 points
+  further than 60:     wrong 0.0583 of 217137 points
+  share of all wrong points within 20 voxels of a strip: 0.0223, of right ones: 0.0041
+
+smax=100000: {'sheets': 127480, 'small': 5391, 'between_two_walls': 2900, 'strips': 1183, 'points_in_strips': 4648765, 'points': 334362153}
+  patches in strips 121063 (1.390% of points)
+  on a strip:          wrong 0.3090 of 161 points
+  within 20 voxels:    wrong 0.2649 of 599 points
+  within 60, outside:  wrong 0.1150 of 2517 points
+  within 60, inside:   wrong 0.2035 of 2719 points
+  further than 60:     wrong 0.0585 of 216742 points
+  share of all wrong points within 20 voxels of a strip: 0.0223, of right ones: 0.0042
+
+smax=30000,far=2: {'sheets': 127480, 'small': 5228, 'between_two_walls': 2746, 'strips': 1668, 'points_in_strips': 3666983, 'points': 334362153}
+  patches in strips 109873 (1.097% of points)
+  on a strip:          wrong 0.3090 of 161 points
+  within 20 voxels:    wrong 0.2649 of 599 points
+  within 60, outside:  wrong 0.1063 of 2757 points
+  within 60, inside:   wrong 0.2276 of 2506 points
+  further than 60:     wrong 0.0585 of 216715 points
+  share of all wrong points within 20 voxels of a strip: 0.0223, of right ones: 0.0042
+
+smax=30000,open: {'sheets': 127480, 'small': 5228, 'between_two_walls': 2746, 'strips': 2216, 'points_in_strips': 2935512, 'points': 334362153}
+  patches in strips 89182 (0.878% of points)
+  on a strip:          wrong 0.3027 of 172 points
+  within 20 voxels:    wrong 0.2440 of 749 points
+  within 60, outside:  wrong 0.0808 of 4483 points
+  within 60, inside:   wrong 0.2285 of 2616 points
+  further than 60:     wrong 0.0588 of 214868 points
+  share of all wrong points within 20 voxels of a strip: 0.0223, of right ones: 0.0047
