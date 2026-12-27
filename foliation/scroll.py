@@ -14,7 +14,7 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
-from . import fibres, field, graph, io, mesh, pipeline
+from . import fibres, field, graph, io, margin, mesh, pipeline
 from .solve import SCALE, Problem, cascade
 
 REACH, SIZES = 24.0, (96, 48, 24, 16)  # largest gap to bridge and group sizes, in voxels
@@ -227,6 +227,8 @@ class Joint:
             r.phi = p.phi
             x = r.solve(x)
             ok &= r.optimal
+            p = r
+        s.final = p  # the problem that x solves, with the flow of its last cut
         return x, bool(ok)
 
 
@@ -526,6 +528,9 @@ class Scroll:
                     v.any() and has[k + step].__setitem__(r[e][v], True)
         pitch = float(np.median(np.concatenate(D))) if sum(map(len, D)) else 10.0
         use = ~loose[q] & (size >= min_points)
+        margins = {}
+        if os.environ.get('FOLIATION_MARGIN'):  # the only place the option is read; no number changes
+            margins = s.margins(J, x, q, size)
         x = x - x[use].min() if use.any() else x
         for k in range(s.n):
             g = J.at[k] + J.group[k]
@@ -539,7 +544,26 @@ class Scroll:
                 optimal=ok,
                 pitch=pitch,
                 points=me,
+                **{n: v[q[g]].astype(np.float32) for n, v in margins.items()},
             )
+
+    def margins(s, J, x, q, size):
+        """What it would cost if a sheet of at least 2000 ridge points moved by one wrap, against the largest sheet and against all
+        other large ones (margin.py), in units of weight; nan for smaller sheets. Also keeps the final problem, problem.npz."""
+        t = time.time()
+        p = J.final
+        M = margin.Margins(p, x)
+        s.save(
+            'problem.npz',
+            **{n: getattr(p, n) for n in ('i', 'j', 'd', 'lo', 'hi', 'phi')},
+            x=x,
+            sheet=q,
+            cnt=J.cnt,
+            **{f'node{k}': J.at[k] + J.group[k] for k in J.group},
+        )
+        a, r = margin.sheet_margins(M, q, size, workers=s.workers)
+        s.log(f'margins of {int(np.isfinite(r).sum())} large sheets in {time.time() - t:.0f} s')
+        return dict(margin=a, margin_rest=r)
 
     # 4. winding field and level sets of every slab, thinned to one vertex per cell and turn
     def surface(s, k, h=8 / 3, cell=8, halo=64, spread=2.7):
