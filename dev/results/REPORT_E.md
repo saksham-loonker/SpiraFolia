@@ -15,7 +15,7 @@ Wrong = a point of a hand-made segment on papyrus whose number differs from that
 | 8320 | smax 8000 | 1281 | 0.383 % | 0.26 (412) | 0.063 | 1.4 % / 0.3 % |
 | 8320 | smax 30000 | 1361 | 0.913 % | 0.27 (595) | | 2.2 % / 0.4 % |
 
-So the strips do lie where numbers are wrong (2.5 to 4 times the overall rate), but they hold only 1.4 to 5 % of all wrong points (for the widest setting smax 100000: 5.0 % at 9984): there is little to repair, and about as many of the points right next to a strip are right as wrong.
+So the strips do lie where numbers are wrong (2.5 to 4 times the overall rate), but they hold only 1.4 to 5 % of all wrong points (for the widest setting smax 100000: 5.0 % at 9984): there is little to repair, and even next to a strip most points (58 to 74 %) are right.
 
 ## 2. Solves (first slab, `--slabs 1`) and the three-slab check
 Baseline = same patches, relations, fibres; method = only the second solve changed. The scoring draw is the one `dev/run.py` makes; with other draws of the tiles the baseline at 9984 gives exact 0.8667, 0.8983, 0.8960 (draws 1 to 3, same patches), i.e. a spread of about 3 points from the draw alone.
