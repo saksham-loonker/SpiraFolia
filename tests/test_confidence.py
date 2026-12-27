@@ -44,6 +44,17 @@ def test_confidence_changes_nothing_and_covers_every_piece(tmp_path):
         g = tifffile.imread(os.path.join(o, p['name'], 'x.tif'))
         cf = tifffile.imread(os.path.join(o, p['name'], 'confidence.tif'))
         assert cf.shape == g.shape and (cf[g > 0] >= 0).all() and (cf[g <= 0] == -1).all()
+    z = np.load(os.path.join(o, 'confidence_parts.npz'))
+    names = [str(n) for n in z['names']]
+    for p in d['pieces']:  # the published confidence is the margin per ridge point of the piece
+        i = names.index(p['name'])
+        assert np.isclose(p['margin'], z['piece_margin'][i]) and np.isclose(
+            p['confidence'], p['margin'] / max(z['piece_points'][i], 1)
+        )
+        part = tifffile.imread(os.path.join(o, p['name'], 'part.tif'))
+        cf = tifffile.imread(os.path.join(o, p['name'], 'confidence.tif'))
+        own = (part < 0) & (cf >= 0)
+        assert np.allclose(cf[own], p['confidence'], rtol=1e-5)
     big = max(d['pieces'], key=lambda p: p['area_vox2'])
     assert big['confidence'] > 0  # a whole turn of a clean spiral cannot slip for free
     from foliation import pcl

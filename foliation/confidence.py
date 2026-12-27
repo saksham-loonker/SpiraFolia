@@ -11,10 +11,16 @@ the residual graph of the optimum (exact: margin.py proves and tests it):
   part margin    for every part of a piece that lies on one sheet (patches joined by satisfied contacts) and has at least
                  150 ridge points: the same with the part in place of the piece, so that a part can be weaker than its piece.
 
-Written into SURFACES: confidence.tif in every piece (float32, per vertex: the part margin of the patch nearest to the vertex
-on the same turn, or the piece margin where that part is smaller; -1 where the grid has no vertex) and, in turns.json,
-`confidence` per piece (its piece margin). A margin of 0 means another labelling is exactly as good: that piece or part
-could as well sit one wrap off. foliation-pcl copies the values into relative_windings.json."""
+The published confidence is the margin per ridge point of the set that would move (the density): margins grow with the size
+of a piece, and on the hand-made segments of Scroll 1 the raw margin did not tell right points from wrong ones (area under
+the curve 0.46 to 0.49), while the density did (0.67 to 0.73 at z 8320 and 9984; a test written down before it was run at
+z 8320; dev/protocol_log.md).
+
+Written into SURFACES: confidence.tif in every piece (float32, per vertex: the density of the part of the patch nearest to
+the vertex on the same turn, or of the piece where that part is smaller; -1 where the grid has no vertex), part.tif (int32,
+the part of each vertex, -1 for none), confidence_parts.npz (every margin and size), and, in turns.json, per piece
+`confidence` (its density) and `margin` (its raw margin). A margin of 0 means another labelling is exactly as good: that
+piece or part could as well sit one wrap off. foliation-pcl copies the values into relative_windings.json."""
 
 import argparse
 import glob
@@ -165,8 +171,16 @@ def run(work, folder, centre, workers=3, log=print, margins=True):
     by = {r['name']: r for r in rows['pieces']}
     import tifffile
 
-    np.savez(os.path.join(folder, 'confidence_parts.npz'), names=np.array([p[0] for p in P]), piece_margin=pm,
-             piece_points=pp, part_key=parts, part_points=pts, part_margin=sm, sheets=int(q.max()) + 1)
+    np.savez(
+        os.path.join(folder, 'confidence_parts.npz'),
+        names=np.array([p[0] for p in P]),
+        piece_margin=pm,
+        piece_points=pp,
+        part_key=parts,
+        part_points=pts,
+        part_margin=sm,
+        sheets=int(q.max()) + 1,
+    )
     for idx, (name, _, g, okg, d) in enumerate(P):
         c = np.full(okg.shape, -1.0, np.float32)
         part = np.full(okg.shape, -1, np.int32)
@@ -175,19 +189,22 @@ def run(work, folder, centre, workers=3, log=print, margins=True):
             k = np.minimum(k, len(parts) - 1)
             hit = (parts[k] == idx * (int(q.max()) + 1) + q[vert_node[idx]]) & (pts[k] >= SMALL)
             part[okg] = np.where(hit, k, -1)
-            v = np.where(hit, sm[k], np.nan)
-            c[okg] = np.where(np.isfinite(v), v, pm[idx])
+            v = np.where(hit, sm[k] / np.maximum(pts[k], 1), np.nan)
+            c[okg] = np.where(np.isfinite(v), v, pm[idx] / max(pp[idx], 1))
         tifffile.imwrite(os.path.join(d, 'part.tif'), part, compression='zlib')
         if not margins:
             continue
         tifffile.imwrite(os.path.join(d, 'confidence.tif'), c, compression='zlib')
         if name in by:
-            by[name]['confidence'] = None if not np.isfinite(pm[idx]) else float(pm[idx])
+            ok = np.isfinite(pm[idx])
+            by[name]['confidence'] = float(pm[idx] / max(pp[idx], 1)) if ok else None
+            by[name]['margin'] = float(pm[idx]) if ok else None
             by[name].setdefault('unverified', not name.endswith('_0'))  # pieces after the largest of their turn
     rows['confidence'] = dict(
-        unit='weight of one firm contact',
-        piece='least extra energy if the piece moved by one wrap against all other written pieces (foliation.confidence)',
+        unit='weight of one firm contact per ridge point',
+        piece='least extra energy if the piece moved by one wrap against all other written pieces (margin, exact), divided by its ridge points',
         vertex='confidence.tif: the same for the part of the piece on the sheet under the vertex, or the whole piece where that part is small',
+        tested='higher confidence, more points right on the hand-made segments of Scroll 1: area under the curve 0.73 / 0.67 per vertex at z 8320 / 9984',
         unverified='not the largest piece of its turn; on the hand-made segments of Scroll 1 at z 8320 and 9984 such pieces were right '
         'at 92.5% and 68.1% of their points, the largest pieces at 97.4% and 90.5%',
     )
