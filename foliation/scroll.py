@@ -15,7 +15,7 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 from . import fibres, field, graph, io, mesh, pipeline
-from .solve import SCALE, Problem, cascade
+from .solve import SCALE, Problem, cascade, narrow
 
 REACH, SIZES = 24.0, (96, 48, 24, 16)  # largest gap to bridge and group sizes, in voxels
 SECOND = 0.2  # weight of stacking relations of patches that only the second prediction has
@@ -99,7 +99,7 @@ class Block:
 def merge(n, i, j, d, w):
     """Sum parallel relations between groups. The last column says which side of the kink `w` is steep on."""
     k = i != j
-    i, j, d, w = i[k], j[k], d[k], w[k]
+    i, j, d, w = i[k].astype(np.int64), j[k].astype(np.int64), d[k], w[k]
     f = i > j
     key = ((np.where(f, j, i) * n + np.where(f, i, j)) * 8 + np.where(f, -d, d) + 3) * 2 + ~f
     u, inv = np.unique(key, return_inverse=True)
@@ -138,7 +138,7 @@ class Joint:
             C.append(np.stack([np.bincount(q, p['C'][:, x] * c, n) / w for x in range(3)], 1))
             cnt.append(w)
             s.at[k] = s.n
-            s.group[k] = q
+            s.group[k] = q.astype(np.int32)
             s.n += n
         for k in ks:
             r = relations(k)
@@ -169,7 +169,17 @@ class Joint:
                 )
                 C.append(r['C'])
                 cnt.append(np.zeros(len(r['C'])))
-        s.cont, s.stack = (tuple(np.concatenate(v) for v in zip(*(r[e] for r in R if len(r) > e))) for e in (0, 1))
+        def join(e):  # column by column, the parts freed as they are joined
+            cols = [list(v) for v in zip(*(r[e] for r in R if len(r) > e))]
+            for r in R:
+                if len(r) > e:
+                    r[e] = None
+            out = []
+            while cols:
+                out.append(np.concatenate(cols.pop(0)))
+            return tuple(out)
+
+        s.cont, s.stack = join(0), join(1)
         s.C, s.cnt = np.concatenate(C), np.concatenate(cnt)
 
     def nodes(s, k, r, e):
@@ -185,17 +195,29 @@ class Joint:
     def problem(s, a, b, f=1.0):
         i, j, d, _, w = s.cont
         si, sj, sd, up, sw = s.stack
-        lo, hi = np.where(up, a, b) * sw * f, np.where(up, b, a) * sw * f
-        q = lambda *v: np.rint(SCALE * np.concatenate(v)).astype(np.int64)
         pi, pj, pd = s.pins
         pw = np.full(len(pi), PIN)
+        pd = narrow(pd, np.int16)
+
+        def slopes(steep_up, flat):  # SCALE times the weights of continuity, stacking and pins, in as small a type as fits
+            st = np.where(up, steep_up, flat) * sw * f
+            parts = w, st, pw
+            t = np.int32 if all(not len(v) or SCALE * float(v.max()) < 2**31 - 1 for v in parts) else np.int64
+            out, at = np.empty(sum(map(len, parts)), t), 0
+            for v in parts:
+                for k in range(0, len(v), 1 << 22):
+                    q = v[k : k + (1 << 22)].astype(np.float64)
+                    out[at : at + len(q)] = np.rint(SCALE * q)
+                    at += len(q)
+            return out
+
         return Problem.raw(
             s.n,
-            np.r_[i, si, pi].astype(np.int64),
-            np.r_[j, sj, pj].astype(np.int64),
-            np.r_[d, sd, pd].astype(np.int64),
-            q(w, lo, pw),
-            q(w, hi, pw),
+            np.concatenate([i, si, pi], dtype=np.int32),
+            np.concatenate([j, sj, pj], dtype=np.int32),
+            np.concatenate([d, sd, pd], dtype=np.int16 if pd.dtype == np.int16 else np.int64),
+            slopes(a, b),
+            slopes(b, a),
         )
 
     def sheets(s, x):
@@ -210,7 +232,7 @@ class Joint:
         p = s.problem(a, b)
         x = None
         i, j, d, _, w = s.cont
-        e = [v.astype(np.int64) for v in (i, j, *s.stack[:2])]
+        e = i, j, *s.stack[:2]
         for z in ((384, 192, 96), (192, 96)):
             q = cascade(s.C, e[0], e[1], w, d, e[2], e[3], z)
             n = int(q.max()) + 1
@@ -218,13 +240,17 @@ class Joint:
             if log:
                 log(f'groups up to {z[0]} voxels: {n} nodes, {len(c.i)} relations')
             x = c.solve(None if x is None else np.rint(np.bincount(q, x, n) / np.bincount(q, minlength=n)))[q]
+            del c, q
         x = p.solve(x)
         ok = p.optimal
         if settle:
             q = s.sheets(x)
             f = np.minimum(np.bincount(q, s.cnt)[q] / settle, 1.0)
+            phi = p.phi
+            del p  # one full problem in memory at a time
             r = s.problem(a, b, f[e[2]] * f[e[3]])
-            r.phi = p.phi
+            r.phi = phi
+            del phi
             x = r.solve(x)
             ok &= r.optimal
         return x, bool(ok)

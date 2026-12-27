@@ -1,6 +1,9 @@
 """Minimum s-t cut by push-relabel, first phase only (enough for the cut, not the flow).
 
 Unary terms are stored as excess (source arcs) and tcap (sink arcs), so the network has no explicit terminals.
+
+Arc numbers and node numbers are int32 and capacities keep the type they are given in: int32 where the two capacities of
+every relation add up to less than 2^31, which bounds every residual capacity. Excess and flow are int64.
 """
 
 import numpy as np
@@ -19,9 +22,9 @@ def _build(m, i, j, cf, cr):
         ptr[v + 1] += ptr[v]
     pos = ptr[:-1].copy()
     to = np.empty(2 * n, np.int32)
-    rc = np.empty(2 * n, np.int64)
+    rc = np.empty(2 * n, cf.dtype)
     rev = np.empty(2 * n, np.int32)
-    at = np.empty(n, np.int64)
+    at = np.empty(n, np.int32)
     for k in range(n):
         a, b = pos[i[k]], pos[j[k]]
         if i[k] == j[k]:
@@ -131,13 +134,27 @@ def _run(m, ptr, to, rc, rev, ex, tcap):
     return flow, d, rounds
 
 
-def mincut(m, i, j, cf, cr, un):
-    """min over y in {0,1}^m of  sum un*y + sum cf (1-y_i) y_j + cr y_i (1-y_j).
+def network(m, i, j, cf, cr):
+    """The arcs of the cut: CSR pointers, heads, residual capacities, reverse arcs and the forward arc of every relation."""
+    assert len(i) < 2**30 and m < 2**31 - 1 and cf.dtype == cr.dtype
+    return _build(m, i, j, cf, cr)
 
-    Returns the y mask, the best value (<= 0) and what is left of cf after the flow."""
-    ptr, to, rc, rev, at = _build(m, i.astype(np.int64), j.astype(np.int64), cf.astype(np.int64), cr.astype(np.int64))
+
+def cut(m, net, un):
+    """Run the flow on a network (its residual capacities are changed). Returns the y mask and the best value."""
+    ptr, to, rc, rev, _ = net
     ex = np.maximum(un, 0).astype(np.int64)
     tcap = np.maximum(-un, 0).astype(np.int64)
     neg = int(tcap.sum())
     flow, d, _ = _run(m, ptr, to, rc, rev, ex, tcap)
-    return d <= m, int(flow) - neg, rc[at]
+    return d <= m, int(flow) - neg
+
+
+def mincut(m, i, j, cf, cr, un):
+    """min over y in {0,1}^m of  sum un*y + sum cf (1-y_i) y_j + cr y_i (1-y_j).
+
+    Returns the y mask, the best value (<= 0) and what is left of cf after the flow."""
+    t = np.int32 if not len(cf) or int(np.max(cf)) + int(np.max(cr)) < 2**31 else np.int64
+    net = network(m, i.astype(np.int32), j.astype(np.int32), cf.astype(t), cr.astype(t))
+    y, val = cut(m, net, un)
+    return y, val, net[2][net[4]]
