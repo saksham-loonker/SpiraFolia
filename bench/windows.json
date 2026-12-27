@@ -1,0 +1,208 @@
+{
+ "size": 512,
+ "note": "zyx origins in the volume named for each scroll; ranked by traced area. tuning: looked at while designing. validation: scored only with settings already fixed.",
+ "volumes": {
+  "PHerc0139": {
+   "id": "20250728140407",
+   "scan": "9.362um-1.2m-113keV"
+  },
+  "PHerc0500P2": {
+   "id": "20250820143440",
+   "scan": "9.362um-1.2m-113keV"
+  },
+  "PHerc1447": {
+   "id": "20250521151220",
+   "scan": "8.640um-1.2m-116keV"
+  },
+  "PHerc0814": {
+   "id": "20250804134230",
+   "scan": "9.362um-1.2m-113keV"
+  }
+ },
+ "windows": {
+  "PHerc0139_0": {
+   "role": "tuning",
+   "origin": [
+    3584,
+    3584,
+    1536
+   ]
+  },
+  "PHerc0139_1": {
+   "role": "tuning",
+   "origin": [
+    6656,
+    3328,
+    1792
+   ]
+  },
+  "PHerc0139_2": {
+   "role": "tuning",
+   "origin": [
+    6912,
+    4352,
+    2816
+   ]
+  },
+  "PHerc0814_0": {
+   "role": "tuning",
+   "origin": [
+    2816,
+    2304,
+    2048
+   ]
+  },
+  "PHerc0814_1": {
+   "role": "tuning",
+   "origin": [
+    1792,
+    2304,
+    2816
+   ]
+  },
+  "PHerc0814_2": {
+   "role": "tuning",
+   "origin": [
+    3584,
+    3072,
+    1536
+   ]
+  },
+  "PHerc0500P2_0": {
+   "role": "tuning",
+   "origin": [
+    5120,
+    1536,
+    1792
+   ]
+  },
+  "PHerc0500P2_1": {
+   "role": "tuning",
+   "origin": [
+    3328,
+    1536,
+    1792
+   ]
+  },
+  "PHerc0500P2_2": {
+   "role": "tuning",
+   "origin": [
+    5888,
+    1792,
+    2816
+   ]
+  },
+  "PHerc1447_1": {
+   "role": "tuning",
+   "origin": [
+    11776,
+    3072,
+    4864
+   ]
+  },
+  "PHerc1447_2": {
+   "role": "tuning",
+   "origin": [
+    13056,
+    2816,
+    5120
+   ]
+  },
+  "PHerc1447_3": {
+   "role": "tuning",
+   "origin": [
+    13056,
+    2560,
+    2560
+   ]
+  },
+  "PHerc0139_3": {
+   "role": "validation",
+   "origin": [
+    4864,
+    3840,
+    1792
+   ]
+  },
+  "PHerc0139_4": {
+   "role": "validation",
+   "origin": [
+    3328,
+    2304,
+    2304
+   ]
+  },
+  "PHerc0139_5": {
+   "role": "validation",
+   "origin": [
+    5888,
+    2560,
+    2560
+   ]
+  },
+  "PHerc0139_6": {
+   "role": "validation",
+   "origin": [
+    7424,
+    2560,
+    2560
+   ]
+  },
+  "PHerc0814_3": {
+   "role": "validation",
+   "origin": [
+    2560,
+    3328,
+    3328
+   ]
+  },
+  "PHerc0814_4": {
+   "role": "validation",
+   "origin": [
+    4352,
+    2816,
+    3328
+   ]
+  },
+  "PHerc0814_5": {
+   "role": "validation",
+   "origin": [
+    3328,
+    3840,
+    2560
+   ]
+  },
+  "PHerc0814_6": {
+   "role": "validation",
+   "origin": [
+    1536,
+    2560,
+    1536
+   ]
+  },
+  "PHerc0500P2_3": {
+   "role": "validation",
+   "origin": [
+    2048,
+    1280,
+    1536
+   ]
+  },
+  "PHerc0500P2_4": {
+   "role": "validation",
+   "origin": [
+    4352,
+    1536,
+    768
+   ]
+  },
+  "PHerc1447_4": {
+   "role": "validation",
+   "origin": [
+    12288,
+    2560,
+    3840
+   ]
+  }
+ }
+}
