@@ -42,6 +42,31 @@ def scores(s, folder):
     return r
 
 
+def link_patches(s, source):
+    """Validate all inputs before linking any cached slab."""
+    with open(os.path.join(source, 'region.json')) as f:
+        previous = json.load(f)
+    with open(s.file('region.json')) as f:
+        current = json.load(f)
+    for region in (previous, current):
+        region.pop('hand', None)  # winding is assigned after extraction
+    if previous != current:
+        raise ValueError('Patch source has different inputs or region bounds')
+    links = []
+    for k in range(s.n):
+        name = f'patches{k:03d}.npz'
+        src, dst = os.path.abspath(os.path.join(source, name)), s.file(name)
+        if not os.path.isfile(src):
+            raise FileNotFoundError(src)
+        if os.path.lexists(dst):
+            if not os.path.samefile(src, dst):
+                raise ValueError(f'Conflicting cached patches: {dst}')
+        else:
+            links.append((src, dst))
+    for src, dst in links:
+        os.symlink(src, dst)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('height', type=int, choices=BOX)
@@ -71,9 +96,7 @@ def main():
         workers=a.workers,
     )
     if a.patches:
-        for k in range(s.n):
-            f = s.file(f'patches{k:03d}.npz')
-            os.path.exists(f) or os.symlink(os.path.abspath(f'{a.patches}/patches{k:03d}.npz'), f)
+        link_patches(s, a.patches)
     s.extract()
     if a.first:
         return
@@ -83,7 +106,7 @@ def main():
     s.solve()
     r = dict(height=a.height, slabs=a.slabs, optimal=bool(s.load('layers', 0)['optimal']), **scores(s, folder))
     r['seconds_this_time'] = round(time.time() - t0)
-    r['peak_gb'] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 1)
+    r['peak_gb'] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1e9 if sys.platform == 'darwin' else 1e6), 1)
     os.makedirs(f'{HERE}/results', exist_ok=True)
     with open(f'{HERE}/results/{a.name or os.path.basename(os.path.abspath(a.work))}.json', 'w') as f:
         json.dump(r, f, indent=1)

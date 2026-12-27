@@ -486,7 +486,8 @@ class Scroll:
         return node[i[e]], node[j[e]], d[e]
 
     def solve(s, a=1.0, b=0.05, settle=8000, min_points=150):
-        me = b''.join(v.tobytes() for q in s.points for v in q)
+        settings = json.dumps([float(a), float(b), int(settle), int(min_points)]).encode()
+        me = settings + b''.join(v.tobytes() for q in s.points for v in q)
         me = hashlib.sha256(me + (str(s.load('fibres', 0)['of']).encode() if s.threads else b'')).hexdigest()
         if (
             not s.missing('layers')

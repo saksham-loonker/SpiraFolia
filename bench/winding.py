@@ -199,12 +199,20 @@ def segments(folder, s, solved, fitted):
         out[h] = dict(
             winds=round(float(np.ptp(V)), 2), solver=score(W, V, g, near, g), fit=score(F, V, g, near & had, g)
         )
-    n = np.array([v['solver']['points'] for v in out.values()])
-    r = {
-        w: {k: float(sum(n * [v[w][k] for v in out.values()]) / n.sum()) for k in ('exact', 'within_one')}
-        for w in ('solver', 'fit')
-    }
-    return dict(points=int(n.sum()), **r, each=out)
+    return aggregate_segments(out)
+
+
+def aggregate_segments(out):
+    """Weight each result by its own coverage, excluding segments without observations."""
+    result = {}
+    for method in ('solver', 'fit'):
+        rows = [v[method] for v in out.values() if v[method]['points']]
+        total = sum(v['points'] for v in rows)
+        result[method] = {
+            k: sum(v['points'] * v[k] for v in rows) / total if total else None
+            for k in ('exact', 'within_one')
+        }
+    return dict(points=sum(v['solver']['points'] for v in out.values()), **result, each=out)
 
 
 class Solved:

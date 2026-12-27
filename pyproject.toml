@@ -15,8 +15,8 @@ dependencies = ["numpy", "scipy>=1.12", "numba", "zarr>=2.18,<3", "fsspec", "aio
 test = ["pytest", "connected-components-3d", "edt"]
 
 [project.urls]
-Repository = "https://github.com/saksham-loonker/VesuviusMesh"
-Issues = "https://github.com/saksham-loonker/VesuviusMesh/issues"
+Repository = "https://github.com/saksham-loonker/SpiraFolia"
+Issues = "https://github.com/saksham-loonker/SpiraFolia/issues"
 
 [project.scripts]
 foliation = "foliation.cli:main"

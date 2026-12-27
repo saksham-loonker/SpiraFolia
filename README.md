@@ -1,6 +1,6 @@
-# VesuviusMesh
+# SpiraFolia
 
-VesuviusMesh reconstructs individual turns of a rolled papyrus scroll from a 3D surface prediction. Its Python package, `foliation`, assigns a wrap number to each patch and exports flattened surfaces in tifxyz format. A turn can contain several disconnected pieces.
+SpiraFolia reconstructs individual turns of a rolled papyrus scroll from a 3D surface prediction. Its Python package, `foliation`, assigns a wrap number to each patch and exports flattened surfaces in tifxyz format. A turn can contain several disconnected pieces.
 
 The minimum-cut solver certifies the optimum of the wrap-numbering objective. Geometric accuracy is measured separately against reference traces and hand-labelled points. The [results](#results) include comparisons with turncount and sheetwalk. See [related work](#related-work-and-what-is-new-here) for the methods behind each approach.
 
@@ -61,6 +61,8 @@ Region of test 1: z 3072 to 7936, 4864 × 2816 × 3712 voxels at 9.36 µm, the w
 ### 2. Scroll 1 (PHercParis4) at heights never used to choose settings
 
 The whole cross-section at 9.6 µm. For each height, the region and the scoring rule were written down before anything was run there, and each version was scored once. References: hand-made segments (one offset per segment, `bench/winding.py`); the team's hand-placed winding points; and pairs of points on the segments where the papyrus is clearly visible (`bench/papyrus.py`). "Team's fit" is generation 19 of the team's human-guided whole-scroll fit, scored the same way.
+
+**Scoring correction.** The archived 0.5.0 JSON files weight both segment averages by the solver’s point counts. The current scorer weights each method by its own scored points. Recomputing the fit from the archived segment counts leaves the two held-out exact scores unchanged at the precision shown. The fit is evaluated only where both methods have coverage. The solver uses all its covered points.
 
 **z 13824 to 14592** (768 × 5568 × 5504 voxels, 25 segments, 1.87 million points):
 
@@ -264,8 +266,8 @@ With the axis given, the numbers become winding numbers: following a sheet once 
 Use Python 3.10 or later. These commands create an isolated environment on Linux or macOS. On Windows, activate it with `.venv\Scripts\Activate.ps1` in PowerShell.
 
 ```bash
-git clone https://github.com/saksham-loonker/VesuviusMesh.git
-cd VesuviusMesh
+git clone https://github.com/saksham-loonker/SpiraFolia.git
+cd SpiraFolia
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .

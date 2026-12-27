@@ -171,3 +171,14 @@ def test_a_triangle_between_two_wraps_does_not_close_a_turn_into_a_ring(tmp_path
     s.save('surface001.npz', **d)
     got = s.wrap(n, fill=30.0, min_area=1500.0)
     assert all(np.array_equal(u, v) for u, v in zip(ref, got))
+
+
+def test_changed_threshold_invalidates_cached_layers(tmp_path):
+    path, a, c = tall(tmp_path)
+    s = make(path, a, c, tmp_path / 'work', hand=-1)
+    s.extract()
+    s.relations()
+    s.solve(min_points=1)
+    assert any(s.load('layers', k)['use'].any() for k in range(s.n))
+    s.solve(min_points=10**9)
+    assert not any(s.load('layers', k)['use'].any() for k in range(s.n))
