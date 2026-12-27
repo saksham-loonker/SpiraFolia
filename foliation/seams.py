@@ -24,6 +24,7 @@ DEFAULTS = dict(
     size=20000,  # ridge points of a large sheet
     link=2.0,  # stacking weight between two large sheets that makes them neighbours
     seams=300,  # most sheet pairs tried per round
+    cap=3000.0,  # largest margin (in stacking weights) that still counts as a weak seam
     pairs=20,  # stacked pairs that must cross a seam
     agree=0.6,  # share of them that must round to the same shift
     off=0.3,  # largest distance of the median from that shift
@@ -107,18 +108,22 @@ class Cuts:
         return S, s.p.energy(s.x + S) - s.E
 
 
-def pool(o, S, x, pairs, unit):
+def pool(o, S, x, pairs, unit, diag=None):
     """The shift of S against the rest that the density across the seam asks for, or None."""
     i, j, sc, sw, val = pairs
     a, b = S[i], S[j]
     k = np.nonzero((a != b) & np.isfinite(val))[0]
     if len(k) < o['pairs']:
+        if diag is not None:
+            diag.append((len(k), np.nan, np.nan, np.nan))
         return None
     e = (val[k] / unit - (x[j[k]] - x[i[k]] - sc[k])) * np.where(b[k], 1.0, -1.0)
     med = float(np.median(e))
     shift = int(np.rint(med))
     share = float((np.rint(e) == shift).mean())
     spread = float(np.percentile(e, 75) - np.percentile(e, 25))
+    if diag is not None:
+        diag.append((len(k), med, share, float(sw[k].sum())))
     if share < o['agree'] or abs(med - shift) > o['off'] or abs(shift) > 2:
         return None
     w = o['beta'] * float(sw[k].sum()) * max(2 * share - 1, 0)
@@ -135,7 +140,7 @@ def neighbours(o, J, x, q, size):
     key = np.minimum(a[k], b[k]).astype(np.int64) * n + np.maximum(a[k], b[k])
     u, inv = np.unique(key, return_inverse=True)
     W = np.bincount(inv, w[k], len(u))
-    od = np.argsort(-W, kind='stable')
+    od = np.argsort(W, kind='stable')  # weakest contact first
     od = od[W[od] >= o['link']][: o['seams']]
     return [(int(u[v] // n), int(u[v] % n)) for v in od], int(big.sum())
 
@@ -164,16 +169,21 @@ def refine(s, J, p, x, o, log):
         q = J.sheets(x)
         size = np.bincount(q, J.cnt)
         todo, nbig = neighbours(o, J, x, q, size)
+        cross = np.nonzero((q[pairs[0]] != q[pairs[1]]) & (x[pairs[1]] - x[pairs[0]] - pairs[2] == 1))[0]  # only these can cross a seam between two sheets
+        sub = tuple(v[cross] for v in pairs)
         order = np.lexsort((-J.cnt, q))  # the heaviest node of every sheet
         head = order[np.r_[True, q[order][1:] != q[order][:-1]]]
-        margins, found, changed = [], {}, 0
+        margins, found, changed, diag = [], {}, 0, []
         for a, b in todo:
             A, B = q == a, q == b
             u, v = head[a], head[b]
             for up, held, sign in ((A, B, -1), (B, A, 1)):  # raising A lowers x_B - x_A
+                t1 = time.time()
                 S, m = cuts.margin(up, held)
                 margins.append(m / SCALE)
-                r = pool(o, S, x, pairs, unit)
+                if len(margins) <= 4:
+                    log(f'  cut {len(margins)}: {time.time() - t1:.1f} s, {int(S.sum())} nodes, cost {m / SCALE:.1f}')
+                r = pool(o, S, x, sub, unit, diag) if m / SCALE < o['cap'] else None
                 if r is None or (r[0] == 0 and not o['keep']):
                     continue
                 d = int(x[v] - x[u] + sign * r[0])
@@ -191,6 +201,11 @@ def refine(s, J, p, x, o, log):
         )
         for d, w, r, m in sorted(shifts, key=lambda f: -f[1])[:10]:
             log(f'  shift {r[0]:+d} weight {w:.0f} margin {m:.1f} pairs {r[2]} agree {r[3]:.2f} median {r[5]:+.2f}')
+        if diag:
+            d = np.array(diag)
+            log(f'  pooled {len(d)} weak seams: crossing pairs quartiles {np.nanpercentile(d[:, 0], (25, 50, 75)).tolist()}, with enough pairs {int(np.isfinite(d[:, 1]).sum())}, median shift (rounded) counts {dict(zip(*np.unique(np.rint(d[np.isfinite(d[:, 1]), 1]), return_counts=True)))}, agreement quartiles {np.nanpercentile(d[:, 2], (25, 50, 75)).round(2).tolist() if np.isfinite(d[:, 2]).any() else []}')
+        for r in sorted((r for r in diag if np.isfinite(r[1]) and abs(np.rint(r[1])) >= 1), key=lambda r: -r[2])[:12]:
+            log(f'  candidate: pairs {r[0]} median {r[1]:+.2f} agree {r[2]:.2f} crossing weight {r[3]:.0f}')
         if not found:
             break
         t0 = time.time()
