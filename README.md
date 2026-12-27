@@ -12,9 +12,10 @@ foliation is one of several programs that number wraps with minimum cuts, and it
 
 *The crossing horizontal and vertical papyrus fibres are visible across the strip. No ink is claimed here.*
 
-- **PHerc0139:** in the comparison of written surfaces against the scroll team's traces, foliation is right on 91.4% of the covered points and covers 74.8%. sheetwalk gets 88.8% and 67.7%, turncount (run here, unmodified) 61.6% and 65.8% (result 1).
-- **Scroll 1, two heights never used to choose settings:** ahead of the team's human-guided fit on hand-made segments at z 13824 (88.7% against 83.0% exact). At z 15232 the fit is marginally ahead on them (92.9% against 92.7%), and foliation is ahead on hand-placed points (95.1% against 84.2%) (result 2).
-- **Scroll 1 against published surfaces:** at both unseen heights sheetwalk's surfaces are better than foliation's (97.9% against 95.1% of the covered points right at z 15232). foliation gets more of all points right than turncount, because it covers more (result 3).
+- **PHerc0139, head to head:** of the written surfaces of three programs, scored against the scroll team's traces under one rule, foliation 0.5.0 has the most points right: 91.5% of the points it covers, and it covers 74.8%. sheetwalk gets 88.8% and 67.7%; turncount, run here unmodified, 61.6% and 65.8% (result 1). [Download the 0.5.0 surfaces](https://github.com/saksham-loonker/VesuviusMesh/releases/tag/v0.5.0): 120 turns, 46 mm tall, the whole cross-section.
+- **Ahead of the team's human-guided fit on the team's hand-placed winding points, at all four heights of Scroll 1:** "n wraps apart" steps right 95.1% against 84.2% at z 15232 and 100% against 95.0% at z 13824 (the two heights never used to choose settings), 91.2% against 80.1% and 96.4% against 88.1% at z 9984 and z 8320. On the hand-made segments it is ahead at z 13824 (88.7% against 83.0% exact), and the fit is marginally ahead at z 15232 (92.9% against 92.7%) (result 2).
+- **Real use:** the team's own reader loads the surfaces unchanged, and `foliation-pcl` turns them into winding constraints for the team's spiral fit that its ingest takes with 0 problems; 91.6% (PHerc0139) and 97.0% to 99.0% (Scroll 1, unseen heights) of neighbouring constraint pairs have the right wrap difference ([Real use](#real-use-the-outputs-go-straight-into-the-teams-own-tools)).
+- **Not ahead everywhere:** on Scroll 1, sheetwalk's published surfaces are better than foliation's at both unseen heights (97.9% against 95.1% of covered points right at z 15232). foliation gets more of all points right than turncount, because it covers more (result 3).
 - 4 CPU cores, 16 GB of memory, no GPU, no training. Input: zarr / OME-Zarr (local, `https://`, `s3://`), `.npy`, `.tif`. Output: tifxyz, optional OBJ.
 
 ## Results
@@ -25,12 +26,13 @@ Region of test 1: z 3072 to 7936, 4864 × 2816 × 3712 voxels at 9.36 µm, the w
 
 | program | covered | right, of covered | at most one off | right, of all points |
 |---|---|---|---|---|
-| **foliation** (0.3.0 run of test 1) | **74.8%** | **91.4%** | **99.3%** | **68.4%** |
+| **foliation 0.5.0** ([download](https://github.com/saksham-loonker/VesuviusMesh/releases/tag/v0.5.0)) | **74.8%** | **91.5%** | **99.3%** | **68.4%** |
+| foliation 0.3.0, the earlier run of test 1 | 74.8% | 91.4% | 99.3% | 68.4% |
 | [sheetwalk](https://github.com/musicowololo-source/sheetwalk) 1.1.0, its published PHerc0139 surfaces | 67.7% | 88.8% | 99.1% | 60.1% |
 | [turncount](https://github.com/YKZidan/turncount), unmodified, run here on this region | 65.8% | 61.6% | 98.9% | 40.5% |
 | turncount, its published PHerc0139 surfaces | 65.2% | 59.1% | 98.7% | 38.6% |
 
-- The foliation surfaces are those of the 0.3.0 run of test 1. They were not written again with this version. The numbering of 0.5.0 on the same region scores the same as 0.3.0 against all 8.3 million traced points: 90.43% exact and 99.13% at most one off, against 90.4% and 99.2%.
+- The 0.5.0 surfaces were written with the frozen version from its regression solve of this region: 450 pieces of 120 turns, 2,173 cm² of surface, in 68 minutes at a peak of 7.7 GB. They score 91.45% against 91.40% for the 0.3.0 surfaces. The numbering of 0.5.0 scores 90.43% exact and 99.13% at most one off against all 8.3 million traced points, against 90.4% and 99.2% for 0.3.0. The [release](https://github.com/saksham-loonker/VesuviusMesh/releases/tag/v0.5.0) holds the surfaces, `turns.json` and the spiral-fit constraints made from them.
 - turncount was installed in its own environment at commit `2d9e18d` and run with `turncount run PHerc0139 --z0 3072 --z1 7936`: 19 minutes on 4 cores while other jobs ran. It wrote its surfaces. Its last step, the constraints for the spiral fit, ended with the message "array of sample points is empty". Its published surfaces (slices 1200 to 8400) score within 2.5 points of the run.
 - turncount's errors are almost all ±1 and depend on height. In the lower group of wraps, one offset fits the bottom 11 slabs and another the top 8. With one offset per slab and group it gets 68.4%. Its own tables measure other things (pairs of turns, and only the answers it marks as sure), so this says nothing about those tables.
 - sheetwalk works on another scan of PHerc0139. Its surfaces were moved to this scan with the matrix that sheetwalk publishes for it.
@@ -88,6 +90,35 @@ At the development heights, where settings were chosen, the change from 0.4.0 to
 At z 8320, 0.4.0 and 0.5.0 give the same numbers on the segments and the points, to every printed digit. Numbers in brackets are steps.
 
 The only change in the numbering from 0.4.0 to 0.5.0 is how the sides of a patch are decided (see How it works). In 0.4.0 the outward side was passed from patch to patch with more weight than the axis had, so one false contact at a sharp fold could turn a whole processing block inside out: in the first slab of z 9984, 4.4% of the patches faced the wrong way, against 0.08% at z 8320.
+
+### Real use: the outputs go straight into the team's own tools
+
+Both checks were run here with the team's own code from [villa](https://github.com/ScrollPrize/villa), built from source; `dev/realuse.sh` repeats them.
+
+**Surfaces.** foliation writes tifxyz as [villa's format description](https://github.com/ScrollPrize/villa/blob/main/lasagna/tifxyz_format.md) asks: float32 `x.tif`, `y.tif`, `z.tif`, invalid points at −1, and `meta.json` with `format`, `scale` as the reciprocal of the 20-voxel step, `uuid`, `type` and `bbox`. The team's C++ reader `vc_reader` read all 1,126 surfaces of Scroll 1 z 13824 and z 15232 and of the 0.5.0 set of PHerc0139 test 1 back point for point, with the same valid points as the raw files and none different. I did not open them in the VC3D window itself, which needs a desktop.
+
+**Windings as constraints for the team's spiral fit.** `foliation-pcl` turns the written surfaces into the point-collection files (`vc_pointcollections_json_version` 1) that the [spiral fit](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting) ingests, the same kind as the team's hand-made `relative_windings.json`. Every 64 slices it casts 32 rays per turn from the axis and puts a point where each surface crosses a ray, with the surface's winding as `wind_a`. A ray is cut where its winding steps backwards, or by more than one, so that no collection claims a step that the surfaces contradict. The team's `vc_object_ingest`, the first step of the fit's README, ingested the surfaces and the collections with 0 problems, and the store's own detector (`vc_object_links --link-pcl-surfaces`) linked almost every point to a surface:
+
+| | surfaces | collections | points | points linked to a surface |
+|---|---|---|---|---|
+| PHerc0139 test 1 | 450 | 11,664 | 165,433 | 165,253 |
+| Scroll 1 z 13824 | 337 | 4,377 | 41,683 | 41,628 |
+| Scroll 1 z 15232 | 339 | 3,886 | 38,609 | 38,544 |
+
+How right are these constraints? `bench/pcl.py` checks every pair of neighbouring points of a collection where both lie on the same hand-made segment of Scroll 1 (a segment point within 8 voxels, and within 3 along its normal), or near the same group of traces of PHerc0139 (a trace point within 8 voxels). The pair is right if the reference puts the same number of wraps between them:
+
+| | pairs | checked against the reference | right | at most one off |
+|---|---|---|---|---|
+| PHerc0139 test 1 | 153,769 | 54,280 | 91.6% | 99.35% |
+| Scroll 1 z 8320 (development) | 34,881 | 4,616 | 97.2% | 99.98% |
+| Scroll 1 z 9984 (development) | 32,032 | 3,356 | 93.1% | 99.8% |
+| Scroll 1 z 13824 (unseen) | 37,306 | 4,686 | 97.0% | 99.96% |
+| Scroll 1 z 15232 (unseen) | 34,723 | 6,104 | 99.0% | 99.97% |
+
+- The cut at steps of more than one was chosen from these checks. Steps over a missing sheet were right only 49 to 74% of the time (69.8% and 73.8% at the development heights), and steps of one 93 to 99%. I saw this first at z 15232 and then confirmed it at the development heights. `--max-step` sets the limit.
+- A unit test on a synthetic spiral found one fault in the first export: a ray lying exactly on the cut met each sheet twice. Such points are now merged. The scores above are from after the fix; it changed none of them by more than 0.02 points.
+- The first export also wrote same-winding collections, one point on each piece of a turn written in several pieces. They are left out now, because they were wrong: the 6 pairs that could be checked were all one off, and of the 8 turns of PHerc0139 with a point of more than one piece on the traces, 5 have pieces on different traced wraps. The surface scores of results 1 and 3 already count these pieces as they are.
+- I did not run the fit itself. It needs the team's full inputs (lasagna predictions, fibres and tracks), Python 3.14 and torch, and it is built for CUDA. turncount also writes constraints for the spiral fit; its run here stopped at that step (result 1).
 
 ### 3. Scroll 1 against the published surfaces of turncount and sheetwalk
 
@@ -248,6 +279,14 @@ Render a surface from the CT (the image at the top of this page):
 foliation-render turns13824/w094_0 https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr turn94.png --level 2
 ```
 
+Constraints for the team's spiral fit from the written surfaces (see Real use); `--hand -1` for PHerc0139:
+
+```bash
+foliation-pcl turns13824 pcl13824 --umbilicus umbilicus.json --hand 1
+```
+
+`pcl13824/relative_windings.json` goes to the fit's ingest like the team's hand-made file: `vc_object_ingest --db store.vcobj --author NAME --derive-uuids NAMESPACE --volume-uuid VOLUME --scale-factor 1 --surface turns13824 --point-collections pcl13824/relative_windings.json`.
+
 Every tifxyz folder also holds `support.tif`: high where the prediction supports the surface, 0 where it was bridged. Useful options: `--fill` (largest hole to close), `--step` (grid spacing), `--min-area`, `--workers`, `--points` (VC3D point collections as part of the solve), `--fibres`, `--second`, `--hand`. The axis file in `bench/` is the published umbilicus of PHerc0139 (`20260102150214-umbilicus-20260826112529.json`), moved to the 9 µm scan with the published transform.
 
 ```python
@@ -258,7 +297,7 @@ sheets = pipeline.sheets(v.read, v.shape)
 grid, support, distortion = mesh.surface(sheets, 0)
 ```
 
-**Speed** on 4 CPU cores. Scroll 1, one region of 768 slices of the whole cross-section: about 21 minutes to extract the patches, 22 to 43 minutes from patches to certified numbers with fibres (z 13824 and z 9984, peak 6.9 and 9.3 GB), and 34 minutes to write all 337 surface pieces of 148 turns at z 13824 (peak 12.4 GB). PHerc0139, 19 slabs: about 2.5 hours from prediction to written turns, peak about 4 GB without fibres.
+**Speed** on 4 CPU cores. Scroll 1, one region of 768 slices of the whole cross-section: about 21 minutes to extract the patches, 22 to 43 minutes from patches to certified numbers with fibres (z 13824 and z 9984, peak 6.9 and 9.3 GB), and 34 minutes to write all 337 surface pieces of 148 turns at z 13824 (peak 12.4 GB). PHerc0139, 19 slabs: about 2.5 hours from prediction to written turns with 0.3.0, peak about 4 GB without fibres. With 0.5.0, 24 minutes from extracted patches to certified numbers, and 68 minutes to recompute the relations and write all 450 pieces, peak 7.7 GB.
 
 ## Limits
 
@@ -266,7 +305,7 @@ grid, support, distortion = mesh.surface(sheets, 0)
 - **Accuracy depends on the region.** On Scroll 1, between 78% (z 9984) and 92% (z 8320) of the points of the hand-made segments get exactly the right number.
 - **Numbers can slip in damaged stretches**, and everything beyond a slip is off by one. At most one off is 96 to 99.3% on Scroll 1 and 99.2% on PHerc0139.
 - **Holes.** Bridged parts are interpolation; `support.tif` marks them. In 512³ windows, 54% of 5,244 sampled places where a traced sheet crosses a hole in the prediction were bridged by the right sheet within 3 voxels.
-- **Not a full scroll yet.** 46 mm of PHerc0139 is the tallest region run so far.
+- **Not a full scroll yet.** 46 mm of PHerc0139 is the tallest region run so far. The whole scroll is about 196 mm (82 slabs of 256 slices). I expect its joint solve not to fit in 16 GB of memory, since 19 slabs already peak at 7.7 GB, but I have not tried it.
 - It can only connect what the prediction shows; it does not look at the CT itself.
 - The confidence measure of method A (below) is on its branch, not in the program.
 
@@ -292,13 +331,23 @@ Written surfaces of any of the three programs, as in results 1 and 3 (`NAME=TOOL
 python bench/surfaces.py PHercParis4 data work13824 foliation=foliation:turns13824 sheetwalk=sheetwalk:SHEETWALK_FOLDER turncount=turncount:TURNCOUNT_FOLDER --json scores.json
 ```
 
+Constraints for the spiral fit against the hand-made segments, and the check with the team's own tools (Real use):
+
+```bash
+python bench/pcl.py PHercParis4 data work13824 pcl13824 --json pcl_scores.json
+```
+
+```bash
+bash dev/realuse.sh turns13824 pcl13824 PHercParis4-surface-prediction villa_work
+```
+
 The 512³ windows:
 
 ```bash
 python bench/bench.py traces data && python bench/bench.py window data PHerc0139_3 && python bench/bench.py run data PHerc0139_3
 ```
 
-`bench/windows.json` lists all windows, `bench/results.csv` every window score. `bench/scores_0.5/` holds the score files of results 1 to 4.
+`bench/windows.json` lists all windows, `bench/results.csv` every window score. `bench/scores_0.5/` holds the score files of results 1 to 4 and of the spiral-fit constraints (`pcl_*.json`).
 
 ## Related work, and what is new here
 
@@ -316,6 +365,7 @@ I read the code of lattice-unroll, turncount, sheetwalk and windvote after most 
 - **On Scroll 1, with no human input, it is ahead of the team's human-guided fit** on hand-placed points at both unseen heights, and on hand-made segments at z 13824. At z 15232 the fit is marginally ahead on the segments (result 2). Against the published surfaces of the other programs it is behind sheetwalk at both unseen heights (result 3).
 - **Every patch of the prediction is a node**, not a coarser piece: 50 million patches in 2.4 million groups for 46 mm of PHerc0139, solved slab by slab as one problem, with no windows to join.
 - **Size-aware debris handling** (a second solve weakens the stacking of small sheets in proportion to their size) and **fibre pieces as nodes** of the same exact problem.
+- **The outputs load in the team's own tools**, and the windings go into the spiral fit's ingest as checked constraints (Real use). Writing constraints for the fit is not new in itself: turncount does it too.
 
 The certificate (a failed minimum cut at the optimum) is standard for this class of problem. lattice-unroll, turncount and windvote also solve exactly. The second prediction of 0.5.0 adds nothing measurable (result 4) and is not claimed as an advance.
 
@@ -339,6 +389,8 @@ The scoring tiles of `dev/run.py` are a random draw. Five other draws of the sam
 ## Protocol
 
 **Version 0.5.0.** The side rule was found and set at the development heights z 8320 and 9984. Then the code was frozen and z 13824 run once, with the second prediction switched on. The second prediction was then switched off at all three heights (result 4); nothing else changed. The eight methods above were tried at the development heights only. Afterwards z 15232 was chosen and written down, with its scoring rule, before anything was run there: of the heights at least 256 slices from every height used so far, it has the most hand-placed relative steps. Both versions were scored once there. Afterwards the frozen version's surfaces at z 15232 were written and scored once against the published surfaces of turncount and sheetwalk (result 3).
+
+**After the freeze: outputs only.** No setting of the solve or of the surfaces changed. The 0.5.0 surfaces of PHerc0139 test 1 were written and scored once (result 1). The constraint export `foliation-pcl` and its check `bench/pcl.py` were added afterwards. Two of their rules came from the checks themselves, as described under Real use: the cut at steps of more than one wrap, and dropping the same-winding collections. Every number of the first export is in the protocol log, as well as the final ones.
 
 **turncount and sheetwalk.** turncount was run unmodified, from its own folder and environment, on the region of test 1. Its published surfaces were downloaded as well, and so were sheetwalk's. All three programs are scored by `bench/surfaces.py`, which reads each program's own convention for turn numbers. The convention reader is tested on a synthetic spiral (`tests/test_benchmarks.py`). No setting of foliation was changed after seeing these scores.
 

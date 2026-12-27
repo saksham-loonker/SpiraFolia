@@ -1,0 +1,15 @@
+{
+ "relative_windings": {
+  "pairs": 153769,
+  "pairs_in_region": 153769,
+  "checked": 54280,
+  "right": 0.9163780397936625,
+  "within_one": 0.993515106853353,
+  "checked_by_step": {
+   "1": {
+    "checked": 54280,
+    "right": 0.9163780397936625
+   }
+  }
+ }
+}
