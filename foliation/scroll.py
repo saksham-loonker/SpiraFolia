@@ -14,7 +14,7 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
-from . import fibres, field, graph, io, mesh, pipeline
+from . import detach, fibres, field, graph, io, mesh, pipeline
 from .solve import SCALE, Problem, cascade
 
 REACH, SIZES = 24.0, (96, 48, 24, 16)  # largest gap to bridge and group sizes, in voxels
@@ -117,6 +117,7 @@ class Joint:
     """Slabs `ks` as one problem. Patches that touch firmly inside a coarse cell move together (see solve.cascade)."""
 
     def __init__(s, ks, relations, patches, sizes=SIZES, threads=None):
+        s.ks, s.relations, s.patches = list(ks), relations, patches
         s.at, s.group, C, cnt, R = {}, {}, [], [], []
         s.n = 0
         whole = lambda r, e: (r[e + 'ik'] == 0) & (r[e + 'jk'] == 0)
@@ -205,8 +206,40 @@ class Joint:
             1
         ]
 
+    def detached(s, x, o):
+        """Nodes of sheets that detach.find calls detached layers in the labelling x, and its counts."""
+        q = s.sheets(x)
+        C, cnt, node, stack, cont, first = [], [], [], [], [], {}
+        n = 0
+        for k in s.ks:
+            p = s.patches(k)
+            first[k] = n
+            n += len(p['cnt'])
+            C.append(p['C'])
+            cnt.append(p['cnt'].astype(np.float64))
+            node.append(s.at[k] + s.group[k])
+        for k in s.ks:
+            r = s.relations(k)
+            for out, e, names in ((stack, 's', ('sw', 'sd', 'sc')), (cont, 'c', ('cw', 'cd'))):
+                ends = []
+                for q_ in (e + 'i', e + 'j'):
+                    i, step = r[q_].astype(np.int64), r[q_ + 'k']
+                    o_ = np.full(len(i), -1, np.int64)
+                    for t in (-1, 0, 1):
+                        if k + t in first:
+                            o_[step == t] = first[k + t] + i[step == t]
+                    ends.append(o_)
+                u = (ends[0] >= 0) & (ends[1] >= 0)
+                out.append([v[u] for v in ends] + [r[v][u] for v in names])
+        C, cnt, node = map(np.concatenate, (C, cnt, node))
+        stack, cont = ([np.concatenate(v) for v in zip(*t)] for t in (stack, cont))
+        strip, info = detach.find(C, cnt, q[node], x[node], stack, cont, o)
+        return np.r_[strip, np.zeros(s.n - len(strip), bool)][q], info
+
     def solve(s, a=1.0, b=0.05, settle=8000, log=None):
-        """Coarse to fine, then once more with the stacking of small sheets weakened, as in solve.layers."""
+        """Coarse to fine, then once more with the stacking of small sheets weakened, as in solve.layers.
+
+        With FOLIATION_DETACH set (see detach.options), then once more without the stacking of detached layers."""
         p = s.problem(a, b)
         x = None
         i, j, d, _, w = s.cont
@@ -220,6 +253,7 @@ class Joint:
             x = c.solve(None if x is None else np.rint(np.bincount(q, x, n) / np.bincount(q, minlength=n)))[q]
         x = p.solve(x)
         ok = p.optimal
+        f = np.ones(s.n)
         if settle:
             q = s.sheets(x)
             f = np.minimum(np.bincount(q, s.cnt)[q] / settle, 1.0)
@@ -227,6 +261,18 @@ class Joint:
             r.phi = p.phi
             x = r.solve(x)
             ok &= r.optimal
+            p = r
+        o = detach.options(os.environ.get('FOLIATION_DETACH'))
+        if o:
+            strip, info = s.detached(x, o)
+            f = np.where(strip, 0.0, f)  # otherwise the weights of the settled problem
+            r = s.problem(a, b, f[e[2]] * f[e[3]])
+            r.phi = p.phi
+            y = r.solve(x)
+            ok &= r.optimal
+            if log:
+                log(f'detached layers: {info}, {int((y != x).sum())} of {s.n} nodes changed their number')
+            x = y
         return x, bool(ok)
 
 
