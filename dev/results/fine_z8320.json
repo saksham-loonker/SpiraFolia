@@ -1,0 +1,111 @@
+{
+ "height": 8320,
+ "share_of_segment_points": {
+  "right": 0.7521369614282487,
+  "wrong": 0.05071713826423998,
+  "missing": 0.19714590030751136
+ },
+ "share_of_patches_close": 0.05372222222222222,
+ "places": {
+  "right": {
+   "m7 has no band within 2 voxels": 0.011,
+   "... of those, level 1 has one there": 1.0,
+   "... of those, level 2 has one there": 1.0,
+   "m7 band": 0.989,
+   "level 2 shows 0 in it": 0.012333333333333333,
+   "level 2 shows 1 in it": 0.972,
+   "level 2 shows 2+ in it": 0.004666666666666667,
+   "level 1 shows 2+ where level 2 shows at most 1": 0.0006666666666666666,
+   "the same, gap of 1 voxel and centres 3 apart": 0.0006666666666666666,
+   "level 1 shows 2+ where level 2 shows at most 1, no filtering": 0.0023333333333333335,
+   "places": 3000,
+   "m7 bands 6 voxels or wider": 2,
+   "... of those, level 2 shows 2+": 1.0,
+   "... of those, only level 1 shows 2+": 0.0,
+   "mean bands within 8 voxels, m7": 1.1063333333333334,
+   "mean bands within 8 voxels, level 2": 1.248,
+   "mean bands within 8 voxels, level 1": 1.2036666666666667,
+   "m7 band width, quartiles": [
+    2.75,
+    3.0,
+    3.25
+   ],
+   "recto levels agree": 0.948925925925926
+  },
+  "wrong": {
+   "m7 has no band within 2 voxels": 0.059,
+   "... of those, level 1 has one there": 0.864406779661017,
+   "... of those, level 2 has one there": 0.8926553672316384,
+   "m7 band": 0.941,
+   "level 2 shows 0 in it": 0.029666666666666668,
+   "level 2 shows 1 in it": 0.8603333333333333,
+   "level 2 shows 2+ in it": 0.051,
+   "level 1 shows 2+ where level 2 shows at most 1": 0.006333333333333333,
+   "the same, gap of 1 voxel and centres 3 apart": 0.004666666666666667,
+   "level 1 shows 2+ where level 2 shows at most 1, no filtering": 0.009666666666666667,
+   "places": 3000,
+   "m7 bands 6 voxels or wider": 31,
+   "... of those, level 2 shows 2+": 0.4838709677419355,
+   "... of those, only level 1 shows 2+": 0.03225806451612903,
+   "mean bands within 8 voxels, m7": 1.2766666666666666,
+   "mean bands within 8 voxels, level 2": 1.691,
+   "mean bands within 8 voxels, level 1": 1.6303333333333334,
+   "m7 band width, quartiles": [
+    3.0,
+    3.25,
+    4.0
+   ],
+   "recto levels agree": 0.931522633744856
+  },
+  "missing": {
+   "m7 has no band within 2 voxels": 0.8033333333333333,
+   "... of those, level 1 has one there": 0.4746887966804979,
+   "... of those, level 2 has one there": 0.5456431535269709,
+   "m7 band": 0.19666666666666666,
+   "level 2 shows 0 in it": 0.007,
+   "level 2 shows 1 in it": 0.17966666666666667,
+   "level 2 shows 2+ in it": 0.01,
+   "level 1 shows 2+ where level 2 shows at most 1": 0.0016666666666666668,
+   "the same, gap of 1 voxel and centres 3 apart": 0.0003333333333333333,
+   "level 1 shows 2+ where level 2 shows at most 1, no filtering": 0.002,
+   "places": 3000,
+   "m7 bands 6 voxels or wider": 8,
+   "... of those, level 2 shows 2+": 0.75,
+   "... of those, only level 1 shows 2+": 0.0,
+   "mean bands within 8 voxels, m7": 1.2186666666666666,
+   "mean bands within 8 voxels, level 2": 1.5146666666666666,
+   "mean bands within 8 voxels, level 1": 1.4666666666666666,
+   "m7 band width, quartiles": [
+    3.0,
+    3.25,
+    4.0
+   ],
+   "recto levels agree": 0.9396378600823045
+  },
+  "close": {
+   "m7 has no band within 2 voxels": 0.24933333333333332,
+   "... of those, level 1 has one there": 0.9558823529411765,
+   "... of those, level 2 has one there": 0.9933155080213903,
+   "m7 band": 0.7506666666666667,
+   "level 2 shows 0 in it": 0.04733333333333333,
+   "level 2 shows 1 in it": 0.6426666666666667,
+   "level 2 shows 2+ in it": 0.06066666666666667,
+   "level 1 shows 2+ where level 2 shows at most 1": 0.005333333333333333,
+   "the same, gap of 1 voxel and centres 3 apart": 0.0023333333333333335,
+   "level 1 shows 2+ where level 2 shows at most 1, no filtering": 0.010666666666666666,
+   "places": 3000,
+   "m7 bands 6 voxels or wider": 223,
+   "... of those, level 2 shows 2+": 0.5964125560538116,
+   "... of those, only level 1 shows 2+": 0.02242152466367713,
+   "mean bands within 8 voxels, m7": 1.5333333333333334,
+   "mean bands within 8 voxels, level 2": 1.873,
+   "mean bands within 8 voxels, level 1": 1.837,
+   "m7 band width, quartiles": [
+    2.5,
+    3.25,
+    4.0
+   ],
+   "recto levels agree": 0.9122222222222223
+  }
+ }
+}
