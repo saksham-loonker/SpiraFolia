@@ -548,8 +548,7 @@ class Scroll:
             )
 
     def margins(s, J, x, q, size):
-        """What it would cost if a sheet of at least 2000 ridge points moved by one wrap, against the largest sheet and against all
-        other large ones (margin.py), in units of weight; nan for smaller sheets. Also keeps the final problem, problem.npz."""
+        """What it would cost if a sheet of at least 8000 ridge points moved by one wrap against all other large ones (margin.py), in units of weight; nan for smaller sheets. Also keeps the final problem, problem.npz."""
         t = time.time()
         p = J.final
         M = margin.Margins(p, x)
@@ -561,9 +560,9 @@ class Scroll:
             cnt=J.cnt,
             **{f'node{k}': J.at[k] + J.group[k] for k in J.group},
         )
-        a, r = margin.sheet_margins(M, q, size, workers=s.workers)
+        r = margin.sheet_margins(M, q, size, workers=s.workers)
         s.log(f'margins of {int(np.isfinite(r).sum())} large sheets in {time.time() - t:.0f} s')
-        return dict(margin=a, margin_rest=r)
+        return dict(margin=r)
 
     # 4. winding field and level sets of every slab, thinned to one vertex per cell and turn
     def surface(s, k, h=8 / 3, cell=8, halo=64, spread=2.7):

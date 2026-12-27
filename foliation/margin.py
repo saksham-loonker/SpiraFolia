@@ -48,18 +48,14 @@ class Margins:
 
 
 def _job(k):
-    M, q, big, anchor, rest = _STATE
-    u = np.nonzero(q == k)[0]
+    M, q, rest = _STATE
     others = rest[q[rest] != k]
-    a = M.both(u, anchor) if k != big else np.inf
-    b = M.both(u, others) if len(others) else np.inf
-    return a, b
+    return M.both(np.nonzero(q == k)[0], others) if len(others) else np.inf
 
 
-def sheet_margins(M, q, size, large=2000, workers=4):
-    """Margin of every sheet of at least `large` ridge points against the largest sheet and against all other large sheets.
-
-    q: sheet of every node; size: ridge points of every node's sheet. Returns two arrays over sheets, nan below `large`."""
+def sheet_margins(M, q, size, large=8000, workers=4):
+    """Margin of every sheet of at least `large` ridge points against all other such sheets together: the cost of one wrap
+    of slip between it and the rest of the volume. nan for smaller sheets, which the solve weakens anyway."""
     global _STATE
     from multiprocessing import get_context
 
@@ -67,11 +63,9 @@ def sheet_margins(M, q, size, large=2000, workers=4):
     total = np.zeros(n)
     total[q] = size
     ids = np.nonzero(total >= large)[0]
-    big = int(total.argmax())
-    _STATE = M, q, big, np.nonzero(q == big)[0], np.nonzero(total[q] >= large)[0]
+    _STATE = M, q, np.nonzero(total[q] >= large)[0]
     with get_context('fork').Pool(workers) as pool:  # the residual graph is shared, not copied
         r = pool.map(_job, ids, chunksize=1)
-    anchor, rest = np.full(n, np.nan), np.full(n, np.nan)
-    if r:
-        anchor[ids], rest[ids] = np.array(r).T
-    return anchor, rest
+    out = np.full(n, np.nan)
+    out[ids] = r
+    return out
