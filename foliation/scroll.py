@@ -739,6 +739,7 @@ def _write(a):
             area_vox2=float(W.sum()),
             bridged=float(1 - ok[v].mean()),
             **mesh.distortion(sg, W),
+            unverified=r > 0,  # not the largest piece of its turn: right less often on the hand-made segments
         )
         io.write_tifxyz(os.path.join(out, name), g, step, name, dict(foliation=info))
         import tifffile

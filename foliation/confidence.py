@@ -173,10 +173,13 @@ def run(work, folder, centre, workers=3, log=print):
         tifffile.imwrite(os.path.join(d, 'confidence.tif'), c, compression='zlib')
         if name in by:
             by[name]['confidence'] = None if not np.isfinite(pm[idx]) else float(pm[idx])
+            by[name].setdefault('unverified', not name.endswith('_0'))  # pieces after the largest of their turn
     rows['confidence'] = dict(
         unit='weight of one firm contact',
         piece='least extra energy if the piece moved by one wrap against all other written pieces (foliation.confidence)',
         vertex='confidence.tif: the same for the part of the piece on the sheet under the vertex, or the whole piece where that part is small',
+        unverified='not the largest piece of its turn; on the hand-made segments of Scroll 1 at z 8320 and 9984 such pieces were right '
+        'at 92.5% and 68.1% of their points, the largest pieces at 97.4% and 90.5%',
     )
     json.dump(rows, open(os.path.join(folder, 'turns.json'), 'w'), indent=1)
     say('written')

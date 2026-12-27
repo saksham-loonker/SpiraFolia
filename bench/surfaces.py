@@ -8,6 +8,8 @@ tifxyz surfaces in voxels of the surface prediction. TOOL says how they are numb
   foliation   folders wNNN_R, turn in meta.json, cut where the angle is half a turn
   turncount   folders .._wNNN, turn in meta.json, cut where the angle is 0 (github.com/YKZidan/turncount)
   sheetwalk   folders wNNN, cut where the angle is 0, each running on a little (github.com/musicowololo-source/sheetwalk)
+  voluta      folders PHerc0139_tNNN, turn in meta.json, winding turn + 1 - ((atan2(dy, dx) / 2 pi - 1/4) mod 1) as in its
+              locate.py, that is a cut a quarter turn from foliation's (github.com/AndreasHad04/pherc139-unrolled)
 A folder may be followed by @FILE, a 3 x 4 matrix (z y x, .json) that takes its points to voxels of the prediction.
 
 A reference point counts as covered if a surface passes within 3 voxels, and as right if the nearest one has the right number:
@@ -31,14 +33,14 @@ import winding  # noqa: E402
 from foliation import io, render  # noqa: E402
 from foliation.scroll import Scroll  # noqa: E402
 
-CUT = {'foliation': -0.5, 'turncount': 0.0, 'sheetwalk': 0.0}
+CUT = {'foliation': -0.5, 'turncount': 0.0, 'sheetwalk': 0.0, 'voluta': -0.25}
 wrap = winding.wrap
 
 
 def number(tool, folder, meta):
     if tool == 'foliation':
         return meta['foliation']['turn']
-    return meta['turn'] if tool == 'turncount' else int(re.search(r'w(\d+)$', folder)[1])
+    return meta['turn'] if tool in ('turncount', 'voluta') else int(re.search(r'w(\d+)$', folder)[1])
 
 
 def grids(tool, folder, s, to=None):
