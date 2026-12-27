@@ -4,3 +4,8 @@ __pycache__/
 build/
 /data/
 /out/
+.venv/
+dist/
+.ruff_cache/
+/work*/
+/turns*/

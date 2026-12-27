@@ -1,8 +1,10 @@
-# foliation
+# VesuviusMesh
 
-Turns a surface prediction of a rolled scroll (for example `surface-m7`) into one connected, flattened surface per turn, written as tifxyz. Every small patch of the prediction gets an integer wrap number, and all numbers of a region are solved together, by minimum cuts, to a certified global optimum. False joins, holes and sheet switches are not searched for one by one: a join between two wraps contradicts the stacking around it, and the cheapest consistent numbering cuts it.
+VesuviusMesh reconstructs individual turns of a rolled papyrus scroll from a 3D surface prediction. Its Python package, `foliation`, assigns a wrap number to each patch and exports flattened surfaces in tifxyz format. A turn can contain several disconnected pieces.
 
-foliation is one of several programs that number wraps with minimum cuts, and it was not the first; see [Related work](#related-work-and-what-is-new-here). This page leads with comparisons on the same data under the same scoring rule, including the ones where other programs do better.
+The minimum-cut solver certifies the optimum of the wrap-numbering objective. Geometric accuracy is measured separately against reference traces and hand-labelled points. The [results](#results) include comparisons with turncount and sheetwalk. See [related work](#related-work-and-what-is-new-here) for the methods behind each approach.
+
+[Installation](#installation) · [Usage](#use) · [Surface downloads](#downloads) · [Reproduction](#reproduce) · [Limitations](#limits)
 
 ![Turn 94 of Scroll 1, unrolled](docs/paris4_turn94.jpg)
 
@@ -257,11 +259,30 @@ With the axis given, the numbers become winding numbers: following a sheet once 
 
 **Tall regions.** Patches, relations and surfaces are computed in slabs of 256 slices and kept on disk; only the grouped relations of all slabs are in memory for the one joint solve. There are no per-slab results to stitch.
 
-## Use
+## Installation
+
+Use Python 3.10 or later. These commands create an isolated environment on Linux or macOS. On Windows, activate it with `.venv\Scripts\Activate.ps1` in PowerShell.
 
 ```bash
-pip install .
+git clone https://github.com/saksham-loonker/VesuviusMesh.git
+cd VesuviusMesh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+python -m pip check
+foliation --help
 ```
+
+## Use
+
+| Command | Purpose |
+| --- | --- |
+| `foliation` | Extract sheets from a small region without a scroll axis. |
+| `foliation-scroll` | Process a larger region in slabs and resume from a work directory. |
+| `foliation-render` | Sample a CT volume along a reconstructed surface. |
+| `foliation-pcl` | Export winding constraints for spiral fitting. |
+
+Run the examples from the repository root. Coordinates and sizes follow z, y, x order. Use a separate work directory for each dataset and set of parameters.
 
 A tall piece of a scroll, one surface per turn (the run of test 1). It keeps about 1 GB per slab in `work` and continues there if interrupted:
 
@@ -328,7 +349,8 @@ grid, support, distortion = mesh.surface(sheets, 0)
 ## Reproduce
 
 ```bash
-pip install -e '.[test]' connected-components-3d edt && pytest
+python -m pip install -e '.[test]'
+python -m pytest -q
 ```
 
 Scores of the solve, test 1 and Scroll 1 (references are downloaded into `data`):
@@ -415,6 +437,10 @@ The scoring tiles of `dev/run.py` are a random draw. Five other draws of the sam
 **Correction to version 0.2.0.** That version blamed the solver for one wrap too many between w046 and w047. The error was in my reference. The names say w047 follows w046, but the raw prediction shows more than one further band between the two traces (1.15 on average, against 0.1 to 0.4 between all other neighbours), and w042 and w046 mostly lie on the surfaces of w041 and w045. The reference leaves w041 to w046 out. I noticed this after seeing the results, so check it yourself: the traces and the prediction alone show it. turncount found the same independently.
 
 **Windows.** Twelve were used for tuning. Of the 11 validation windows, four had never been scored by any method before the settings were final: mean F1 there is 0.867 for ScrollFiesta and 0.928 for foliation.
+
+## Development disclosure
+
+AI tools assisted with writing and revising portions of the code, including experimental implementations and tests.
 
 ## Credits
 

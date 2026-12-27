@@ -5,14 +5,18 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "foliation"
 version = "0.5.0"
-description = "Surface prediction to separate, connected sheets by globally optimal layer numbering"
+description = "Reconstruct and flatten papyrus scroll surfaces from 3D predictions using minimum cuts"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
-dependencies = ["numpy", "scipy", "numba", "zarr<3", "fsspec", "aiohttp", "requests", "tifffile", "imagecodecs", "pillow"]
+dependencies = ["numpy", "scipy>=1.12", "numba", "zarr>=2.18,<3", "fsspec", "aiohttp", "requests", "tifffile", "imagecodecs", "pillow"]
 
 [project.optional-dependencies]
-test = ["pytest"]
+test = ["pytest", "connected-components-3d", "edt"]
+
+[project.urls]
+Repository = "https://github.com/saksham-loonker/VesuviusMesh"
+Issues = "https://github.com/saksham-loonker/VesuviusMesh/issues"
 
 [project.scripts]
 foliation = "foliation.cli:main"
