@@ -14,10 +14,11 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
-from . import fibres, field, graph, io, mesh, pipeline
+from . import density, fibres, field, graph, io, mesh, pipeline
 from .solve import SCALE, Problem, cascade
 
 REACH, SIZES = 24.0, (96, 48, 24, 16)  # largest gap to bridge and group sizes, in voxels
+MODE = os.environ.get('H_MODE', 'e')
 SECOND = 0.2  # weight of stacking relations of patches that only the second prediction has
 PIN = 1e5  # weight of a hand-placed point: more than all evidence around it
 
@@ -96,10 +97,11 @@ class Block:
         s.own = (s.slab == k) & ((s.C >= lo) & (s.C < hi))[:, 1:].all(1)
 
 
-def merge(n, i, j, d, w):
+def merge(n, i, j, d, w, *more):
     """Sum parallel relations between groups. The last column says which side of the kink `w` is steep on."""
     k = i != j
     i, j, d, w = i[k], j[k], d[k], w[k]
+    more = [v[k] for v in more]
     f = i > j
     key = ((np.where(f, j, i) * n + np.where(f, i, j)) * 8 + np.where(f, -d, d) + 3) * 2 + ~f
     u, inv = np.unique(key, return_inverse=True)
@@ -110,6 +112,7 @@ def merge(n, i, j, d, w):
         ((u // 2) % 8 - 3).astype(np.int8),
         (u % 2).astype(bool),
         np.bincount(inv, w, len(u)).astype(np.float32),
+        *(np.bincount(inv, v, len(u)).astype(np.float32) for v in more),
     )
 
 
@@ -143,10 +146,14 @@ class Joint:
         for k in ks:
             r = relations(k)
             one = []
-            for e, d, w in (('c', r['cd'].astype(np.int64), r['cw']), ('s', 1 + r['sc'].astype(np.int64), r['sw'])):
+            far, lo, hi = density.prices(r['sn'], MODE) if 'sn' in r else (0, 1.0, 0.05)
+            for e, d, *w in (
+                ('c', r['cd'].astype(np.int64), r['cw']),
+                ('s', 1 + r['sc'].astype(np.int64) + far, r['sw'] * lo, r['sw'] * hi),
+            ):
                 i, j = s.nodes(k, r, e + 'i'), s.nodes(k, r, e + 'j')
                 u = (i >= 0) & (j >= 0)
-                one.append(merge(s.n, i[u], j[u], d[u], w[u]))
+                one.append(merge(s.n, i[u], j[u], d[u], *(v[u] for v in w)))
             R.append(one)
         s.pins = (np.zeros(0, np.int64),) * 3
         if threads:  # the pieces of the fibres follow after the groups of patches
@@ -184,8 +191,9 @@ class Joint:
 
     def problem(s, a, b, f=1.0):
         i, j, d, _, w = s.cont
-        si, sj, sd, up, sw = s.stack
-        lo, hi = np.where(up, a, b) * sw * f, np.where(up, b, a) * sw * f
+        si, sj, sd, up, sw, sb = s.stack
+        sb = sb * (b / 0.05)
+        lo, hi = np.where(up, a * sw, sb) * f, np.where(up, sb, a * sw) * f
         q = lambda *v: np.rint(SCALE * np.concatenate(v)).astype(np.int64)
         pi, pj, pd = s.pins
         pw = np.full(len(pi), PIN)
@@ -243,6 +251,7 @@ class Scroll:
         points=(),
         threads=None,
         second=None,
+        dense=None,
         tile=512,
         slab=256,
         workers=4,
@@ -264,7 +273,7 @@ class Scroll:
         s.log = lambda m: log(f'[{time.time() - t0:7.1f}s] {m}') if log else None
         os.makedirs(work, exist_ok=True)
         s.points = [(P - s.origin, w) for P, w in points]
-        s.threads = threads
+        s.threads, s.dense = threads, dense
         s.second = second and pipeline.Region(second[0], s.origin, s.shape, second[1])  # (path, level)
         me = dict(path=path, origin=[int(v) for v in s.origin], shape=list(s.shape), level=level, slab=slab)
         if second:
@@ -352,6 +361,11 @@ class Scroll:
         parts = []
         m = len(s.load('patches', k)['key'])
         turn, sign = np.zeros(m, np.float32), np.ones(m, np.int8)
+        if s.dense:
+            z = np.array([s.slab * k - REACH - 80, s.slab * (k + 1) + REACH + 80])
+            thick = s.dense.read(
+                np.maximum(s.origin + (z[0], -40, -40), 0), s.origin + (z[1], s.shape[1] + 40, s.shape[2] + 40)
+            )
 
         def cuts(n):
             c = np.linspace(0, n, int(np.ceil(n / block)) + 1)
@@ -377,7 +391,16 @@ class Scroll:
                         's',
                         g.si,
                         g.sj,
-                        dict(sw=g.sw.astype(np.float32), sd=g.sd.astype(np.float32), sc=g.sc.astype(np.int8)),
+                        dict(
+                            sw=g.sw.astype(np.float32),
+                            sd=g.sd.astype(np.float32),
+                            sc=g.sc.astype(np.int8),
+                            **(
+                                dict(sn=s.dense.crossed(thick, b.C[g.si] + s.origin, b.C[g.sj] + s.origin))
+                                if s.dense
+                                else {}
+                            ),
+                        ),
                     ),
                 ):
                     u = np.where(
@@ -391,7 +414,10 @@ class Scroll:
                 sign[b.idx[b.own]] = g.sign[b.own]
                 parts.append(d)
                 del b, g
-        return dict({n: np.concatenate([p[n] for p in parts]) for n in parts[0]}, turn=turn, sign=sign)
+        r = dict({n: np.concatenate([p[n] for p in parts]) for n in parts[0]}, turn=turn, sign=sign)
+        if s.dense:  # most pairs are direct neighbours
+            r['sn'] /= max(float(np.median(r['sn'][r['sn'] > 0])), 1e-6)
+        return r
 
     def direction(s, b=0.05, half=640, least=0.02):
         """The direction of winding which the inner wraps of three slabs contradict less. Further out a turn is long and torn so
@@ -508,7 +534,7 @@ class Scroll:
         s.log(f'solved, certified optimal: {ok}')
         q = J.sheets(x)
         size = np.bincount(q, J.cnt)[q]
-        si, sj, sd, up, w = J.stack
+        si, sj, sd, up, w, _ = J.stack
         t = x[sj] - x[si] - sd
         bad = (w > 0.3) & np.where(up, t < 0, t > 0)
         loose = np.zeros(int(q.max()) + 1, bool)
