@@ -76,3 +76,43 @@ references (marks there, segments here) and different pairs of programs, so it i
 `running`, not run against their code, so take it with care): z 8320 96.23 right of covered (without 96.29), pairs two or three
 wraps 97.44 (98.47); z 9984 88.45 (89.41), 85.91 (92.87). No gain on these references. The corrected number changes between
 neighbouring grid points in 2.5 to 7% of pairs on five surfaces looked at, spread over all angles.
+
+## 2026-12-27 15:42: one fix, ray order: REJECTED
+
+Idea (like sheetwalk's counting along rays, used only as a check, with no reference and no other program's output): along a
+ray from the axis the turn numbers must rise with the radius. `dev/projD/rays.py` keeps the heaviest rising set of crossings
+of the written surfaces and flags the rest; `dev/projD/drop_flagged.py` writes a copy of the surfaces without the flagged
+grid cells (162,984 of 2,373,416 grid points at z 8320, 6.87%; 310,745 of 2,451,966 at z 9984, 12.67%). Scored with
+`bench/surfaces.py`, unchanged (`bash fix.sh` under the shared lock; output `dev/projD/fix_output.txt`; it had finished before
+the machine restarted at about 15:41). Default off: the package and the written surfaces are not changed.
+
+| clear papyrus | right of covered | at most one off | covered | right of all | pairs: same wrap 300 to 1000 | next wrap | two or three wraps |
+|---|---|---|---|---|---|---|---|
+| z 8320 baseline | 97.38 | 99.60 | 80.65 | 78.53 | 97.89 | 99.36 | 99.00 |
+| z 8320 ray rule | 97.49 | 99.64 | 78.56 | 76.59 | 97.89 | 99.36 | 99.02 |
+| z 9984 baseline | 90.31 | 99.16 | 73.19 | 66.10 | 94.97 | 97.42 | 93.45 |
+| z 9984 ray rule | 90.07 | 99.03 | 64.49 | 58.08 | 95.25 | 97.59 | 92.90 |
+
+It does not help both heights: at z 9984 covered points right falls, and at both heights it loses far more covered papyrus
+than it gains. bench/winding.py (segments, hand points) scores the solved patches, which a change to written surfaces does
+not touch; it was not re-run.
+
+Why it cannot work: the flagged cells hold few of the errors (182 of 8,170 at z 8320, 757 of 16,560 at z 9984), and at
+z 9984 they are right more often than the rest (4.06% wrong against 5.00%). Three other settings of the detector
+(`dev/projD/variants.py`), flagged reference points / of them wrong:
+
+| setting | z 8320 | z 9984 |
+|---|---|---|
+| 8 voxels of height, join 6 (used above) | 2,359 / 182 | 18,652 / 757 |
+| 4 voxels, join 12 | 219 / 31 | 234 / 41 |
+| 8 voxels, join 12, equal numbers allowed | 222 / 6 | 160 / 34 |
+| 2 voxels, join 8 | 139 / 21 | 184 / 44 |
+
+The stricter settings are more often right about what they flag (at z 9984, 18 to 24% wrong), but flag at most 44 wrong
+points. A slip of one turn over part of a piece is mostly consistent with its neighbours along the ray, so ray order does
+not see it.
+
+## Stopped here (2026-12-27): no clear gain
+
+No method change. Not tried: any change to the solve (for example the weight of relations across gaps), which would need
+new relations and solves at both heights; whether method A's slip margin is low on the slipped places found above.
