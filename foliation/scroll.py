@@ -14,7 +14,7 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
-from . import fibres, field, graph, io, mesh, pipeline
+from . import bridges, fibres, field, graph, io, mesh, pipeline
 from .solve import SCALE, Problem, cascade
 
 REACH, SIZES = 24.0, (96, 48, 24, 16)  # largest gap to bridge and group sizes, in voxels
@@ -116,7 +116,7 @@ def merge(n, i, j, d, w):
 class Joint:
     """Slabs `ks` as one problem. Patches that touch firmly inside a coarse cell move together (see solve.cascade)."""
 
-    def __init__(s, ks, relations, patches, sizes=SIZES, threads=None):
+    def __init__(s, ks, relations, patches, sizes=SIZES, threads=None, extra=None):
         s.at, s.group, C, cnt, R = {}, {}, [], [], []
         s.n = 0
         whole = lambda r, e: (r[e + 'ik'] == 0) & (r[e + 'jk'] == 0)
@@ -148,6 +148,12 @@ class Joint:
                 u = (i >= 0) & (j >= 0)
                 one.append(merge(s.n, i[u], j[u], d[u], w[u]))
             R.append(one)
+        if extra:  # guided bridges: further continuity between the same groups
+            for k in ks:
+                r = extra(k)
+                i, j = s.nodes(k, r, 'ci'), s.nodes(k, r, 'cj')
+                u = (i >= 0) & (j >= 0)
+                R.append([merge(s.n, i[u], j[u], r['cd'][u].astype(np.int64), r['cw'][u])])
         s.pins = (np.zeros(0, np.int64),) * 3
         if threads:  # the pieces of the fibres follow after the groups of patches
             for k in ks:
@@ -451,6 +457,23 @@ class Scroll:
             s.save(f'fibres{k:03d}.npz', of=me, **r)
             s.log(f'slab {k + 1}/{s.n}: {len(np.unique(f))} fibres, {len(r["C"])} pieces of those around the scroll')
 
+    def bridge(s, how):
+        """Guided bridges of every slab, computed once per setting: a reader as Joint takes it."""
+        def field_of(z0, z1):
+            return bridges.Normals(
+                s.origin + (z0, -16, -16), s.origin + (z1, s.shape[1] + 16, s.shape[2] + 16)
+            )
+
+        name = 'bridges_%s_%%03d.npz' % '_'.join('%g' % v for v in how)
+        for k in range(s.n):
+            if not os.path.exists(s.file(name % k)):
+                r = bridges.relations(s, k, field_of, how)
+                s.save(name % k, **r)
+                s.log(
+                    f'slab {k + 1}/{s.n}: {r["walked"]} walks, {r["arrivals"]} arrivals, {len(r["ci"])} bridges kept'
+                )
+        return lambda k: np.load(s.file(name % k))
+
     # 3. one solve
     def pins(s, J, reach=12.0, off=4.0):
         """Differences in layer number that the hand-placed points ask for. Successive points of a collection are less than half a turn apart."""
@@ -487,7 +510,13 @@ class Scroll:
 
     def solve(s, a=1.0, b=0.05, settle=8000, min_points=150):
         me = b''.join(v.tobytes() for q in s.points for v in q)
-        me = hashlib.sha256(me + (str(s.load('fibres', 0)['of']).encode() if s.threads else b'')).hexdigest()
+        how = os.environ.get('FOLIATION_BRIDGES', '')  # guided bridging, off by default: see bridges.settings
+        how = None if how in ('', '0') else bridges.settings(how)
+        me = hashlib.sha256(
+            me
+            + (str(s.load('fibres', 0)['of']).encode() if s.threads else b'')
+            + (repr(how).encode() if how else b'')
+        ).hexdigest()
         if (
             not s.missing('layers')
             and str(s.load('layers', 0)['points'] if 'points' in s.load('layers', 0) else hashlib.sha256().hexdigest())
@@ -499,8 +528,13 @@ class Scroll:
                 if os.path.exists(s.file(f'{kind}{k:03d}.npz')):
                     os.remove(s.file(f'{kind}{k:03d}.npz'))
         rel = lambda k: s.load('relations', k)
+        extra = how and s.bridge(how)
         J = Joint(
-            range(s.n), rel, lambda k: s.load('patches', k), threads=s.threads and (lambda k: s.load('fibres', k))
+            range(s.n),
+            rel,
+            lambda k: s.load('patches', k),
+            threads=s.threads and (lambda k: s.load('fibres', k)),
+            extra=extra,
         )
         J.pins = s.pins(J) if s.points else J.pins
         s.log(f'{s.n} slabs, {J.n} groups of patches, {len(J.cont[0]) + len(J.stack[0])} relations')
