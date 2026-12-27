@@ -11,13 +11,31 @@ class Patches:
     """Merged patches of all tiles: C, N, cnt, Th and the ridge points (P, lab)."""
 
 
-class Region:
-    """Picklable reader of a box of a volume: read(lo, hi) in box coordinates, zero outside the box."""
+ALONE = 8  # a second prediction counts only where the first has nothing within this many voxels
 
-    def __init__(self, path, origin, shape, level='0'):
+
+class Region:
+    """Picklable reader of a box of a volume: read(lo, hi) in box coordinates, zero outside the box.
+
+    With `second`, another prediction as a Region of the same box, the result is 1 where the first prediction has a surface and 2
+    where only the second one has, more than ALONE voxels from anything in the first. A wrap that the first one misses is a
+    whole pitch away from its neighbours; what the second one adds closer to them is an edge or a detached layer."""
+
+    def __init__(self, path, origin, shape, level='0', second=None):
         self.path, self.origin, self.shape, self.level = path, np.asarray(origin, int), tuple(shape), level
+        self.second = second
 
     def __call__(self, lo, hi):
+        if self.second is None:
+            return self.read(lo, hi)
+        from scipy.ndimage import uniform_filter
+
+        lo, hi, g = np.asarray(lo, int), np.asarray(hi, int), ALONE + 1
+        a, b = (surfels.foreground(r(lo - g, hi + g)) for r in (self.read, self.second))
+        b &= uniform_filter(a.astype(np.float32), 2 * ALONE + 1) < 1e-6
+        return (a + 2 * b.astype(np.uint8))[g:-g, g:-g, g:-g]
+
+    def read(self, lo, hi):
         from .io import Volume
 
         if not hasattr(self, 'v'):
@@ -41,7 +59,8 @@ def _tile(read, lo, hi, shape, probes, tmax):
     """Surfels and relations of one tile. Only what its core owns is returned, keyed by global voxel index."""
     a = np.asarray(lo) - HALO
     b = np.asarray(hi) + HALO
-    s = surfels.extract(read(a, b), cell=CELL)
+    V = read(a, b)
+    s = surfels.extract(V, cell=CELL)
     own = ((s.V >= HALO) & (s.V < np.asarray(hi) - np.asarray(lo) + HALO)).all(1)
     glob = s.V.astype(np.int64) + a + HALO  # shifted by HALO so that it is never negative
     big = np.asarray(shape, np.int64) + 2 * HALO + 1
@@ -56,7 +75,11 @@ def _tile(read, lo, hi, shape, probes, tmax):
     new[c] = np.arange(len(c))
     pts = own
     P = s.P[pts] + a.astype(np.float32)
+    other = {}
+    if getattr(read, 'second', None) is not None:  # patches that only the second prediction has
+        other['other'] = (np.bincount(s.lab, V[tuple(s.V.T)] == 2, s.m) > 0.5 * s.cnt)[c]
     return dict(
+        **other,
         key=key[c],
         C=s.C[c] + a,
         N=s.N[c],

@@ -18,6 +18,7 @@ from . import fibres, field, graph, io, mesh, pipeline
 from .solve import SCALE, Problem, cascade
 
 REACH, SIZES = 24.0, (96, 48, 24, 16)  # largest gap to bridge and group sizes, in voxels
+SECOND = 0.2  # weight of stacking relations of patches that only the second prediction has
 PIN = 1e5  # weight of a hand-placed point: more than all evidence around it
 
 
@@ -75,6 +76,7 @@ class Block:
             s.idx.append(u)
         cat = lambda q: np.concatenate([f[j][q][u] for j, u in zip(ks, s.idx)]).astype(np.float64)
         s.C, s.N, s.cnt, s.cell = cat('C'), cat('N'), cat('cnt'), pipeline.CELL
+        s.other = cat('other') > 0 if all('other' in v.f.files for v in f.values()) else np.zeros(s.m, bool)
         cont, hits = [], []
         for j in ks:
             e = f[j]['ext']
@@ -240,6 +242,7 @@ class Scroll:
         hand=None,
         points=(),
         threads=None,
+        second=None,
         tile=512,
         slab=256,
         workers=4,
@@ -262,7 +265,10 @@ class Scroll:
         os.makedirs(work, exist_ok=True)
         s.points = [(P - s.origin, w) for P, w in points]
         s.threads = threads
+        s.second = second and pipeline.Region(second[0], s.origin, s.shape, second[1])  # (path, level)
         me = dict(path=path, origin=[int(v) for v in s.origin], shape=list(s.shape), level=level, slab=slab)
+        if second:
+            me['second'] = list(second)
         f = s.file('region.json')
         if os.path.exists(f):
             old = json.load(open(f))
@@ -301,7 +307,7 @@ class Scroll:
             return
         from multiprocessing import get_context
 
-        read = pipeline.Region(s.path, s.origin, s.shape, s.level)
+        read = pipeline.Region(s.path, s.origin, s.shape, s.level, s.second)
         Y, X = s.shape[1:]
         with get_context('spawn').Pool(s.workers, maxtasksperchild=8) as pool:
             for k in todo:
@@ -322,7 +328,7 @@ class Scroll:
                 od = np.argsort(key)
                 key = key[od]
                 m = len(key)
-                out = dict(key=key, **{e: whole(e)[od] for e in ('C', 'N', 'cnt')})
+                out = dict(key=key, **{e: whole(e)[od] for e in ('C', 'N', 'cnt') + (('other',) if s.second else ())})
                 away = {}
                 for e, names in (('cont', ('ci', 'cj', 'cn')), ('hits', ('hi', 'hj', 'hs', 'hn', 'hd'))):
                     for n in names:
@@ -363,6 +369,7 @@ class Scroll:
                     max(64, REACH + 16),
                 )
                 g = graph.assemble(b, b.cont, b.hits, axis=ax, reach=REACH)
+                g.sw = np.where(b.other[g.si] | b.other[g.sj], SECOND, 1.0) * g.sw
                 d = {}
                 for e, i, j, rest in (
                     ('c', g.ci, g.cj, dict(cw=g.cw.astype(np.float32), cd=g.cd.astype(np.int8), bridge=g.bridge)),
@@ -691,6 +698,7 @@ def _job(a):
     r = pipeline._job(a)
     c, h = r['cont'], r['hits']
     return dict(
+        **{e: r[e] for e in ('other',) if e in r},
         key=r['key'],
         C=r['C'].astype(np.float32),
         N=r['N'].astype(np.float32),
@@ -769,6 +777,14 @@ def main(argv=None):
     )
     p.add_argument('--points-scale', type=float, default=1.0, help='from point to prediction coordinates')
     p.add_argument(
+        '--second',
+        metavar='PREDICTION',
+        help='another surface prediction of the same scan; used only where the first one has nothing nearby, and with less weight',
+    )
+    p.add_argument(
+        '--second-level', default='0', help='its level at which the voxels are the same as those of the first'
+    )
+    p.add_argument(
         '--fibres',
         help='published fibre prediction (*.lasagna.json) of the same scan: fibres that run around the scroll keep the wraps apart where the surface prediction is torn',
     )
@@ -795,6 +811,7 @@ def main(argv=None):
         a.work,
         a.level,
         hand=a.hand,
+        second=(a.second, a.second_level) if a.second else None,
         points=[c for f in a.points for c in load_points(f, a.points_scale)],
         threads=a.fibres
         and fibres.Fibres(a.fibres, a.fibres_to[0] if len(a.fibres_to) == 1 else np.reshape(a.fibres_to, (3, 4))),

@@ -386,7 +386,17 @@ def main():
     axis = io.load_umbilicus(
         os.path.join(folder, 'umbilicus.json') if paris else os.path.join(HERE, 'PHerc0139_axis_9um.json')
     )
-    s = Scroll(me['path'], me['origin'], me['shape'], axis, a.work, me['level'], slab=me['slab'], log=None)
+    s = Scroll(
+        me['path'],
+        me['origin'],
+        me['shape'],
+        axis,
+        a.work,
+        me['level'],
+        slab=me['slab'],
+        second=me.get('second'),
+        log=None,
+    )
     P, V, L = fit(folder, s) if paris else traces(a.root, s)
     k = (P[:, 1:] >= 0).all(1) & (P[:, 1:] < s.shape[1:]).all(1)
     P, V, L = P[k], V[k], L[k]

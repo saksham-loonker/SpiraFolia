@@ -294,9 +294,13 @@ class Surfels:
     """Ridge points (P, M normals, V voxel, T band thickness), patches (C, N, count, Th) and point -> patch."""
 
 
+def foreground(pred):
+    return pred > 0 if pred.dtype != np.float32 else pred > 0.5
+
+
 def extract(pred, sigma=1.2, sigma_n=3.0, cell=8, thr=0.35, cos_min=0.8, off_max=0.9, tmax=16.0):
     """pred: binary/uint8/float surface prediction, (z, y, x)."""
-    mask = pred > 0 if pred.dtype != np.float32 else pred > 0.5
+    mask = foreground(pred)
     g = blur(mask.astype(np.float32), sigma)
     hs = tuple((s + 1) // 2 for s in g.shape)
     J = np.zeros((6,) + hs, np.float32)

@@ -121,13 +121,20 @@ def _agg(a, b, m, w, extra=None):
     return out
 
 
+CLEAR = 0.5  # cosine to the outward direction beyond which the axis alone says which side of a patch faces out
+
+
 @nb.njit(cache=True)
 def _orient(m, indptr, nbr, wt, order, radial):
     """Consistent normal signs: Prim-like maximum spanning growth over signed normal agreement.
-    `radial` (cosine between normal and outward direction, zero if the axis is unknown) competes as a prior."""
+    `radial` (cosine between normal and outward direction, empty if the axis is unknown) decides alone where it is beyond
+    CLEAR, and competes as a prior elsewhere: one false contact at a sharp fold could otherwise turn a whole bundle inside out."""
     s = np.zeros(m, np.int8)
     if len(radial) == m:
-        h = [(-0.9 * abs(radial[v]), (v << 1) | (1 if radial[v] > 0 else 0)) for v in range(m)]
+        h = [
+            (-0.9 * abs(radial[v]) - (2.0 if abs(radial[v]) > CLEAR else 0.0), (v << 1) | (1 if radial[v] > 0 else 0))
+            for v in range(m)
+        ]
         heapq.heapify(h)
         while h:
             _, c = heapq.heappop(h)
