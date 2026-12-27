@@ -35,7 +35,7 @@ def options(text):
 @nb.njit(parallel=True, cache=True)
 def _cells(X, Y, D, c):
     """Principal direction of the normals (z, y, x) in every cube of c voxels that has data."""
-    nz, ny, nx = (s // c for s in X.shape)
+    nz, ny, nx = X.shape[0] // c, X.shape[1] // c, X.shape[2] // c
     N = np.zeros((nz, ny, nx, 3), np.float32)
     for z in nb.prange(nz):
         for y in range(ny):
