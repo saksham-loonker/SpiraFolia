@@ -13,6 +13,10 @@ A prediction is a set of bands with false joins between wraps, holes and torn re
 - 4 CPU cores, 16 GB of memory, no GPU, no training, one set of parameters for all five scrolls below.
 - Input: zarr / OME-Zarr (local, `https://`, `s3://`), `.npy`, `.tif`. Output: tifxyz, optional OBJ.
 
+![Ten turns of Scroll 1 with the published ink prediction](docs/paris4_ink.jpg)
+
+*Scroll 1 (PHercParis4), z 8320 to 9088: ten consecutive turns, 28 to 37, exactly as `foliation-scroll` wrote them. Grey is the scan. Black is the scroll team's published 3D ink prediction (`ink3d-20260428123845-v3-78k-fullsup`), strongest value within 8 voxels (77 µm) of the surface. The ink detection is theirs, and the figure proposes no reading and claims no new text. It shows that surfaces made without human input follow the written layer closely enough for rows of letters to stay whole.*
+
 ## Test 1: a tall piece of PHerc0139
 
 Region: z 3072 to 7936, 4864 × 2816 × 3712 voxels at 9.36 µm. The input is the published surface prediction and the published axis. The reference is the scroll team's traces of w023 to w059, one full turn each. Wraps w041 to w046 are left out because the traces contradict their own names there (reason below). Each of the two remaining groups gets **one** offset for all heights and all wraps, so one wrap too many anywhere makes everything beyond it wrong.
@@ -137,6 +141,12 @@ Render a surface from the CT:
 
 ```bash
 foliation-render out/z04864_y03840_x01792_0000 https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr sheet.png
+```
+
+The ink figure above, turn by turn (the scan's z axis points down in the output, rotate by 180° to read upright):
+
+```bash
+foliation-render turns4/w035_0 https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/representations/predictions/ink-3d/20260411134726-ink3d-20260428123845-v3-78k-fullsup.zarr ink.png --level 2 --layers -8 8 --max
 ```
 
 Every tifxyz folder also holds `support.tif`: high where the prediction supports the surface, 0 where it was bridged. Useful options: `--fill` (largest hole to close), `--step` (grid spacing), `--min-area`, `--workers`, `--points`. The axis file in `bench/` is the published umbilicus of PHerc0139 (`20260102150214-umbilicus-20260826112529.json`), moved to the 9 µm scan with the published transform.
