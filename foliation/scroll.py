@@ -14,12 +14,13 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
-from . import fibres, field, graph, io, mesh, pipeline
+from . import fibres, field, graph, io, mesh, pipeline, seams
 from .solve import SCALE, Problem, cascade
 
 REACH, SIZES = 24.0, (96, 48, 24, 16)  # largest gap to bridge and group sizes, in voxels
 SECOND = 0.2  # weight of stacking relations of patches that only the second prediction has
 PIN = 1e5  # weight of a hand-placed point: more than all evidence around it
+OPTION = 'FOLIATION_SEAMS'  # set to 1 or 'name=value,...' for the weakest-seam solve
 
 
 def load_points(path, scale=1.0):
@@ -227,6 +228,8 @@ class Joint:
             r.phi = p.phi
             x = r.solve(x)
             ok &= r.optimal
+            p = r
+        s.last = p  # the problem that `x` solves, for seams.refine
         return x, bool(ok)
 
 
@@ -487,7 +490,10 @@ class Scroll:
 
     def solve(s, a=1.0, b=0.05, settle=8000, min_points=150):
         me = b''.join(v.tobytes() for q in s.points for v in q)
-        me = hashlib.sha256(me + (str(s.load('fibres', 0)['of']).encode() if s.threads else b'')).hexdigest()
+        opt = os.environ.get(OPTION)  # weakest-seam solve (seams.py), off unless set
+        me = hashlib.sha256(
+            me + (str(s.load('fibres', 0)['of']).encode() if s.threads else b'') + (opt or '').encode()
+        ).hexdigest()
         if (
             not s.missing('layers')
             and str(s.load('layers', 0)['points'] if 'points' in s.load('layers', 0) else hashlib.sha256().hexdigest())
@@ -506,6 +512,9 @@ class Scroll:
         s.log(f'{s.n} slabs, {J.n} groups of patches, {len(J.cont[0]) + len(J.stack[0])} relations')
         x, ok = J.solve(a, b, settle, s.log)
         s.log(f'solved, certified optimal: {ok}')
+        if opt:
+            x, good = seams.refine(s, J, J.last, x, seams.options(opt), s.log)
+            ok = bool(ok and good)
         q = J.sheets(x)
         size = np.bincount(q, J.cnt)[q]
         si, sj, sd, up, w = J.stack
