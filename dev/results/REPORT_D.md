@@ -22,7 +22,7 @@ z 9984, 29529 arrivals:
 
 z 8320, 29292 arrivals: filter used in the solve 0.996 (4642) | 0.972 (285) | 0.944 (160) | 0.966 (89) | 0.861 (36); control (straight, same filter) 0.997 | 0.983 (118) | 0.976 (41) | 1.000 (13) | 0.000 (1). Full tables: `bridges_9984.txt`, `bridges_8320.txt`.
 
-So filtered bridges are 94 to 98 % right at 24 to 120 voxels, but the question that matters is whether they say something the baseline does not know. Where the baseline's own numbers disagree with a filtered bridge (`bridges_*_vs_baseline.txt`, z 9984, height < 0.2 pitch): 71 / 26 / 38 / 17 / 6 judged ties per length bin, the bridge right in 0.99 / 0.92 / 0.82 / 0.82 / 0.83 of them. That is about 160 judged ties of 8500 filtered bridges (the baseline already agrees with 97 % of the bridges), and in the long bins the bridge is no better than the baseline it would correct (baseline is ~0.8 to 0.9 right in those bins, by the pair scores). At z 8320 there are 38 judged disagreements in all.
+So filtered bridges are 94 to 98 % right at 24 to 120 voxels, but the question that matters is whether they say something the baseline does not know. Where the baseline's own numbers disagree with a filtered bridge (`bridges_*_vs_baseline.txt`, z 9984, height < 0.2 pitch): 71 / 26 / 38 / 17 / 6 judged ties per length bin, the bridge right in 0.99 / 0.92 / 0.82 / 0.82 / 0.83 of them. That is about 160 judged ties of 8500 filtered bridges (the baseline already agrees with 97 % of the bridges). I did not measure the baseline's own accuracy at those places by length, so I cannot say whether the bridge is better than the number it would overrule. At z 8320 there are 38 judged disagreements in all.
 
 ## Solves (first slab, `--slabs 1`; numbers as printed)
 
@@ -55,7 +55,7 @@ My baseline exact at z 9984 is 0.8906 against 0.920 in the brief, and 0.9368 aga
 
 ## Cost
 - Walk: 45 s for 36k starts near the references, 53 to 55 s for all 1.36 million starts (4 cores, numba), plus ~3 GB for the normal field of the box (level 4, read from S3 on the first call; not cached between runs).
-- Solve with bridges: +100 000 to 300 000 relations (+1.5 to 5 %), solve time unchanged within noise (466 to 499 s against 258 s of solve in the baseline log at 9984 is not comparable: the baseline included extraction).
+- Solve with bridges: +100 000 to 300 000 relations (about +1.5 to 5 %). Time from the start of the joint problem to "solved": baseline 9984 about 457 s (664 s to 1122 s in its log); with bridges 9984 about 415 to 430 s (default 485 s - 70 s), so no measurable cost in the solve; the walk adds about 55 s. The runs differ in machine load, so I do not claim a speed-up.
 - Peak memory of a bridge run: 6.5 GB at 9984 (baseline run 8.9 GB with extraction; 6.3 GB at 8320, baseline 7.6 GB).
 - Baseline seconds: 1221 s / 8.9 GB (9984), 995 s / 7.6 GB (8320), including extraction.
 
