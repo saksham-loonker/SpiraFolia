@@ -1,0 +1,81 @@
+{
+ "patches": 7195350,
+ "unclear": 1978687,
+ "flipped": 174889,
+ "flipped_unclear": 174889,
+ "flipped_share_of_surface": 0.02168639876083613,
+ "flipped_by_abs_cosine": {
+  "0.0-0.1": [
+   55761,
+   382917
+  ],
+  "0.1-0.2": [
+   45131,
+   346045
+  ],
+  "0.2-0.3": [
+   35555,
+   381057
+  ],
+  "0.3-0.4": [
+   24309,
+   386609
+  ],
+  "0.4-0.5": [
+   14133,
+   482059
+  ],
+  "0.5-0.6": [
+   0,
+   709697
+  ],
+  "0.6-0.7": [
+   0,
+   916736
+  ],
+  "0.7-0.8": [
+   0,
+   1076664
+  ],
+  "0.8-0.9": [
+   0,
+   1167038
+  ],
+  "0.9-1.0": [
+   0,
+   1346528
+  ]
+ },
+ "sides_on_segments": {
+  "all": {
+   "patches": 128156,
+   "baseline_wrong_side": 11,
+   "method_wrong_side": 5
+  },
+  "unclear": {
+   "patches": 31438,
+   "baseline_wrong_side": 11,
+   "method_wrong_side": 5
+  },
+  "clear": {
+   "patches": 96718,
+   "baseline_wrong_side": 0,
+   "method_wrong_side": 0
+  },
+  "flipped": {
+   "patches": 6,
+   "baseline_wrong_side": 6,
+   "method_wrong_side": 0
+  }
+ },
+ "reference_points": {
+  "scored": 181627,
+  "baseline_wrong_share": 0.10939833303010765,
+  "on_flipped_patch_share": 9.64661011030126e-05,
+  "wrong_among_on_flipped": 0.8019366197183099,
+  "wrong_among_others": 0.109331520116545,
+  "wrong_points_on_flipped": 0.0007071378227917274,
+  "wrong_points_within_40_of_a_flip": 0.032310997817265034,
+  "all_points_within_40_of_a_flip": 0.013547712825681893
+ }
+}
