@@ -53,3 +53,18 @@ def test_windings_read_back_with_their_steps(tmp_path, top_to_bottom):
     Q = np.array([[100.0, C, C + R0 + DR * w] for w in (3, 4, 5)])
     got, _, ok = at(Q)
     assert ok.all() and np.allclose(np.diff(got), 1, atol=1e-3)
+
+
+def test_points_on_a_patch_are_found(tmp_path):
+    """A flat patch with a hole: points on it, or within 3 voxels, are near; points over the hole or far off are not."""
+    g = np.zeros((80, 80, 3), np.float32)
+    g[..., 0] = 100
+    g[..., 1], g[..., 2] = np.meshgrid(20.0 * np.arange(80) + 50, 20.0 * np.arange(80) + 50, indexing='ij')
+    g[10, 10] = -1
+    os.makedirs(tmp_path / 'p')
+    for k, name in enumerate('zyx'):
+        tifffile.imwrite(tmp_path / 'p' / (name + '.tif'), g[..., k])
+    (tmp_path / 'p' / 'meta.json').write_text(json.dumps(dict(scale=[0.05, 0.05])))
+    s = spiralfit.SimpleNamespace(origin=np.array([0, 0, 0]))
+    Q = np.array([[100, 90, 90], [102, 1000, 1000], [110, 1000, 1000], [100, 250, 250], [100, 1590, 90]], float)
+    assert spiralfit.near_patches(str(tmp_path), s, Q).tolist() == [True, True, False, False, True]

@@ -26,7 +26,7 @@ from scipy.spatial import cKDTree
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
 import winding  # noqa: E402
-from foliation import graph, io, render  # noqa: E402
+from foliation import graph, io  # noqa: E402
 
 
 def region(refs, z0, z1):
@@ -81,22 +81,37 @@ def common_of(fits):
     return {n: one(n) for n in fits}
 
 
-def near_patches(folder, s, Q, reach=3.0):
-    """Which of the points lie within `reach` voxels of one of the patches."""
+def near_patches(folder, s, Q, reach=3.0, block=32):
+    """Which of the points lie within `reach` voxels of one of the patches. Each patch is refined a block of cells at a
+    time, and only where its block comes near a point, so that large patches fit in memory."""
     near = np.zeros(len(Q), bool)
-    lo, hi = Q.min(0) - 25, Q.max(0) + 25
+    tree = cKDTree(Q)
     for d in sorted(glob.glob(os.path.join(folder, '*', 'x.tif'))):
-        d = os.path.dirname(d)
-        g, meta = io.read_tifxyz(d)
-        ok = (g > 0).all(-1)
-        P = g[ok] - s.origin
-        if not len(P) or (P.max(0) < lo).any() or (P.min(0) > hi).any() or min(g.shape[:2]) < 2:
+        g, meta = io.read_tifxyz(os.path.dirname(d))
+        if min(g.shape[:2]) < 2:
             continue
-        X, there = render.upsample(g, max(int(round(1 / meta['scale'][0] / 2.0)), 1))
-        P = X[there] - s.origin
-        m = np.nonzero(((Q >= P.min(0) - reach) & (Q <= P.max(0) + reach)).all(1) & ~near)[0]
-        if len(m):
-            near[m] = np.isfinite(cKDTree(P).query(Q[m], distance_upper_bound=reach, workers=2)[0])
+        k = max(int(round(1 / meta['scale'][0] / 2.0)), 1)
+        for i in range(0, g.shape[0] - 1, block):
+            for j in range(0, g.shape[1] - 1, block):
+                t = g[i : i + block + 1, j : j + block + 1].astype(np.float64)
+                ok = (t > 0).all(-1)
+                if not ok.any():
+                    continue
+                t[ok] -= s.origin
+                t[~ok] = -1e9
+                lo, hi = t[ok].min(0) - reach, t[ok].max(0) + reach
+                if len(tree.query_ball_point((lo + hi) / 2, np.linalg.norm(hi - lo) / 2)) == 0:
+                    continue
+                G = np.where(ok[..., None], t, np.nan)
+                h, w = (t.shape[0] - 1) * k + 1, (t.shape[1] - 1) * k + 1
+                r, c = np.meshgrid(np.arange(h) / k, np.arange(w) / k, indexing='ij')
+                r0, c0 = np.minimum(r.astype(int), t.shape[0] - 2), np.minimum(c.astype(int), t.shape[1] - 2)
+                u, v = (r - r0)[..., None], (c - c0)[..., None]
+                X = (1 - u) * ((1 - v) * G[r0, c0] + v * G[r0, c0 + 1]) + u * ((1 - v) * G[r0 + 1, c0] + v * G[r0 + 1, c0 + 1])
+                P = X[np.isfinite(X).all(-1)]
+                m = np.nonzero(((Q >= lo) & (Q <= hi)).all(1) & ~near)[0]
+                if len(m) and len(P):
+                    near[m] = np.isfinite(cKDTree(P).query(Q[m], distance_upper_bound=reach, workers=2)[0])
     return near
 
 

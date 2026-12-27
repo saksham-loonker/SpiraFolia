@@ -46,3 +46,9 @@ Scoring (bench/spiralfit.py, unspliced per-winding meshes; fixed now): primary 1
 winding, one offset per segment, on the points all compared fits cover; primary 2, hand-placed "n wraps apart" steps right; primary 3,
 "same wrap" steps right. Secondary: within one; each fit's own coverage; segments on points over 3 voxels from every verified patch given
 to the fits; the spliced meshes. Differences between seeds of one arm are the yardstick for any difference between arms.
+
+## 2026-12-27 12:37 UTC: how much of the segment reference the fit is handed as patches
+`bench/spiralfit.py:near_patches` over the 1909 verified patches of the fit window: 39.0% of the 926,684 hand-segment points in
+z [8704, 9088) (21 segments, every second node) lie within 3 voxels of a verified patch. So segment scores are also given on the other 61%.
+A first attempt, which refined whole patches at once, ran outside the shared lock and was killed by the kernel at 9.5 GB resident
+(12:34 UTC; my process per dmesg). That broke the 2 GB rule once; the function now works block by block (ran under a 4 GB ulimit).
