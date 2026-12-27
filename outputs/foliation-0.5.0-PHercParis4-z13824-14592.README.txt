@@ -1,0 +1,48 @@
+foliation 0.5.0: surfaces of Scroll 1 (PHercParis4), z 13824 to 14592, the whole cross-section
+
+What this is
+One flattened surface per turn of Scroll 1, written by foliation 0.5.0 (https://github.com/saksham-loonker/VesuviusMesh)
+with the team's fibre predictions, from the published surface prediction
+  https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/representations/predictions/surfaces/20260411134726-surface-20260413222639-surface-m7-L2-th0.2.zarr
+read at level 0 of that store (9.6 um voxels, level 2 of the 2.4 um scan).
+Region: origin z 13824, y 1600, x 1664; size 768 x 5568 x 5504 voxels (about 7.4 mm tall).
+This height was never used to choose settings.
+148 turns, 337 pieces, 952 cm2 of surface in all (the largest piece of each turn holds 76% of it).
+The numbering is a certified optimum of the solve (turns.json: "optimal": true).
+
+Files
+surfaces/wNNN_R/      piece R of turn NNN, largest first, as tifxyz: x.tif, y.tif, z.tif (float32, voxels of the
+                      prediction above, -1 where there is no surface), meta.json (format tifxyz, scale 0.05 = one node
+                      every 20 voxels, uuid, bbox, and under "foliation": turn, height range, area, bridged share,
+                      flattening distortion), support.tif (255 where the prediction supports the surface, 0 where a
+                      hole was bridged).
+surfaces/turns.json   the same numbers for every piece.
+relative_windings.json  constraints for the team's spiral fit (vc_pointcollections JSON version 1), made from these
+                      surfaces by foliation-pcl: points where the surfaces cross rays from the axis, with their winding
+                      as wind_a. Relative: one number for the whole region is free.
+
+Turn numbers
+Numbers count from the innermost turn of this region, not from the scroll's own first wrap. The axis is umbilicus.json
+from the public folder of the Scroll 1 references. A turn runs from half a turn before to half a turn after the cut,
+where the angle around the axis is half a turn; the direction of winding is +1 in foliation's convention.
+
+How good (README of the repository, results 2 and 3, and Real use)
+The solved numbering against the 25 hand-made segments of this height (1,862,355 points, one offset per
+segment): 88.7% exact, 99.3% at most one off (team's human-guided fit:
+83.0% and 99.1%).
+The team's hand-placed winding points: "n wraps apart" steps right: 100.0% of 100 (team's fit 95.0% of 101); "same wrap": 100.0% of 218 (fit 84.9% of 218).
+These surfaces on clear papyrus of the segments (bench/surfaces.py): 77.8% of the points covered (a surface
+within 3 voxels), 93.6% of covered points on a surface with the right turn number, 99.8% at most one off.
+The constraints: of 4,686 neighbouring pairs on the segments, 97.0% have the right wrap difference.
+Smaller pieces of a turn are not always on the same wrap as the largest piece.
+
+Checked with the team's tools
+All 337 surfaces load in vc_reader (villa) with the same points as the raw files. vc_object_ingest took the surfaces and
+relative_windings.json with 0 problems, and vc_object_links --link-pcl-surfaces linked 41,628 of the 41,683 points
+to the surfaces. They have not been opened in the VC3D window.
+
+Made with
+foliation-scroll (prediction above) --origin 13824 1600 1664 --size 768 5568 5504 --umbilicus umbilicus.json --fibres (the
+Scroll 1 fibre prediction, as in the repository README), then foliation-pcl surfaces pcl --umbilicus umbilicus.json --hand 1
+
+Licence: MIT, as the code. The prediction is Vesuvius Challenge open data.

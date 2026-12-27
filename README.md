@@ -18,6 +18,20 @@ foliation is one of several programs that number wraps with minimum cuts, and it
 - **Not ahead everywhere:** on Scroll 1, sheetwalk's published surfaces are better than foliation's at both unseen heights (97.9% against 95.1% of covered points right at z 15232). foliation gets more of all points right than turncount, because it covers more (result 3).
 - 4 CPU cores, 16 GB of memory, no GPU, no training. Input: zarr / OME-Zarr (local, `https://`, `s3://`), `.npy`, `.tif`. Output: tifxyz, optional OBJ.
 
+## Downloads
+
+Surface sets written by the frozen 0.5.0, each a zip with one tifxyz per piece of every turn, `turns.json`, the spiral-fit constraints made from the surfaces (`relative_windings.json`) and a README with the scores of that region:
+
+| scroll and region | turns | pieces | surface | download |
+|---|---|---|---|---|
+| PHerc0139, z 3072 to 7936 (test 1, 46 mm) | 120 | 450 | 2,173 cm² | [67 MB](outputs/foliation-0.5.0-PHerc0139-z3072-7936.zip), [README](outputs/foliation-0.5.0-PHerc0139-z3072-7936.README.txt) |
+| Scroll 1, z 15232 to 16000 (unseen) | 151 | 339 | 818 cm² | [23 MB](outputs/foliation-0.5.0-PHercParis4-z15232-16000.zip), [README](outputs/foliation-0.5.0-PHercParis4-z15232-16000.README.txt) |
+| Scroll 1, z 13824 to 14592 (unseen; turn 94 above) | 148 | 337 | 952 cm² | [27 MB](outputs/foliation-0.5.0-PHercParis4-z13824-14592.zip), [README](outputs/foliation-0.5.0-PHercParis4-z13824-14592.README.txt) |
+| Scroll 1, z 9984 to 10752 (development) | 138 | 352 | 950 cm² | [27 MB](outputs/foliation-0.5.0-PHercParis4-z9984-10752.zip), [README](outputs/foliation-0.5.0-PHercParis4-z9984-10752.README.txt) |
+| Scroll 1, z 8320 to 9088 (development) | 144 | 370 | 893 cm² | [25 MB](outputs/foliation-0.5.0-PHercParis4-z8320-9088.zip), [README](outputs/foliation-0.5.0-PHercParis4-z8320-9088.README.txt) |
+
+All 1,848 surfaces load in the team's vc_reader with the same points as the raw files, and the team's vc_object_ingest takes each set with its constraints with 0 problems (Real use). The Scroll 1 sets are the ones scored in result 3.
+
 ## Results
 
 ### 1. Head to head on PHerc0139: the written surfaces of three programs
@@ -95,13 +109,15 @@ The only change in the numbering from 0.4.0 to 0.5.0 is how the sides of a patch
 
 Both checks were run here with the team's own code from [villa](https://github.com/ScrollPrize/villa), built from source; `dev/realuse.sh` repeats them.
 
-**Surfaces.** foliation writes tifxyz as [villa's format description](https://github.com/ScrollPrize/villa/blob/main/lasagna/tifxyz_format.md) asks: float32 `x.tif`, `y.tif`, `z.tif`, invalid points at −1, and `meta.json` with `format`, `scale` as the reciprocal of the 20-voxel step, `uuid`, `type` and `bbox`. The team's C++ reader `vc_reader` read all 1,126 surfaces of Scroll 1 z 13824 and z 15232 and of the 0.5.0 set of PHerc0139 test 1 back point for point, with the same valid points as the raw files and none different. I did not open them in the VC3D window itself, which needs a desktop.
+**Surfaces.** foliation writes tifxyz as [villa's format description](https://github.com/ScrollPrize/villa/blob/main/lasagna/tifxyz_format.md) asks: float32 `x.tif`, `y.tif`, `z.tif`, invalid points at −1, and `meta.json` with `format`, `scale` as the reciprocal of the 20-voxel step, `uuid`, `type` and `bbox`. The team's C++ reader `vc_reader` read all 1,848 surfaces of the downloads (the 0.5.0 set of PHerc0139 test 1 and Scroll 1 at four heights) back point for point, with the same valid points as the raw files and none different. I did not open them in the VC3D window itself, which needs a desktop.
 
 **Windings as constraints for the team's spiral fit.** `foliation-pcl` turns the written surfaces into the point-collection files (`vc_pointcollections_json_version` 1) that the [spiral fit](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting) ingests, the same kind as the team's hand-made `relative_windings.json`. Every 64 slices it casts 32 rays per turn from the axis and puts a point where each surface crosses a ray, with the surface's winding as `wind_a`. A ray is cut where its winding steps backwards, or by more than one, so that no collection claims a step that the surfaces contradict. The team's `vc_object_ingest`, the first step of the fit's README, ingested the surfaces and the collections with 0 problems, and the store's own detector (`vc_object_links --link-pcl-surfaces`) linked almost every point to a surface:
 
 | | surfaces | collections | points | points linked to a surface |
 |---|---|---|---|---|
 | PHerc0139 test 1 | 450 | 11,664 | 165,433 | 165,253 |
+| Scroll 1 z 8320 | 370 | 4,997 | 39,878 | 39,795 |
+| Scroll 1 z 9984 | 352 | 4,409 | 36,441 | 36,320 |
 | Scroll 1 z 13824 | 337 | 4,377 | 41,683 | 41,628 |
 | Scroll 1 z 15232 | 339 | 3,886 | 38,609 | 38,544 |
 
