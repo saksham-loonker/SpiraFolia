@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "foliation"
-version = "0.2.0"
+version = "0.3.0"
 description = "Surface prediction to separate, connected sheets by globally optimal layer numbering"
 readme = "README.md"
 license = "MIT"
@@ -16,7 +16,14 @@ test = ["pytest"]
 
 [project.scripts]
 foliation = "foliation.cli:main"
+foliation-scroll = "foliation.scroll:main"
 foliation-render = "foliation.render:main"
 
 [tool.setuptools]
 packages = ["foliation"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.format]
+quote-style = "single"

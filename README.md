@@ -1,43 +1,64 @@
 # foliation
 
-Turns a surface prediction (for example `surface-m7`) into separate, connected, flattened sheets, written as tifxyz.
+Turns a surface prediction of a rolled scroll (for example `surface-m7`) into separate, connected, flattened sheets, written as tifxyz. With the scroll axis it numbers the wraps and unrolls the scroll turn by turn.
 
-It addresses the connectivity step of virtual unwrapping. A prediction is a set of bands with false joins between wraps, holes and torn regions, and something has to decide which pieces are the same sheet. foliation decides this once for the whole region: every small surface patch gets an **integer layer number**, and all numbers are solved together to a certified global optimum.
+A prediction is a set of bands with false joins between wraps, holes and torn regions. Something has to decide which pieces are the same sheet. foliation decides this once for the whole region: every small surface patch gets an **integer layer number**, and all numbers are solved together to a certified global optimum.
 
-- **A whole scroll cross-section in one solve.** Given the scroll axis, every wrap gets its winding number and the scroll unrolls into long flat strips.
-- CPU only, no training, one set of parameters for all four scrolls below.
-- Output sheets do not cross each other: no crossing between two sheets among 17.4 million mesh edges on three real windows (4 edges fold into their own sheet).
+![Turns of PHerc0139 unrolled](docs/turns.jpg)
+
+*PHerc0139, z 3072 to 7936: turns 25 to 60, one after another, rendered from the CT. The strip is 2.56 m long and 46 mm tall and was written without any manual step. The U-shaped tear that comes back turn after turn from 42 to 56 is one tear through neighbouring wraps. White: no surface; the slanted gaps are only the line where one turn ends and the next begins. Traces were not an input.*
+
+- **46 mm of PHerc0139 in one solve**, whole cross-section, 120 turns. 90.4% of 8.3 million hand-traced points get exactly the right wrap number and 99.2% are at most one off, with two offsets for the entire height.
+- **Tested on Scroll 1 without any adjustment.** On hand-made segments it comes close to the scroll team's human-guided fit without using human input. It also has clear errors there, see below.
+- 4 CPU cores, 16 GB of memory, no GPU, no training, one set of parameters for all five scrolls below.
 - Input: zarr / OME-Zarr (local, `https://`, `s3://`), `.npy`, `.tif`. Output: tifxyz, optional OBJ.
 
-![39 turns of PHerc0139](docs/unrolled.jpg)
+## Test 1: a tall piece of PHerc0139
 
-*PHerc0139, z 5376 to 5632: five strips that follow one another through 39 turns, 2.39 m of papyrus, rendered from the CT. One row per turn, labelled like the scroll team's wraps. The longest strip (w019 to w033) is a single connected surface of 13.6 turns and 692 mm. The input is the prediction and the published scroll axis. Traces are not an input; they were used on this slab to choose one weight. How far the numbering can be trusted differs by strip, see below. The same solve in cross-section, one colour per winding, next to the team's traces:*
+Region: z 3072 to 7936, 4864 × 2816 × 3712 voxels at 9.36 µm. The input is the published surface prediction and the published axis. The reference is the scroll team's traces of w023 to w059, one full turn each. Wraps w041 to w046 are left out because the traces contradict their own names there (reason below). Each of the two remaining groups gets **one** offset for all heights and all wraps, so one wrap too many anywhere makes everything beyond it wrong.
 
-![Cross-section with winding numbers](docs/section.jpg)
+| | exact wrap number | at most one off |
+|---|---|---|
+| 16 slabs never looked at before the settings were frozen | **90.4%** | **99.2%** |
+| all 19 slabs | 90.4% | 99.2% |
+| *same relations, least squares and rounding* | 44.8% | |
+| *same relations, following the strongest contacts* | 13.9% | |
 
-*The stray lines in the empty corner at the bottom right are in the prediction itself.*
+The last two rows are simple implementations of mine, not anyone's published tool. They show what the exact integer solve adds: if patches that touch are simply joined, 98.9% of the surface becomes one component.
 
-## A whole cross-section
+- **By height** (256 slices each, bottom to top): 76, 80, 84, 92, 93, 94, 95, 95, 95, 96, 95, 94, 94, 92, 86, 90, 89, 90, 82%. Weakest wraps: w033 (74%) and w034 (81%).
+- **Written surfaces**, the tifxyz files themselves: 74.8% of the traced points have a surface within 3 voxels (the prediction itself reaches 77.2%), and of these 91.4% carry the right number and 99.3% are at most one off. In total 0.22 m² in 120 turns, 11% of it bridged over holes. In 84 turns one connected piece holds more than 95% of the area. 98% of the area is flattened to within 10% of true lengths.
+- 50.9 million patches, 2.4 million groups, 14.9 million relations. The optimum is certified for the grouped problem, in which patches that touch firmly inside a 96-voxel cell move together.
 
-PHerc0139 has 37 neighbouring wraps, w023 to w059, that the scroll team traced through full turns. That allows a strict test: solve a slab of 256 × 2816 × 3712 voxels, most of the scroll's cross-section, as one region and compare the winding number at every traced point.
+## Test 2: Scroll 1 (PHercParis4), first contact
 
-| slab (z) | role | traced points within 3 voxels of the mesh | exact winding | at most one off | exact within each connected sheet |
-|---|---|---|---|---|---|
-| 5376 to 5632 | one weight was set here | 80.5% | **90.6%** | 99.9% | 91.2% |
-| 3584 to 3840 | validation | 73.3% | **68.3%** | 95.5% | 72.4% |
-| 6912 to 7168 | validation | 72.4% | **51.7%** | 97.3% | 85.3% |
+Region: z 8320 to 9088, 768 × 4928 × 5760 voxels at 9.6 µm, the whole cross-section. The scroll had not been used for anything before. Region, settings and scoring were written down first.
 
-- *Exact winding* allows one common offset per slab, so a single wrap too many or too few makes everything beyond it wrong. That happens at z 6912: the solver puts one wrap too many between w046 and w047. With the wraps on either side of that stretch scored separately it would be 87.6%.
-- *Within each connected sheet* gives every sheet its own offset: can the turns of one strip be trusted relative to each other? I added this column after seeing the other results.
-- Errors come in patches, mostly in the damaged stretch from w034 to w049. At z 3584 the two strips through w040 to w051 are only about half right.
-- The reference follows the numbers in the team's trace names. Between w040 and w047 the traced surfaces themselves disagree with those numbers (w042 mostly lies on the sheet of w041, w046 on that of w045). Counting the bands of the prediction between w046 and w047 supports the names. This choice matters: against the winding of the traced surfaces as they lie, exact winding is 52.4%, 56.5% and 39.7% for the three slabs, in the order of the table. `bench/winding.py` reports both versions.
-- For the five strips in the picture, from the inside out, the share with the right winding relative to their own strip is 97.9% (w019 to w033), 88.6%, 68.4%, 98.4% and 98.6%. The two weak ones run through w033 to w049.
-- After its first score z 3584 was also used to try other weights. None was better, so nothing changed. z 6912 was scored once.
-- For comparison, ScrollFiesta's untangler at z 3584: in small blocks it separates wraps as intended, but over the whole slab 85% of its voxels end up in one component that joins different windings. A few remaining false joins are enough for that. It does not assign windings, and its later assembly step was not tested here.
+![Scroll 1 cross-section](docs/paris4_section.jpg)
 
-Each slab takes 15 to 18 minutes from prediction to mesh on 4 CPU cores and stays below 10 GB of memory. Flattening the strips comes on top.
+**Against the team's whole-scroll fit** (generation 19, a GPU fit guided by human input), with one offset for 125 wraps: **23.5% exact, 42.5% within one.** That was the score fixed in advance, and it is low for two reasons:
 
-## Windows of 512³ voxels against hand traces
+- From about wrap 50 outwards the fit often does not follow the papyrus. In wraps 35 to 49 it lies within 3 voxels of the predicted surface 81 to 93% of the time, further out only about half of the time, not far above the 41% that random placement would give. The close-up below shows the difference on the scan.
+- Further in, the solver itself slips by one wrap between wraps 25 and 45 (orange in the picture).
+
+![Close-up of the outer wraps](docs/paris4_detail.jpg)
+
+*Around wrap 100, 2.5 mm wide.*
+
+So two references made by hand were used as well, each applied to the solver and to the fit in the same way. The second was added after seeing the score above, with its rules written down before its result.
+
+| reference | foliation, no human input | team's fit, human-guided |
+|---|---|---|
+| hand-placed points, "n wraps apart" (about 340 steps) | **96.4%** | 88.1% |
+| hand-placed points, "same wrap" (about 1,090 steps) | **100%** | 96.2% |
+| 21 hand-made segments, 1.3 million points, exact | 78.8% | **83.3%** |
+| 21 hand-made segments, at most one off | **99.1%** | 98.4% |
+
+The points were inputs of the fit, not of foliation. The segments reach out to about wrap 58; there is no reference for the outer half that I would trust. Most of the twelve wrong steps are one empty wrap number between two neighbouring sheets.
+
+**Adding points by hand.** `--points` takes VC3D point collections and makes them part of the solve. With the team's points added, five segments inside wrap 45 rose from 49 to 76% to 77 to 89% exact, but the two around wraps 46 to 58 fell from 84 and 91% to 49%, so the total was slightly worse (73.7%). A slip that is fixed in one place can move to where there are no points. Check the neighbourhood after adding some.
+
+## Test 3: windows of 512³ voxels against hand traces
 
 The scroll team's published traces say which pieces belong together. Each window is 512³ voxels at about 9 µm. No setting was chosen on these 11 windows. The comparison is the untangler (`sheet_decouple`) of [ScrollFiesta](https://github.com/Hob3rMallow/scrollfiesta_public) at commit `2eff022`, unmodified, on the same prediction.
 
@@ -81,14 +102,16 @@ The two largest sheets of each of these windows, flattened and rendered from the
 
 1. **Patches.** Ridges of the smoothed prediction give sub-voxel surface points with normals. Points that touch inside an 8-voxel cell form a patch.
 2. **Relations.** Touching coplanar patches want the *same* number. Patches facing each other along the normal want numbers *at least one apart*. Patches on two sides of a hole whose tangent planes agree want the same number, more weakly.
-3. **Layer numbers.** The sum of these wishes is a convex function of integer differences. For such functions, a labelling that no "shift one subset by one" step can improve is a global optimum, and the best such step is a minimum cut. The solver goes from coarse blocks to the full problem, carries the flow of each cut over to the next, and stops when a cut finds no improvement. That failed cut is the certificate.
+3. **Layer numbers.** The sum of these wishes is a convex function of integer differences. For such functions, a labelling that no "shift one subset by one" step can improve is a global optimum, and the best such step is a minimum cut. The solver goes from coarse blocks to fine, carries the flow of each cut over to the next, and stops when a cut finds no improvement. That failed cut is the certificate.
 4. **Debris.** A second solve counts the relations of small fragments in proportion to their size, so a flake between two wraps cannot break a large sheet.
 5. **Sheets.** The numbers are extended to a smooth field and each sheet is an integer level set of it. Over a hole, the wraps on both sides pin the field, so the missing piece appears at the depth they imply.
 6. **Flattening.** As-rigid-as-possible, started from the scroll's z direction so that long strips stay straight.
 
 False joins are not searched for one by one. A join between two wraps contradicts the stacking around it, and the cheapest consistent answer cuts it.
 
-With the scroll axis given (`--umbilicus`), the numbers become winding numbers: following a sheet once around raises its number by one. The direction of winding is found from the data. With `--strip`, pieces whose winding numbers match along the surface form one sheet, which is what turns a cross-section into long strips.
+With the axis given, the numbers become winding numbers: following a sheet once around raises its number by one. The direction of winding is found from the data.
+
+**Tall regions.** Patches, relations and surfaces are computed in slabs of 256 slices and kept on disk; only the grouped relations of all slabs are in memory for the one joint solve. There are no per-slab results to stitch.
 
 ## Use
 
@@ -96,21 +119,27 @@ With the scroll axis given (`--umbilicus`), the numbers become winding numbers: 
 pip install .
 ```
 
+A tall piece of a scroll, one surface per turn. This is the run of test 1. It keeps about 1 GB per slab in `work` and continues there if interrupted:
+
+```bash
+foliation-scroll https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0139/representations/predictions/surfaces/20250728140407-surface-20260413222639-surface-m7-L0-th0.2.zarr --origin 3072 2048 1280 --size 4864 2816 3712 --umbilicus bench/PHerc0139_axis_9um.json --work work --out turns
+```
+
+`turns/wNNN_R` is piece R of turn N, largest first. `turns/turns.json` lists area, height range, bridged share and flattening distortion. Numbers count from the innermost turn of the region, not from the scroll's own first wrap.
+
+A small region without an axis:
+
 ```bash
 foliation https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0139/representations/predictions/surfaces/20250728140407-surface-20260413222639-surface-m7-L0-th0.2.zarr --origin 4864 3840 1792 --size 512 512 512 --out out
 ```
+
+Render a surface from the CT:
 
 ```bash
 foliation-render out/z04864_y03840_x01792_0000 https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr sheet.png
 ```
 
-`out/sheets.json` lists each sheet with area, winding range, bridged share and flattening distortion. Each tifxyz folder also holds `support.tif`: high where the prediction supports the surface, 0 where it was bridged. Options: `--fill` (largest hole to close), `--step` (grid spacing), `--min-area`, `--tile` (memory), `--workers`, `--obj`, `--umbilicus`, `--strip`.
-
-The strips of a whole cross-section. The axis file in `bench/` is the Vesuvius Challenge's published umbilicus of PHerc0139 (`20260102150214-umbilicus-20260826112529.json`), moved to the 9 µm scan with their published transform:
-
-```bash
-foliation https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0139/representations/predictions/surfaces/20250728140407-surface-20260413222639-surface-m7-L0-th0.2.zarr --origin 5376 2048 1280 --size 256 2816 3712 --umbilicus bench/PHerc0139_axis_9um.json --strip --workers 4 --out strips
-```
+Every tifxyz folder also holds `support.tif`: high where the prediction supports the surface, 0 where it was bridged. Useful options: `--fill` (largest hole to close), `--step` (grid spacing), `--min-area`, `--workers`, `--points`. The axis file in `bench/` is the published umbilicus of PHerc0139 (`20260102150214-umbilicus-20260826112529.json`), moved to the 9 µm scan with the published transform.
 
 ```python
 from foliation import io, pipeline, mesh
@@ -119,19 +148,16 @@ sheets = pipeline.sheets(v.read, v.shape)
 grid, support, distortion = mesh.surface(sheets, 0)
 ```
 
-Large regions are read in tiles, but relations from all tiles are solved together, so there are no seams to stitch.
-
-**Speed** (4 cores, 512³ window, nothing else running): 44, 46 and 47 s from prediction to flattened surfaces on three validation windows. ScrollFiesta's untangler alone takes 19 to 42 s; its meshing step then needed 21 and 29 s per 128³ cube on average in two scrolls (8 cubes each), which extrapolates to 6 to 8 minutes per window with perfect use of 4 cores.
+**Speed** on 4 CPU cores. A 512³ window takes 38 to 47 s from prediction to flattened surfaces. For the tall region: about 110 s per slab for patches, 50 s for relations and 1.5 to 3 minutes for surfaces, 8 to 11 minutes for the joint solve of all 19 slabs, and 26 minutes to flatten and write all turns, so about 2.5 hours in total. The stages were timed separately, some with other jobs running. Peak memory was about 4 GB for this region, and 11 GB for the wider cross-section of Scroll 1, plus 1 to 3 GB per worker when writing. ScrollFiesta's untangler alone takes 19 to 42 s per window; its meshing step then needed 21 and 29 s per 128³ cube on average in two scrolls (8 cubes each), which extrapolates to 6 to 8 minutes per window with perfect use of 4 cores.
 
 ## Limits
 
-- **16% of the traced area is still wrongly joined.** In the cases I looked at, two bands fuse into one in the prediction. Any method must cut somewhere there, this one takes the cheapest place, and the hand traces themselves sometimes hop between bands.
+- **Numbers can slip in damaged stretches**, and everything beyond a slip is off by one. On PHerc0139 this affects about 10% of the traced points. On Scroll 1, sheets are broken into many more pieces (the largest holds 4% of the reference points, against 69% on PHerc0139) and slips are more common. Do not take absolute numbers on Scroll 1 at face value.
+- **16% of the traced area in the windows is still wrongly joined.** In the cases I looked at, two bands fuse into one in the prediction. Any method must cut somewhere there, this one takes the cheapest place.
 - **Not better everywhere.** F1 is lower on PHerc0814_6 (the sheet is split more), more area is wrongly joined on PHerc0814_3, and intact area is lower on PHerc0139_5.
-- **Holes.** Where a traced sheet crosses a hole in the prediction, 54% of 5,244 sampled places were bridged by the right sheet within 3 voxels (20% to 77% by window; six of the 11 windows have such holes). Treat bridged parts as interpolation, `support.tif` marks them.
+- **Holes.** Where a traced sheet crosses a hole in the prediction, 54% of 5,244 sampled places were bridged by the right sheet within 3 voxels (windows of test 3). Treat bridged parts as interpolation, `support.tif` marks them.
 - **Compared at untangling level.** ScrollFiesta's later assembly did not produce a finished mesh in my runs: `grid_weld` ended with an error and I stopped `sheet_assemble` after about 18 minutes. No claim is made about it.
-- **Winding numbers can slip.** One wrap too many or too few in a damaged stretch shifts everything beyond it, as at z 6912 above. Relative numbers within a strip are more reliable than absolute ones.
-- **One scroll.** Winding numbers were scored on PHerc0139 only, because only there are enough consecutive wraps traced.
-- **Size.** The largest region run so far is 256 × 2816 × 3712 voxels. The final solve holds the whole region's graph in memory. No full scroll has been attempted; slabs are not yet joined along z.
+- **Not a full scroll yet.** 46 mm is the tallest region run so far.
 - It can only connect what the prediction shows. It does not look at the CT.
 
 ## Reproduce
@@ -140,17 +166,35 @@ Large regions are read in tiles, but relations from all tiles are solved togethe
 pip install -e '.[test]' connected-components-3d edt && pytest
 ```
 
+Test 1, after the `foliation-scroll` command above (`--alternatives` adds the two simple methods):
+
+```bash
+python bench/bench.py traces data && python bench/winding.py PHerc0139 data work --out turns
+```
+
+Test 2, which downloads 2.6 GB of references. The axis is `umbilicus.json` from the same public folder as the points:
+
+```bash
+foliation-scroll https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/representations/predictions/surfaces/20260411134726-surface-20260413222639-surface-m7-L2-th0.2.zarr --origin 8320 1216 1792 --size 768 4928 5760 --umbilicus umbilicus.json --work work4 --out turns4
+```
+
+```bash
+python bench/winding.py PHercParis4 data work4
+```
+
+Test 3:
+
 ```bash
 python bench/bench.py traces data && python bench/bench.py window data PHerc0139_3 && python bench/bench.py run data PHerc0139_3
 ```
 
-```bash
-python bench/winding.py data 3584 --out slab
-```
+`bench/windows.json` lists all windows, `bench/results.csv` every window score, including the raw prediction and the 12 tuning windows. `bench/winding_*.json` holds the scores of tests 1 and 2.
 
-`bench/windows.json` lists all windows, `bench/results.csv` every score, including the raw prediction and the 12 tuning windows.
+**Protocol, tests 1 and 2.** Slabs z 3584, 5376 and 6912 of PHerc0139 were used for development. The other 16 were scored once, after the settings were frozen. Scroll 1 was run once with the same settings. Afterwards I tried gap-dependent costs on the three development slabs; they did not help and nothing changed. The export of surfaces was fixed after the first scoring; it does not touch the numbering.
 
-**Protocol.** Windows were ranked by traced area and spaced apart. Twelve were used for tuning. Of the 11 validation windows, seven had been scored once with an earlier version before the settings were final; the changes after that were chosen on tuning windows only. The other four (PHerc0139_5, PHerc0139_6, PHerc0814_5, PHerc0814_6) had never been scored by any method: mean F1 there is 0.867 for ScrollFiesta and 0.928 for foliation. Traces were filtered for agreement with the prediction before scoring, without looking at either method, and two windows where under 15% of the traces survived were dropped beforehand. ScrollFiesta was scored at the matching tolerance that suits it best.
+**Correction to version 0.2.0.** That version reported 51.7% for z 6912 and blamed the solver for one wrap too many between w046 and w047. The error was in my reference. The names say w047 follows w046, but the raw prediction shows more than one further band between the two traces (1.15 on average, against 0.1 to 0.4 between all other neighbours), and w042 and w046 mostly lie on the surfaces of w041 and w045. The reference now unwraps each trace once for its full height and leaves w041 to w046 out. I noticed this after seeing the results, so check it yourself: the traces and the prediction alone show it.
+
+**Protocol, test 3.** Windows were ranked by traced area and spaced apart. Twelve were used for tuning. Of the 11 validation windows, seven had been scored once with an earlier version before the settings were final; the changes after that were chosen on tuning windows only. The other four (PHerc0139_5, PHerc0139_6, PHerc0814_5, PHerc0814_6) had never been scored by any method: mean F1 there is 0.867 for ScrollFiesta and 0.928 for foliation. Traces were filtered for agreement with the prediction before scoring, without looking at either method, and two windows where under 15% of the traces survived were dropped beforehand. ScrollFiesta was scored at the matching tolerance that suits it best.
 
 ## Credits
 
