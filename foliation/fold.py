@@ -15,7 +15,7 @@ LASAGNA = (
 )
 VOXEL = 4  # our voxels per voxel of level 4
 OPTIONS = dict(
-    cell=2,  # voxels of level 4 per side of a cell of the field
+    cell=4,  # voxels of level 4 per side of a cell of the field
     seed=0.5,  # |cosine to the outward direction| beyond which the axis fixes the sign of a cell
     core=64.0,  # voxels around the axis left out
     match=0.7,  # |cosine| between a patch and the field below which the field says nothing about it
