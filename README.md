@@ -10,6 +10,7 @@ A prediction is a set of bands with false joins between wraps, holes and torn re
 
 - **46 mm of PHerc0139 in one solve**, whole cross-section, 120 turns. 90.4% of 8.3 million hand-traced points get exactly the right wrap number and 99.2% are at most one off, with two offsets for the entire height.
 - **Tested on Scroll 1 without any adjustment.** On hand-made segments it comes close to the scroll team's human-guided fit without using human input. In the outer half its surfaces stay on the papyrus where the fit often does not, measured with the team's own ink prediction. It also has clear errors there, see below.
+- **Optional: papyrus fibres as extra evidence** in the same solve. On a held-out height of Scroll 1 they raise 57.2% to 61.0% exact and 78.2% to 87.9% within one. The team's human-guided fit is still ahead there (test 4).
 - 4 CPU cores, 16 GB of memory, no GPU, no training, one set of parameters for all five scrolls below.
 - Input: zarr / OME-Zarr (local, `https://`, `s3://`), `.npy`, `.tif`. Output: tifxyz, optional OBJ.
 
@@ -118,6 +119,28 @@ The two largest sheets of each of these windows, flattened and rendered from the
 
 ![Flattened sheets of four scrolls](docs/flattened.jpg)
 
+## Test 4: fibres as extra evidence (new in 0.4.0, optional)
+
+Most slips happen in torn stretches where the surface prediction has nothing: on the hand-made segments of test 2, half of them are wider than 30 voxels. A papyrus fibre often carries on through such a tear. The scroll team publishes fibre predictions, and `--fibres` adds them to the solve. On the first slab of test 2, two points 19 mm apart on one horizontal fibre keep the right wrap 82% of the time, against 52% for the solver without fibres.
+
+| region | | without fibres | with fibres | team's fit, human-guided |
+|---|---|---|---|---|
+| **Scroll 1, z 9984 to 10752, held out** | hand-made segments, exact | 57.2% | 61.0% | **64.0%** |
+| | at most one off | 78.2% | 87.9% | **93.4%** |
+| | hand-placed points, "n wraps apart" / "same wrap" | 76.3% / 98.2% | 80.0% / **98.6%** | **80.1%** / 89.5% |
+| Scroll 1, z 8320 to 9088, development | hand-made segments, exact | 78.8% | **92.1%** | 83.3% |
+| | at most one off | **99.1%** | 98.7% | 98.4% |
+| | against the team's fit, one offset for 125 wraps | **23.5%** | 19.2% | |
+| PHerc0139, all 19 slabs of test 1 | traces, exact | **90.4%** | 89.9% | |
+| | traces, at most one off | 99.2% | 99.1% | |
+| | largest connected sheet, share of traced points | 69% | **99.8%** | |
+
+- **The held-out row is the one to trust.** The weights were chosen on one slab of the development region. The large gain there does not carry over in full: on the held-out region 17 of 21 segments improve, 3 get worse, and the team's fit stays ahead.
+- **The first held-out run failed.** Both runs, with and without fibres, came out at about 25% exact. The automatic check of the winding direction had picked the wrong one, by a margin of 0.4%. That was a weakness of 0.3.0, not of the fibres. The check now uses only the inner wraps of three slabs, and the program stops and asks for `--hand` if the margin is below 2%. At ten heights of two scrolls it was right nine times; the miss had a margin of 0.2% and would now stop. The table shows the repeat, with nothing else changed. The directions in tests 1 and 2 were right.
+- On PHerc0139 the fibres connect almost everything into one sheet, but do not make the numbers more accurate. They come from another scan there, moved with the published transform.
+- In the first slab of the development region, wraps 16 to 43 now agree 99 to 100% with the team's fit under one offset. At about wrap 45 the two differ by one. The raw prediction shows a sheet the fit misses on one side of the turn, and an empty number of the solver on the other. I could not settle which is right.
+- The fibre model comes from the scroll team, and I cannot rule out that it was trained on traces from the same scrolls.
+
 ## How it works
 
 1. **Patches.** Ridges of the smoothed prediction give sub-voxel surface points with normals. Points that touch inside an 8-voxel cell form a patch.
@@ -129,7 +152,9 @@ The two largest sheets of each of these windows, flattened and rendered from the
 
 False joins are not searched for one by one. A join between two wraps contradicts the stacking around it, and the cheapest consistent answer cuts it.
 
-With the axis given, the numbers become winding numbers: following a sheet once around raises its number by one. The direction of winding is found from the data.
+With the axis given, the numbers become winding numbers: following a sheet once around raises its number by one. The direction of winding is found from the inner wraps; if they do not settle it, the program asks for `--hand`.
+
+**Fibres.** Horizontal fibres lie on the predicted surface, vertical ones 4 to 5 voxels behind it, so only the horizontal ones are used. Each fibre is traced through the prediction, cut into pieces of 32 points, and every piece becomes a node of the solve, tied to the patches it lies on and to the next piece. A patch assigned to the wrong fibre is outvoted, and the optimum stays certified.
 
 **Tall regions.** Patches, relations and surfaces are computed in slabs of 256 slices and kept on disk; only the grouped relations of all slabs are in memory for the one joint solve. There are no per-slab results to stitch.
 
@@ -146,6 +171,18 @@ foliation-scroll https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0139
 ```
 
 `turns/wNNN_R` is piece R of turn N, largest first. `turns/turns.json` lists area, height range, bridged share and flattening distortion. Numbers count from the innermost turn of the region, not from the scroll's own first wrap.
+
+With fibres, from the same scan (Scroll 1):
+
+```bash
+foliation-scroll https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/representations/predictions/surfaces/20260411134726-surface-20260413222639-surface-m7-L2-th0.2.zarr --origin 9984 1216 1792 --size 768 5248 5888 --umbilicus umbilicus.json --work work5 --out turns5 --fibres https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/representations/predictions/fibers/20260411134726-fibers-20260915212757-L1/PHercParis4-20260411134726-las-sd1-7ff0ce6c.lasagna.json
+```
+
+For fibres from another scan, `--fibres-to` takes a 3 × 4 matrix (z y x) from fibre voxels to voxels of the surface prediction. For PHerc0139, add this to the command of test 1:
+
+```bash
+--fibres https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0139/representations/predictions/fibers/20260102150214-fibers-20260915212757-L1/PHerc0139-20260102150214-las-sd1-59ad8624.lasagna.json --fibres-to 2.05708 -0.0118754 0.0232907 624.036 -0.0113721 -2.0544 0.0788071 6689.24 0.0223259 -0.0777231 -2.05523 6677.5
+```
 
 A small region without an axis:
 
@@ -165,19 +202,21 @@ The ink figure above, turn by turn (the scan's z axis points down in the output,
 foliation-render turns4/w035_0 https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/representations/predictions/ink-3d/20260411134726-ink3d-20260428123845-v3-78k-fullsup.zarr ink.png --level 2 --layers -8 8 --max
 ```
 
-Every tifxyz folder also holds `support.tif`: high where the prediction supports the surface, 0 where it was bridged. Useful options: `--fill` (largest hole to close), `--step` (grid spacing), `--min-area`, `--workers`, `--points`. The axis file in `bench/` is the published umbilicus of PHerc0139 (`20260102150214-umbilicus-20260826112529.json`), moved to the 9 µm scan with the published transform.
+Every tifxyz folder also holds `support.tif`: high where the prediction supports the surface, 0 where it was bridged. Useful options: `--fill` (largest hole to close), `--step` (grid spacing), `--min-area`, `--workers`, `--points`, `--fibres`, `--hand`. The axis file in `bench/` is the published umbilicus of PHerc0139 (`20260102150214-umbilicus-20260826112529.json`), moved to the 9 µm scan with the published transform.
 
 ```python
 from foliation import io, pipeline, mesh
+
 v = io.Volume('prediction.zarr')
 sheets = pipeline.sheets(v.read, v.shape)
 grid, support, distortion = mesh.surface(sheets, 0)
 ```
 
-**Speed** on 4 CPU cores. A 512³ window takes 38 to 47 s from prediction to flattened surfaces. For the tall region: about 110 s per slab for patches, 50 s for relations and 1.5 to 3 minutes for surfaces, 8 to 11 minutes for the joint solve of all 19 slabs, and 26 minutes to flatten and write all turns, so about 2.5 hours in total. The stages were timed separately, some with other jobs running. Peak memory was about 4 GB for this region, and 11 GB for the wider cross-section of Scroll 1, plus 1 to 3 GB per worker when writing. ScrollFiesta's untangler alone takes 19 to 42 s per window; its meshing step then needed 21 and 29 s per 128³ cube on average in two scrolls (8 cubes each), which extrapolates to 6 to 8 minutes per window with perfect use of 4 cores.
+**Speed** on 4 CPU cores. A 512³ window takes 38 to 47 s from prediction to flattened surfaces. For the tall region: about 110 s per slab for patches, 50 s for relations and 1.5 to 3 minutes for surfaces, 8 to 11 minutes for the joint solve of all 19 slabs, and 26 minutes to flatten and write all turns, so about 2.5 hours in total. The stages were timed separately, some with other jobs running. Fibres add 60 to 100 s per slab. The joint solve depends on the damage: 7 minutes with fibres for the three slabs of test 2, about 45 for the held-out region (with a second solve running), 23 for all of PHerc0139. Peak memory was about 4 GB for the tall region without fibres, and 11 GB for the wider cross-section of Scroll 1, plus 1 to 3 GB per worker when writing. ScrollFiesta's untangler alone takes 19 to 42 s per window; its meshing step then needed 21 and 29 s per 128³ cube on average in two scrolls (8 cubes each), which extrapolates to 6 to 8 minutes per window with perfect use of 4 cores.
 
 ## Limits
 
+- **Accuracy depends on the region.** 78.8% exact on one height of Scroll 1, 57.2% on another (61.0% with fibres).
 - **Numbers can slip in damaged stretches**, and everything beyond a slip is off by one. On PHerc0139 this affects about 10% of the traced points. On Scroll 1, sheets are broken into many more pieces (the largest holds 4% of the reference points, against 69% on PHerc0139) and slips are more common. Do not take absolute numbers on Scroll 1 at face value.
 - **16% of the traced area in the windows is still wrongly joined.** In the cases I looked at, two bands fuse into one in the prediction. Any method must cut somewhere there, this one takes the cheapest place.
 - **Not better everywhere.** F1 is lower on PHerc0814_6 (the sheet is split more), more area is wrongly joined on PHerc0814_3, and intact area is lower on PHerc0139_5.
@@ -220,9 +259,13 @@ Test 3:
 python bench/bench.py traces data && python bench/bench.py window data PHerc0139_3 && python bench/bench.py run data PHerc0139_3
 ```
 
-`bench/windows.json` lists all windows, `bench/results.csv` every window score, including the raw prediction and the 12 tuning windows. `bench/winding_*.json` and `bench/ink_PHercParis4.json` hold the scores of tests 1 and 2.
+`bench/windows.json` lists all windows, `bench/results.csv` every window score, including the raw prediction and the 12 tuning windows. `bench/winding_*.json` and `bench/ink_PHercParis4.json` hold the scores of tests 1, 2 and 4, including the failed first run.
+
+Test 4 is scored like test 2, with the work directory of the run with fibres.
 
 **Protocol, tests 1 and 2.** Slabs z 3584, 5376 and 6912 of PHerc0139 were used for development. The other 16 were scored once, after the settings were frozen. Scroll 1 was run once with the same settings. Afterwards I tried gap-dependent costs on the three development slabs; they did not help and nothing changed. The export of surfaces was fixed after the first scoring; it does not touch the numbering.
+
+**Protocol, test 4.** Fibre settings were chosen on slab z 8320 of Scroll 1 and checked on z 8576 and 8832 (80.5 to 93.1% and 75.7 to 93.2%, each slab solved alone). A higher price for empty wrap numbers was tried there and dropped. Then everything was frozen. The held-out height is the one with the most hand-placed points at least 256 slices away; it was picked and written down before anything was run there. PHerc0139 was run once with the same settings. After the failed first run only the direction check changed.
 
 **Correction to version 0.2.0.** That version reported 51.7% for z 6912 and blamed the solver for one wrap too many between w046 and w047. The error was in my reference. The names say w047 follows w046, but the raw prediction shows more than one further band between the two traces (1.15 on average, against 0.1 to 0.4 between all other neighbours), and w042 and w046 mostly lie on the surfaces of w041 and w045. The reference now unwraps each trace once for its full height and leaves w041 to w046 out. I noticed this after seeing the results, so check it yourself: the traces and the prediction alone show it.
 

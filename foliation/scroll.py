@@ -14,7 +14,7 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
-from . import field, graph, io, mesh, pipeline
+from . import fibres, field, graph, io, mesh, pipeline
 from .solve import SCALE, Problem, cascade
 
 REACH, SIZES = 24.0, (96, 48, 24, 16)  # largest gap to bridge and group sizes, in voxels
@@ -114,7 +114,7 @@ def merge(n, i, j, d, w):
 class Joint:
     """Slabs `ks` as one problem. Patches that touch firmly inside a coarse cell move together (see solve.cascade)."""
 
-    def __init__(s, ks, relations, patches, sizes=SIZES):
+    def __init__(s, ks, relations, patches, sizes=SIZES, threads=None):
         s.at, s.group, C, cnt, R = {}, {}, [], [], []
         s.n = 0
         whole = lambda r, e: (r[e + 'ik'] == 0) & (r[e + 'jk'] == 0)
@@ -147,7 +147,27 @@ class Joint:
                 one.append(merge(s.n, i[u], j[u], d[u], w[u]))
             R.append(one)
         s.pins = (np.zeros(0, np.int64),) * 3
-        s.cont, s.stack = (tuple(np.concatenate(v) for v in zip(*(r[e] for r in R))) for e in (0, 1))
+        if threads:  # the pieces of the fibres follow after the groups of patches
+            for k in ks:
+                r = threads(k)
+                y = s.n + r['piece']
+                g = s.at[k] + s.group[k][r['patch']]
+                o = s.n + r['along']
+                s.n += len(r['C'])
+                R.append(
+                    [
+                        merge(
+                            s.n,
+                            np.r_[g, o - 1],
+                            np.r_[y, o],
+                            np.r_[r['d'], r['step']],
+                            np.r_[fibres.WEIGHT * r['count'], np.full(len(o), fibres.ALONG)],
+                        )
+                    ]
+                )
+                C.append(r['C'])
+                cnt.append(np.zeros(len(r['C'])))
+        s.cont, s.stack = (tuple(np.concatenate(v) for v in zip(*(r[e] for r in R if len(r) > e))) for e in (0, 1))
         s.C, s.cnt = np.concatenate(C), np.concatenate(cnt)
 
     def nodes(s, k, r, e):
@@ -210,7 +230,20 @@ class Joint:
 
 class Scroll:
     def __init__(
-        s, path, origin, shape, centre, work, level='0', hand=None, points=(), tile=512, slab=256, workers=4, log=print
+        s,
+        path,
+        origin,
+        shape,
+        centre,
+        work,
+        level='0',
+        hand=None,
+        points=(),
+        threads=None,
+        tile=512,
+        slab=256,
+        workers=4,
+        log=print,
     ):
         s.path, s.origin, s.shape, s.level, s.work, s.tile, s.slab, s.workers = (
             path,
@@ -228,6 +261,7 @@ class Scroll:
         s.log = lambda m: log(f'[{time.time() - t0:7.1f}s] {m}') if log else None
         os.makedirs(work, exist_ok=True)
         s.points = [(P - s.origin, w) for P, w in points]
+        s.threads = threads
         me = dict(path=path, origin=[int(v) for v in s.origin], shape=list(s.shape), level=level, slab=slab)
         f = s.file('region.json')
         if os.path.exists(f):
@@ -237,6 +271,12 @@ class Scroll:
                 raise ValueError(f'{work} belongs to another region: {old}')
             if s.axis.hand is None:
                 s.axis.hand = hand
+            elif hand is None:
+                json.dump(dict(me, hand=s.axis.hand), open(f, 'w'))
+            elif hand != s.axis.hand:
+                raise ValueError(
+                    f'{work} was computed with the direction of winding {hand:+d}: use a new work directory'
+                )
         else:
             json.dump(dict(me, hand=hand) if hand else me, open(f, 'w'))
 
@@ -301,7 +341,7 @@ class Scroll:
                 del out, away, key, od
 
     # 2. weighted relations, each owned by one slab
-    def relate(s, k, hand=None, block=4096):
+    def relate(s, k, hand=None, block=4096, box=None):
         ax = s.axis if hand is None else graph.Axis(s.axis.centre, hand)
         parts = []
         m = len(s.load('patches', k)['key'])
@@ -312,8 +352,8 @@ class Scroll:
             c[0], c[-1] = -np.inf, np.inf
             return list(zip(c[:-1], c[1:]))
 
-        for y0, y1 in cuts(s.shape[1]):
-            for x0, x1 in cuts(s.shape[2]):
+        for y0, y1 in cuts(s.shape[1]) if box is None else [(box[0][0], box[1][0])]:
+            for x0, x1 in cuts(s.shape[2]) if box is None else [(box[0][1], box[1][1])]:
                 b = Block(
                     lambda j: s.load('patches', j),
                     k,
@@ -346,26 +386,63 @@ class Scroll:
                 del b, g
         return dict({n: np.concatenate([p[n] for p in parts]) for n in parts[0]}, turn=turn, sign=sign)
 
-    def direction(s, b=0.05):
-        """The direction of winding which the middle slab contradicts less."""
+    def direction(s, b=0.05, half=640, least=0.02):
+        """The direction of winding which the inner wraps of three slabs contradict less. Further out a turn is long and torn so
+        often that either direction can be had at almost the same price."""
         if s.axis.hand is not None:
             return
-        k = s.n // 2
-        E = {}
-        for h in (1, -1):
-            r = s.relate(k, h)
-            p = Joint((k,), lambda _: r, lambda _: s.load('patches', k), (96, 48)).problem(1.0, b)
-            E[h] = p.energy(p.solve())
-        s.axis.hand = min(E, key=E.get)
+        E = {1: 0, -1: 0}
+        for k in sorted({0, s.n // 2, s.n - 1}):
+            z = s.slab * k, min(s.slab * (k + 1), s.shape[0])
+            c = s.axis.centre(np.array([sum(z) / 2]))[0, 1:]
+            lo, hi = np.maximum(c - half, 0).astype(int), np.minimum(c + half, s.shape[1:]).astype(int)
+            p = s.load('patches', k)
+            if (hi <= lo).any() or not ((p['C'][:, 1:] >= lo) & (p['C'][:, 1:] < hi)).all(1).any():
+                continue
+            Q = s.trace((z[0], *lo), (z[1], *hi)) if s.threads else None
+            for h in E:
+                r = s.relate(k, h, box=(lo, hi))
+                v = Q and fibres.relations(
+                    *Q, p['C'].astype(float), p['N'].astype(float), r['turn'], graph.Axis(s.axis.centre, h)
+                )
+                q = Joint((k,), lambda _: r, lambda _: p, (96, 48), v and (lambda _: v)).problem(1.0, b)
+                E[h] += q.energy(q.solve())
+        best = min(E, key=E.get)
+        margin = E[-best] / max(E[best], 1) - 1
+        s.log(f'direction of winding: {best:+d} (the other one contradicts the data {100 * margin:.1f}% more)')
+        if margin < least:
+            raise ValueError(
+                f'the direction of winding is not clear here ({best:+d} by {100 * margin:.1f}%): give it with --hand 1 or --hand -1. It is the same at every height of a scroll'
+            )
+        s.axis.hand = best
         f = s.file('region.json')
         me = dict(json.load(open(f)), hand=s.axis.hand)
         json.dump(me, open(f, 'w'))
-        s.log(f'direction of winding: {s.axis.hand:+d} (energy {E[1]} for +1, {E[-1]} for -1)')
 
     def relations(s):
         for k in s.missing('relations'):
             s.save(f'relations{k:03d}.npz', **s.relate(k))
             s.log(f'slab {k + 1}/{s.n}: relations')
+
+    def trace(s, lo, hi):
+        """Fibres in a box of the region: points and the number of their fibre."""
+        V, a = s.threads.read(s.origin + lo, s.origin + hi)
+        q, f = fibres.trace(*V)
+        return s.threads.points(q.astype(np.float64) + a) - s.origin, f
+
+    def follow(s):
+        me = json.dumps([s.threads.path, s.threads.to.tolist()])
+        for k in range(s.n):
+            if k not in s.missing('fibres') and str(s.load('fibres', k)['of']) == me:
+                continue
+            z0, z1 = s.slab * k, min(s.slab * (k + 1), s.shape[0])
+            Q, f = s.trace((z0, 0, 0), (z1, *s.shape[1:]))
+            p = s.load('patches', k)
+            r = fibres.relations(
+                Q, f, p['C'].astype(np.float64), p['N'].astype(np.float64), s.load('relations', k)['turn'], s.axis
+            )
+            s.save(f'fibres{k:03d}.npz', of=me, **r)
+            s.log(f'slab {k + 1}/{s.n}: {len(np.unique(f))} fibres, {len(r["C"])} pieces of those around the scroll')
 
     # 3. one solve
     def pins(s, J, reach=12.0, off=4.0):
@@ -402,19 +479,22 @@ class Scroll:
         return node[i[e]], node[j[e]], d[e]
 
     def solve(s, a=1.0, b=0.05, settle=8000, min_points=150):
-        me = hashlib.sha256(b''.join(v.tobytes() for q in s.points for v in q)).hexdigest()
+        me = b''.join(v.tobytes() for q in s.points for v in q)
+        me = hashlib.sha256(me + (str(s.load('fibres', 0)['of']).encode() if s.threads else b'')).hexdigest()
         if (
             not s.missing('layers')
             and str(s.load('layers', 0)['points'] if 'points' in s.load('layers', 0) else hashlib.sha256().hexdigest())
             == me
         ):
             return
-        for k in range(s.n):  # surfaces of an earlier solve with other points
+        for k in range(s.n):  # surfaces of an earlier solve with other points or fibres
             for kind in ('layers', 'surface'):
                 if os.path.exists(s.file(f'{kind}{k:03d}.npz')):
                     os.remove(s.file(f'{kind}{k:03d}.npz'))
         rel = lambda k: s.load('relations', k)
-        J = Joint(range(s.n), rel, lambda k: s.load('patches', k))
+        J = Joint(
+            range(s.n), rel, lambda k: s.load('patches', k), threads=s.threads and (lambda k: s.load('fibres', k))
+        )
         J.pins = s.pins(J) if s.points else J.pins
         s.log(f'{s.n} slabs, {J.n} groups of patches, {len(J.cont[0]) + len(J.stack[0])} relations')
         x, ok = J.solve(a, b, settle, s.log)
@@ -602,6 +682,7 @@ class Scroll:
         s.extract()
         s.direction()
         s.relations()
+        s.threads and s.follow()
         s.solve()
         [s.surface(k) for k in s.missing('surface')]
 
@@ -675,16 +756,35 @@ def main(argv=None):
     p.add_argument('--out', required=True)
     p.add_argument('--workers', type=int, default=4)
     p.add_argument(
+        '--hand',
+        type=int,
+        choices=(1, -1),
+        help='direction of winding, the same for a whole scroll; default: found from the data',
+    )
+    p.add_argument(
         '--points',
         nargs='*',
         default=[],
         help='VC3D point collections (JSON): points on the same wrap or with relative winding numbers. After adding points, run the same command again: only the solve and the surfaces are repeated',
     )
     p.add_argument('--points-scale', type=float, default=1.0, help='from point to prediction coordinates')
+    p.add_argument(
+        '--fibres',
+        help='published fibre prediction (*.lasagna.json) of the same scan: fibres that run around the scroll keep the wraps apart where the surface prediction is torn',
+    )
+    p.add_argument(
+        '--fibres-to',
+        type=float,
+        nargs='+',
+        default=[2.0],
+        help='from voxels of the fibre prediction to voxels of the surface prediction: a factor, or 12 numbers, the rows of a 3 x 4 matrix in the order z y x',
+    )
     p.add_argument('--fill', type=float, default=100.0, help='close holes up to about twice this radius, in voxels')
     p.add_argument('--min-area', type=float, default=20000.0, help='drop smaller pieces, in square voxels')
     p.add_argument('--step', type=float, default=20.0, help='voxels between tifxyz nodes')
     a = p.parse_args(argv)
+    if len(a.fibres_to) not in (1, 12):
+        p.error('--fibres-to takes 1 or 12 numbers')
     size = a.size or np.array(io.Volume(a.prediction, a.level).shape) - a.origin
     t = time.time()
     s = Scroll(
@@ -694,7 +794,10 @@ def main(argv=None):
         io.load_umbilicus(a.umbilicus, a.umbilicus_scale),
         a.work,
         a.level,
+        hand=a.hand,
         points=[c for f in a.points for c in load_points(f, a.points_scale)],
+        threads=a.fibres
+        and fibres.Fibres(a.fibres, a.fibres_to[0] if len(a.fibres_to) == 1 else np.reshape(a.fibres_to, (3, 4))),
         workers=a.workers,
     )
     s.run()

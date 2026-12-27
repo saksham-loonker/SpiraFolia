@@ -3,6 +3,7 @@
 import json
 import os
 import numpy as np
+import pytest
 from test_geometry import scroll
 from foliation import io
 from foliation.scroll import Scroll, load_points, main
@@ -62,6 +63,26 @@ def test_an_interrupted_run_continues_and_other_regions_are_refused(tmp_path):
         assert False
     except ValueError:
         pass
+
+
+def test_direction_of_winding_is_found_kept_and_not_guessed(tmp_path):
+    for hand in (1, -1):
+        d = tmp_path / str(hand)
+        d.mkdir()
+        path, a, c = tall(d, hand)
+        s = make(path, a, c, d / 'w')
+        s.extract()
+        s.direction()
+        assert s.axis.hand == hand and make(path, a, c, d / 'w').axis.hand == hand
+        with pytest.raises(ValueError):
+            make(path, a, c, d / 'w', hand=-hand)
+    r = np.linalg.norm(np.mgrid[:128, :160, :160][1:] - 80.0, axis=0)  # closed rings: neither direction is right
+    a = (np.abs(r / 12 - np.rint(r / 12)) < 0.12).astype(np.uint8) * 255
+    np.save(tmp_path / 'r.npy', a)
+    s = make(str(tmp_path / 'r.npy'), a, lambda z: np.stack([z, 0 * z + 80, 0 * z + 80], -1), tmp_path / 'r')
+    s.extract()
+    with pytest.raises(ValueError, match='--hand'):
+        s.direction()
 
 
 def test_command_line(tmp_path):
