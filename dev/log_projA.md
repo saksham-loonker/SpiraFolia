@@ -58,3 +58,65 @@ Same energy, same start, same moves; only storage differs, so the labels are the
 - contraction by sort, search and one pass; the first full problem is freed before the second is built; int32 group numbers.
 Tests: tests/test_compact.py (60 random problems against the 0.5.0 moves written out plainly, small and beyond int32; contraction
 against a dictionary), all 186 tests of the suite pass (61 s).
+
+## 2026-12-27  Other programs that solve a whole scroll (read, not run)
+
+windvote (github.com/Polymindefinitivo/windvote, commit 8298f4a, PHerc0332):
+- whole scroll (92 mm) as one problem, 637,744 patches (REPORT.md lines 43-45); nodes are patches of up to 1000 cells of 8 fit
+  voxels, one integer each (REPORT.md lines 31-34), 69 million cells (line 268);
+- 77 min on two CPU cores, never more than 4 GB of memory, about 8 GB of disk (REPORT.md lines 268-280);
+- "solved to the global optimum with minimum cuts, for the whole scroll at once" (README.md, How it works, step 4), after a
+  lossless reduction; moves of 4, 2 and 1 (windvote/votes.py:50); slabs only for memory, their touching slices vote on each
+  other (REPORT.md lines 43-45);
+- in the code, capacities and energies are double, a move counts if it lowers the energy by more than 1e-9 relative, and the
+  loop also stops after 400 moves; it returns the number of moves, not an optimality flag (windvote/native/graph.cpp:356-413;
+  votes.py:50, 67-70). Three passes of patches, votes and solve, so the whole pipeline is not one optimum (REPORT.md "Repeat").
+- scores, its own figures: PHerc0332 slice lines 65.3 / 88.9 % within a quarter / half winding; PHerc0139 slices 480-544 of
+  its 77 um grid against 37 traced windings 79.0 % exact, 99.1 % within one (REPORT.md section PHerc0139).
+
+pherc139-unrolled (github.com/AndreasHad04/pherc139-unrolled, commit 0462848):
+- 118 turns over 17.9 cm, planes 1,404 to 20,514, 11,853 cm2 (README.md "What came out"); the whole height;
+- one number per sheet per tile of the team's winding surface model v3, "all solved together for the whole scroll, 64.7 million
+  points" (README.md "What I tried", 1-2);
+- no memory, run time, hardware or exactness claim in the README, and the solver's code is not published ("The code follows
+  under MIT in January", line 53), so neither its memory nor its optimality can be checked. Its settings were chosen among eight
+  with the team's hand fibres in view (README.md line 113);
+- its own checks: by eye, about one jump or cut fold every 6 cm of line; 15 % of the papyrus on no turn.
+
+foliation solves far more unknowns than either (2.4 million groups for 46 mm of PHerc0139, out of 51 million patches) with
+integer capacities and ends on a failed cut of the full problem, which is the certificate. It has not solved a whole scroll.
+
+## 2026-12-27 19:40-21:14  25 slabs (z 3072..9472), same y/x box
+
+Slabs 18..24 extracted, relations computed with the frozen code (dev/projA/pipeline2.sh; new files compressed, level 1; peak
+7.5 to 9.3 GB and 88 to 111 s per slab of relations; extraction about 2.5 to 3 min per slab, 1.7 GB in the main process and
+2.9 GB per worker). Relations of slabs 0..17 linked from test 1. Then both solves, one after the other (dev/projA/part.sh):
+
+| code | peak | solve time | certified | layers |
+|---|---|---|---|---|
+| 0.5.0 | 9.348 GB | 2473.4 s | yes | reference |
+| compact | 3.828 GB | 1984.6 s | yes | all 200 arrays identical (sha256 per array, hash.py) |
+
+4,619,540 groups, 28,388,163 relations.
+
+One flaw of this region: relations of slab 17 are test 1's, computed against test 1's slab 18 (cut off at z 7936), while
+slab 18 was extracted again here with the slabs above. Indices across the 17/18 boundary are therefore partly wrong. Both
+codes solve the same input, so the identity check holds, and the size of the problem is hardly affected; the numbering of
+this region should not be used.
+
+## 2026-12-27 20:10  Slabs are not alike (dev/projA/slabstat.py, one slab alone, frozen code)
+
+| slab | patches | raw continuity | raw stacking | groups | merged relations |
+|---|---|---|---|---|---|
+| 5 | 2,454,660 | 9,861,322 | 7,315,696 | 84,549 | 510,057 |
+| 12 | 2,810,982 | 11,279,584 | 8,603,723 | 143,116 | 833,846 |
+| 17 | 2,896,817 | 11,677,718 | 8,797,394 | 123,852 | 733,652 |
+| 18 | 3,141,790 | 12,483,441 | 9,926,336 | 203,660 | 1,203,951 |
+| 19 | 3,434,019 | 12,991,716 | 10,869,694 | 434,567 | 2,485,178 |
+| 21 | 3,432,810 | 13,495,578 | 10,918,703 | 310,224 | 1,854,332 |
+| 23 | 3,627,609 | 13,517,012 | 11,497,291 | 535,010 | 3,034,014 |
+
+Slabs 19 to 24 hold more patches (+35%) and, more important, group far less well (the grouping splits a group that is stacked on
+itself), so 6 more slabs doubled the joint problem (14.9 to 28.4 million relations). Memory does not grow linearly with the
+number of slabs; it grows with the number of merged relations, which depends on how disordered the scroll is at that height.
+Any extrapolation "per slab" from test 1 alone would be far too low.
