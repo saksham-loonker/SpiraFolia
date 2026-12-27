@@ -566,9 +566,9 @@ class Scroll:
         e -= N * np.einsum('ij,ij->i', e, N)[:, None]
         e /= np.linalg.norm(e, axis=1, keepdims=True) + 1e-9
         f = np.cross(N, e)
-        P = np.concatenate(
-            [C + (spread * size)[:, None] * (u * e + v * f) for u in (-1, 0, 1) for v in (-1, 0, 1)]
-        ).astype(np.float32)
+        P = np.empty((9 * len(C), 3), np.float32)  # filled block by block: the same values without a float64 copy
+        for t, (u, v) in enumerate((u, v) for u in (-1, 0, 1) for v in (-1, 0, 1)):
+            P[t * len(C) : (t + 1) * len(C)] = C + (spread * size)[:, None] * (u * e + v * f)
         turn = np.tile(val, 9).astype(np.float32)  # a patch is flat to 0.15 voxels: nine points stand for it
         w = turn + ((s.axis.turn(P) - turn + 0.5) % 1 - 0.5).astype(np.float32)
         m = [~up, ~dn]
