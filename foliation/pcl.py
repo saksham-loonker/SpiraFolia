@@ -12,8 +12,8 @@ reads as a point-collection role:
                           MAX_STEP (a sheet missing between two surfaces, or a numbering error between them: on the
                           hand-made segments of Scroll 1 such steps were right about 60% of the time, steps of one
                           93 to 99%); pieces of one point are left out. If foliation-confidence has run on SURFACES,
-                          every point carries `confidence` (the slip margin at that vertex, in units of the weight of
-                          one firm contact) and every collection `metadata.confidence`, the smallest of its points: a
+                          every point carries `confidence` (the slip margin at that vertex per ridge point of the
+                          set it moves, foliation-confidence) and every collection `metadata.confidence`, the smallest of its points: a
                           weight for whoever uses the collections. The published spiral fit weighs point collections
                           per sampling group, not per point, so it does not read these by itself.
 
@@ -90,11 +90,11 @@ def collections(rows, dz=64.0, rays=32, max_step=1, near=10.0):
             for q in part:
                 pts[str(pid)] = dict(p=[round(float(v), 3) for v in q[6:9]], wind_a=float(q[5]))
                 if len(q) > 9 and np.isfinite(q[9]):
-                    pts[str(pid)]['confidence'] = round(float(q[9]), 3)
+                    pts[str(pid)]['confidence'] = float(f'{q[9]:.4g}')
                 pid += 1
             meta = dict(winding_is_absolute=False)
             if len(part[0]) > 9 and np.isfinite(part[:, 9]).all():  # the weakest point: how sure the whole ray is
-                meta['confidence'] = round(float(part[:, 9].min()), 3)
+                meta['confidence'] = float(f'{part[:, 9].min():.4g}')
             rel[str(len(rel) + 1)] = dict(name=f'foliation z{z} ray{ray}of{rays}', metadata=meta, points=pts)
     doc = lambda c: dict(vc_pointcollections_json_version='1', collections=c)  # noqa: E731
     return (
