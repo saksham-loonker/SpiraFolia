@@ -1,0 +1,232 @@
+{
+ "30-44": {
+  "fit": {
+   "area_cm2": 47.3558,
+   "contrast": {
+    "fullsup": 0.4688,
+    "student": 0.6027
+   },
+   "size3": 0.4537,
+   "size3_null": 0.2352,
+   "size8": 0.9523,
+   "size8_null": 0.8123
+  },
+  "foliation": {
+   "area_cm2": 46.7792,
+   "contrast": {
+    "fullsup": 0.5471,
+    "student": 0.678
+   },
+   "size3": 0.4639,
+   "size3_null": 0.2099,
+   "size8": 0.895,
+   "size8_null": 0.8012
+  },
+  "matched": {
+   "area_cm2": 42.7369,
+   "blocks": 133,
+   "fit": {
+    "fullsup": 0.4762,
+    "student": 0.6069
+   },
+   "foliation": {
+    "fullsup": 0.5437,
+    "student": 0.6768
+   },
+   "difference_95": {
+    "fullsup": [
+     0.0298,
+     0.1025
+    ],
+    "student": [
+     0.036,
+     0.1105
+    ]
+   }
+  }
+ },
+ "60-74": {
+  "fit": {
+   "area_cm2": 91.8974,
+   "contrast": {
+    "fullsup": 0.0801,
+    "student": 0.0439
+   },
+   "size3": 0.3736,
+   "size3_null": 0.3468,
+   "size8": 1.3321,
+   "size8_null": 1.301
+  },
+  "foliation": {
+   "area_cm2": 79.2845,
+   "contrast": {
+    "fullsup": 0.2067,
+    "student": 0.2914
+   },
+   "size3": 0.3833,
+   "size3_null": 0.306,
+   "size8": 1.0617,
+   "size8_null": 1.1245
+  },
+  "matched": {
+   "area_cm2": 70.5025,
+   "blocks": 229,
+   "fit": {
+    "fullsup": 0.079,
+    "student": 0.0458
+   },
+   "foliation": {
+    "fullsup": 0.1915,
+    "student": 0.2785
+   },
+   "difference_95": {
+    "fullsup": [
+     0.0694,
+     0.166
+    ],
+    "student": [
+     0.1917,
+     0.2656
+    ]
+   }
+  }
+ },
+ "75-89": {
+  "fit": {
+   "area_cm2": 111.8417,
+   "contrast": {
+    "fullsup": 0.0281,
+    "student": 0.0488
+   },
+   "size3": 0.2622,
+   "size3_null": 0.2667,
+   "size8": 0.7155,
+   "size8_null": 0.7207
+  },
+  "foliation": {
+   "area_cm2": 105.1394,
+   "contrast": {
+    "fullsup": 0.3053,
+    "student": 0.3075
+   },
+   "size3": 0.3079,
+   "size3_null": 0.2094,
+   "size8": 0.5873,
+   "size8_null": 0.6284
+  },
+  "matched": {
+   "area_cm2": 90.9118,
+   "blocks": 275,
+   "fit": {
+    "fullsup": 0.0353,
+    "student": 0.0549
+   },
+   "foliation": {
+    "fullsup": 0.3076,
+    "student": 0.3138
+   },
+   "difference_95": {
+    "fullsup": [
+     0.2282,
+     0.3008
+    ],
+    "student": [
+     0.2148,
+     0.3013
+    ]
+   }
+  }
+ },
+ "90-104": {
+  "fit": {
+   "area_cm2": 138.2731,
+   "contrast": {
+    "fullsup": 0.0678,
+    "student": 0.0533
+   },
+   "size3": 0.4767,
+   "size3_null": 0.4305,
+   "size8": 1.7065,
+   "size8_null": 1.761
+  },
+  "foliation": {
+   "area_cm2": 136.4194,
+   "contrast": {
+    "fullsup": 0.3241,
+    "student": 0.3446
+   },
+   "size3": 0.5178,
+   "size3_null": 0.3767,
+   "size8": 1.3188,
+   "size8_null": 1.5797
+  },
+  "matched": {
+   "area_cm2": 115.6205,
+   "blocks": 340,
+   "fit": {
+    "fullsup": 0.078,
+    "student": 0.0591
+   },
+   "foliation": {
+    "fullsup": 0.3315,
+    "student": 0.3486
+   },
+   "difference_95": {
+    "fullsup": [
+     0.222,
+     0.2862
+    ],
+    "student": [
+     0.2581,
+     0.3212
+    ]
+   }
+  }
+ },
+ "105-119": {
+  "fit": {
+   "area_cm2": 158.893,
+   "contrast": {
+    "fullsup": 0.0676,
+    "student": 0.0793
+   },
+   "size3": 0.276,
+   "size3_null": 0.2603,
+   "size8": 0.7052,
+   "size8_null": 0.7297
+  },
+  "foliation": {
+   "area_cm2": 183.0162,
+   "contrast": {
+    "fullsup": 0.3586,
+    "student": 0.4308
+   },
+   "size3": 0.3623,
+   "size3_null": 0.2109,
+   "size8": 0.6837,
+   "size8_null": 0.7227
+  },
+  "matched": {
+   "area_cm2": 140.685,
+   "blocks": 400,
+   "fit": {
+    "fullsup": 0.0684,
+    "student": 0.0859
+   },
+   "foliation": {
+    "fullsup": 0.3554,
+    "student": 0.4242
+   },
+   "difference_95": {
+    "fullsup": [
+     0.2507,
+     0.3119
+    ],
+    "student": [
+     0.3046,
+     0.3653
+    ]
+   }
+  }
+ }
+}

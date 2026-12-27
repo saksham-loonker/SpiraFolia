@@ -9,7 +9,7 @@ A prediction is a set of bands with false joins between wraps, holes and torn re
 *PHerc0139, z 3072 to 7936: turns 25 to 60, one after another, rendered from the CT. The strip is 2.56 m long and 46 mm tall and was written without any manual step. The U-shaped tear that comes back turn after turn from 42 to 56 is one tear through neighbouring wraps. White: no surface; the slanted gaps are only the line where one turn ends and the next begins. Traces were not an input.*
 
 - **46 mm of PHerc0139 in one solve**, whole cross-section, 120 turns. 90.4% of 8.3 million hand-traced points get exactly the right wrap number and 99.2% are at most one off, with two offsets for the entire height.
-- **Tested on Scroll 1 without any adjustment.** On hand-made segments it comes close to the scroll team's human-guided fit without using human input. It also has clear errors there, see below.
+- **Tested on Scroll 1 without any adjustment.** On hand-made segments it comes close to the scroll team's human-guided fit without using human input. In the outer half its surfaces stay on the papyrus where the fit often does not, measured with the team's own ink prediction. It also has clear errors there, see below.
 - 4 CPU cores, 16 GB of memory, no GPU, no training, one set of parameters for all five scrolls below.
 - Input: zarr / OME-Zarr (local, `https://`, `s3://`), `.npy`, `.tif`. Output: tifxyz, optional OBJ.
 
@@ -58,7 +58,23 @@ So two references made by hand were used as well, each applied to the solver and
 | 21 hand-made segments, 1.3 million points, exact | 78.8% | **83.3%** |
 | 21 hand-made segments, at most one off | **99.1%** | 98.4% |
 
-The points were inputs of the fit, not of foliation. The segments reach out to about wrap 58; there is no reference for the outer half that I would trust. Most of the twelve wrong steps are one empty wrap number between two neighbouring sheets.
+The points were inputs of the fit, not of foliation. The segments reach out to about wrap 58; there is no reference for the wrap numbers of the outer half that I would trust. Most of the twelve wrong steps are one empty wrap number between two neighbouring sheets.
+
+**Do the outer surfaces lie on papyrus?** Ink can answer this without trusting either method: it sits in one thin layer of each sheet. A surface that stays in that layer meets most ink at its own depth and less in front of it and behind it. A surface that cuts across sheets meets the same amount at every depth. The ink is the team's published 3D prediction, the same for both.
+
+![Ink by depth](docs/paris4_ink_depth.png)
+
+| ink contrast over depth, at places where both surfaces exist | wraps 30-44 (control) | 60-74 | 75-89 | 90-104 | 105-119 |
+|---|---|---|---|---|---|
+| foliation | 0.54 | **0.19** | **0.31** | **0.33** | **0.36** |
+| team's fit | 0.48 | 0.08 | 0.04 | 0.08 | 0.07 |
+
+*Contrast is (max - min) / mean over ±115 µm. The 95% interval of the difference is above zero in every column, and the team's second ink model gives the same picture. The chart shows all places, the table only shared ones.*
+
+- Measures, bands and the rule for success (ahead on contrast and on the size of connected ink in at least three of the four outer bands) were written down before any ink beyond wrap 60 was measured or viewed. Both came out ahead in all four. Matched places and the second ink model were added afterwards as checks.
+- The lead in size is small in places: the median connected ink area within 3 voxels of the surface is 0.38, 0.31, 0.52 and 0.36 mm² against 0.37, 0.26, 0.48 and 0.28 mm² for the fit. Within 8 voxels the fit is ahead in all four bands, but there both score about the same or higher when moved 6 voxels off the surface, so that variant says nothing about position.
+- **No legible letters appeared in the outer wraps**, on either surface, in the eight 10 mm windows chosen by the rule. The result is about position, not about text.
+- It says nothing about wrap numbers. The fit is one smooth model of the whole scroll, and following each sheet closely is not its only purpose. I also cannot rule out that the ink and surface models share training data.
 
 **Adding points by hand.** `--points` takes VC3D point collections and makes them part of the solve. With the team's points added, five segments inside wrap 45 rose from 49 to 76% to 77 to 89% exact, but the two around wraps 46 to 58 fell from 84 and 91% to 49%, so the total was slightly worse (73.7%). A slip that is fixed in one place can move to where there are no points. Check the neighbourhood after adding some.
 
@@ -192,13 +208,19 @@ foliation-scroll https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercPari
 python bench/winding.py PHercParis4 data work4
 ```
 
+The ink test (another 5.4 GB on disk, about 9 minutes):
+
+```bash
+python bench/ink.py data turns4
+```
+
 Test 3:
 
 ```bash
 python bench/bench.py traces data && python bench/bench.py window data PHerc0139_3 && python bench/bench.py run data PHerc0139_3
 ```
 
-`bench/windows.json` lists all windows, `bench/results.csv` every window score, including the raw prediction and the 12 tuning windows. `bench/winding_*.json` holds the scores of tests 1 and 2.
+`bench/windows.json` lists all windows, `bench/results.csv` every window score, including the raw prediction and the 12 tuning windows. `bench/winding_*.json` and `bench/ink_PHercParis4.json` hold the scores of tests 1 and 2.
 
 **Protocol, tests 1 and 2.** Slabs z 3584, 5376 and 6912 of PHerc0139 were used for development. The other 16 were scored once, after the settings were frozen. Scroll 1 was run once with the same settings. Afterwards I tried gap-dependent costs on the three development slabs; they did not help and nothing changed. The export of surfaces was fixed after the first scoring; it does not touch the numbering.
 
