@@ -63,7 +63,7 @@ def pieces(folder, origin):
     return out
 
 
-def run(work, folder, centre, workers=3, log=print):
+def run(work, folder, centre, workers=3, log=print, margins=True):
     t0 = time.time()
     say = lambda m: log(f'[{time.time() - t0:7.1f}s] {m}')
     me = json.load(open(os.path.join(work, 'region.json')))
@@ -142,7 +142,8 @@ def run(work, folder, centre, workers=3, log=print):
     written = np.nonzero(piece_of >= 0)[0]
     sets = [np.nonzero(piece_of == i)[0] for i in range(len(P))]
     say(f'{len(P)} pieces hold {len(written)} of {J.n} nodes')
-    pm = _cuts(M, sets, written, workers)
+    pp = np.array([J.cnt[v].sum() for v in sets])  # ridge points of every piece
+    pm = _cuts(M, sets, written, workers) if margins else np.full(len(P), np.nan)
     say(f'piece margins done: median {np.nanmedian(pm):.2f}, zero for {int((pm == 0).sum())} pieces')
 
     q = J.sheets(x)
@@ -156,20 +157,29 @@ def run(work, folder, centre, workers=3, log=print):
     b = np.searchsorted(inv[o], np.arange(len(parts) + 1))
     say(f'{len(big)} parts of pieces (one sheet each, at least {SMALL} ridge points) of {len(parts)}')
     sm = np.full(len(parts), np.nan)
-    sm[big] = _cuts(M, [nodes[o[b[i] : b[i + 1]]] for i in big], written, workers)
+    if margins:
+        sm[big] = _cuts(M, [nodes[o[b[i] : b[i + 1]]] for i in big], written, workers)
     say(f'part margins done: median {np.nanmedian(sm) if len(big) else float("nan"):.2f}')
 
     rows = json.load(open(os.path.join(folder, 'turns.json')))
     by = {r['name']: r for r in rows['pieces']}
     import tifffile
 
+    np.savez(os.path.join(folder, 'confidence_parts.npz'), names=np.array([p[0] for p in P]), piece_margin=pm,
+             piece_points=pp, part_key=parts, part_points=pts, part_margin=sm, sheets=int(q.max()) + 1)
     for idx, (name, _, g, okg, d) in enumerate(P):
         c = np.full(okg.shape, -1.0, np.float32)
+        part = np.full(okg.shape, -1, np.int32)
         if idx in vert_node:
             k = np.searchsorted(parts, idx * (int(q.max()) + 1) + q[vert_node[idx]])
             k = np.minimum(k, len(parts) - 1)
-            v = np.where(parts[k] == idx * (int(q.max()) + 1) + q[vert_node[idx]], sm[k], np.nan)
+            hit = (parts[k] == idx * (int(q.max()) + 1) + q[vert_node[idx]]) & (pts[k] >= SMALL)
+            part[okg] = np.where(hit, k, -1)
+            v = np.where(hit, sm[k], np.nan)
             c[okg] = np.where(np.isfinite(v), v, pm[idx])
+        tifffile.imwrite(os.path.join(d, 'part.tif'), part, compression='zlib')
+        if not margins:
+            continue
         tifffile.imwrite(os.path.join(d, 'confidence.tif'), c, compression='zlib')
         if name in by:
             by[name]['confidence'] = None if not np.isfinite(pm[idx]) else float(pm[idx])
@@ -181,7 +191,8 @@ def run(work, folder, centre, workers=3, log=print):
         unverified='not the largest piece of its turn; on the hand-made segments of Scroll 1 at z 8320 and 9984 such pieces were right '
         'at 92.5% and 68.1% of their points, the largest pieces at 97.4% and 90.5%',
     )
-    json.dump(rows, open(os.path.join(folder, 'turns.json'), 'w'), indent=1)
+    if margins:
+        json.dump(rows, open(os.path.join(folder, 'turns.json'), 'w'), indent=1)
     say('written')
     return pm, sm
 
@@ -193,6 +204,7 @@ def main(argv=None):
     p.add_argument('--umbilicus', required=True, help='the axis used for the solve (as foliation-scroll)')
     p.add_argument('--umbilicus-scale', type=float, default=1.0)
     p.add_argument('--workers', type=int, default=3)
+    p.add_argument('--sizes-only', action='store_true', help='no cuts: write part.tif and confidence_parts.npz only')
     a = p.parse_args(argv)
     run(
         a.work,
@@ -200,6 +212,7 @@ def main(argv=None):
         io.load_umbilicus(a.umbilicus, a.umbilicus_scale),
         a.workers,
         log=lambda m: print(m, flush=True),
+        margins=not a.sizes_only,
     )
 
 
