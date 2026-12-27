@@ -1,0 +1,11 @@
+[   49.3s] slab 1/1: 1134191 walks, 626175 arrivals, 63370 bridges kept
+[   62.8s] 1 slabs, 888581 groups of patches, 4160694 relations
+[   64.0s] groups up to 384 voxels: 736032 nodes, 3337961 relations
+[  167.5s] groups up to 192 voxels: 740400 nodes, 3359688 relations
+[  279.1s] solved, certified optimal: True
+on papyrus: exact 0.9368, within one 0.9991, scored 0.803
+elsewhere:  exact 0.7113, within one 0.9396, scored 0.397
+all segments, as in winding.py: exact 0.9126, within one 0.9890
+pairs right: {'same wrap, 30 to 100': 0.9909, 'same wrap, 100 to 300': 0.9827, 'same wrap, 300 to 1000': 0.9678, 'next wrap, below 100': 0.9828, 'two or three wraps, below 150': 0.9605}
+hand points: {'relative_windings': (0.9756, 82), 'same_windings': (1.0, 466)}
+292 s, 6.3 GB
