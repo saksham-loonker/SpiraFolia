@@ -1,7 +1,7 @@
 foliation 0.5.0: surfaces of Scroll 1 (PHercParis4), z 9984 to 10752, the whole cross-section
 
 What this is
-One flattened surface per turn of Scroll 1, written by foliation 0.5.0 (https://github.com/saksham-loonker/VesuviusMesh)
+One flattened surface per turn of Scroll 1, written by foliation 0.5.0 (https://github.com/saksham-loonker/SpiraFolia)
 with the team's fibre predictions, from the published surface prediction
   https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/representations/predictions/surfaces/20260411134726-surface-20260413222639-surface-m7-L2-th0.2.zarr
 read at level 0 of that store (9.6 um voxels, level 2 of the 2.4 um scan).

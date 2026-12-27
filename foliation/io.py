@@ -106,6 +106,12 @@ def write_tifxyz(folder, grid, step, name, extra=None):
         json.dump(meta, f, indent=1)
 
 
+def read_channel(path):
+    import tifffile
+
+    return tifffile.imread(path)
+
+
 def read_tifxyz(folder):
     import tifffile
 

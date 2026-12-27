@@ -1,7 +1,7 @@
 foliation 0.5.0: surfaces of PHerc0139, z 3072 to 7936, the whole cross-section
 
 What this is
-One flattened surface per turn of PHerc0139, written by foliation 0.5.0 (https://github.com/saksham-loonker/VesuviusMesh)
+One flattened surface per turn of PHerc0139, written by foliation 0.5.0 (https://github.com/saksham-loonker/SpiraFolia)
 from the published surface prediction
   https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0139/representations/predictions/surfaces/20250728140407-surface-20260413222639-surface-m7-L0-th0.2.zarr
 Region: origin z 3072, y 2048, x 1280; size 4864 x 2816 x 3712 voxels at 9.36 um (about 46 mm tall).

@@ -23,6 +23,7 @@ foliation = "foliation.cli:main"
 foliation-scroll = "foliation.scroll:main"
 foliation-render = "foliation.render:main"
 foliation-pcl = "foliation.pcl:main"
+foliation-confidence = "foliation.confidence:main"
 
 [tool.setuptools]
 packages = ["foliation"]

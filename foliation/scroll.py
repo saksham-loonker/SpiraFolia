@@ -227,6 +227,8 @@ class Joint:
             r.phi = p.phi
             x = r.solve(x)
             ok &= r.optimal
+            p = r
+        s.final = p  # the problem that x solves, with the flow of its last cut (margin.py reads it)
         return x, bool(ok)
 
 
