@@ -1,6 +1,6 @@
 # SpiraFolia
 
-SpiraFolia reconstructs individual turns of a rolled papyrus scroll from a 3D surface prediction. Its Python package, `foliation`, assigns a wrap number to each patch and exports flattened surfaces in tifxyz format. A turn can contain several disconnected pieces.
+**SpiraFolia** is the project behind **`foliation`**, a program that reconstructs and flattens individual turns of a rolled papyrus scroll from a 3D surface prediction. It assigns a wrap number to each patch and exports the resulting surface pieces in tifxyz format.
 
 The minimum-cut solver certifies the optimum of the wrap-numbering objective. Geometric accuracy is measured separately against reference traces and hand-labelled points. The [results](#results) include comparisons with turncount and sheetwalk. See [related work](#related-work-and-what-is-new-here) for the methods behind each approach.
 
@@ -22,7 +22,7 @@ The minimum-cut solver certifies the optimum of the wrap-numbering objective. Ge
 
 ## Downloads
 
-Surface sets written by the frozen 0.5.0, each a zip with one tifxyz per piece of every turn, `turns.json`, the spiral-fit constraints made from the surfaces (`relative_windings.json`) and a README with the scores of that region:
+The ZIP files and their matching README files use the program name and version, `foliation-0.5.0`. Each archive contains one tifxyz per piece of every turn, `turns.json`, the spiral-fit constraints made from the surfaces (`relative_windings.json`) and a README with the scores of that region:
 
 | scroll and region | turns | pieces | surface | download |
 |---|---|---|---|---|
@@ -262,6 +262,8 @@ With the axis given, the numbers become winding numbers: following a sheet once 
 **Tall regions.** Patches, relations and surfaces are computed in slabs of 256 slices and kept on disk; only the grouped relations of all slabs are in memory for the one joint solve. There are no per-slab results to stitch.
 
 ## Installation
+
+Clone `SpiraFolia` and install the `foliation` package from the repository root. Use `foliation` for Python imports and the `foliation` commands listed under [Use](#use) in your terminal.
 
 Use Python 3.10 or later. These commands create an isolated environment on Linux or macOS. On Windows, activate it with `.venv\Scripts\Activate.ps1` in PowerShell.
 
