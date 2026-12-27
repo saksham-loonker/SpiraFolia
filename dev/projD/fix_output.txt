@@ -1,0 +1,32 @@
+  samples 20387553, crossings 8037071, flagged crossings 1128127 (7.17% of samples)
+z 8320: 162984 of 2373416 grid points dropped (6.87%)
+base         on_papyrus: right 97.4, within one 99.6, covered 80.6, right of all 78.5; elsewhere: right 75.9, within one 94.6, covered 40.7, right of all 30.9; same wrap, 30 to 100: 99.5; same wrap, 100 to 300: 98.9; same wrap, 300 to 1000: 97.9; next wrap, below 100: 99.4; two or three wraps, below 150: 99.0;
+rays         on_papyrus: right 97.5, within one 99.6, covered 78.6, right of all 76.6; elsewhere: right 75.5, within one 94.4, covered 37.7, right of all 28.4; same wrap, 30 to 100: 99.5; same wrap, 100 to 300: 98.9; same wrap, 300 to 1000: 97.9; next wrap, below 100: 99.4; two or three wraps, below 150: 99.0;
+  samples 21024628, crossings 7987325, flagged crossings 1874559 (13.47% of samples)
+z 9984: 310745 of 2451966 grid points dropped (12.67%)
+base         on_papyrus: right 90.3, within one 99.2, covered 73.2, right of all 66.1; elsewhere: right 59.0, within one 93.6, covered 45.2, right of all 26.7; same wrap, 30 to 100: 98.4; same wrap, 100 to 300: 96.7; same wrap, 300 to 1000: 95.0; next wrap, below 100: 97.4; two or three wraps, below 150: 93.4;
+rays         on_papyrus: right 90.1, within one 99.0, covered 64.5, right of all 58.1; elsewhere: right 58.8, within one 93.9, covered 37.4, right of all 22.0; same wrap, 30 to 100: 98.6; same wrap, 100 to 300: 96.9; same wrap, 300 to 1000: 95.2; next wrap, below 100: 97.6; two or three wraps, below 150: 92.9;
+8320 DZ 4, join 12
+  samples 20387553, crossings 9549985, flagged crossings 288255 (3.57% of samples)
+    flagged           219 wrong      31 (14.16%)
+    not flagged    431642 wrong    8139 (1.89%)
+8320 join 12, equal numbers allowed
+  samples 20387553, crossings 6983353, flagged crossings 59359 (2.01% of samples)
+    flagged           222 wrong       6 (2.70%)
+    not flagged    431639 wrong    8164 (1.89%)
+8320 DZ 2, join 8
+  samples 20387553, crossings 10700416, flagged crossings 499662 (3.60% of samples)
+    flagged           139 wrong      21 (15.11%)
+    not flagged    431722 wrong    8149 (1.89%)
+9984 DZ 4, join 12
+  samples 21024628, crossings 9546537, flagged crossings 579885 (8.06% of samples)
+    flagged           234 wrong      41 (17.52%)
+    not flagged    334597 wrong   16519 (4.94%)
+9984 join 12, equal numbers allowed
+  samples 21024628, crossings 6328060, flagged crossings 144780 (4.55% of samples)
+    flagged           160 wrong      34 (21.25%)
+    not flagged    334671 wrong   16526 (4.94%)
+9984 DZ 2, join 8
+  samples 21024628, crossings 12371870, flagged crossings 1453751 (10.24% of samples)
+    flagged           184 wrong      44 (23.91%)
+    not flagged    334647 wrong   16516 (4.94%)

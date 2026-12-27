@@ -1,0 +1,237 @@
+
+================ z 8320 ================
+clear-papyrus points: 520721; covered and scored: ours 431861, sheetwalk 436008, both 414922
+  both right                              405223   weighted share of clear papyrus 73.34%
+  ours wrong, sheetwalk right               2218   weighted share of clear papyrus 0.41%
+  ours right, sheetwalk wrong               2035   weighted share of clear papyrus 1.02%
+  both wrong                                5446   weighted share of clear papyrus 1.52%
+  ours not covered, sheetwalk right        19882   weighted share of clear papyrus 4.04%
+  sheetwalk not covered, ours right        16433   weighted share of clear papyrus 4.17%
+  of the both-wrong points, ours and sheetwalk give the same number at 4025 (reference suspect or a shared error)
+
+by radius from the axis (voxels of 9.6 um)
+  bin                                both covered  ours wrong of which sheetwalk right  sheetwalk wrong  of which ours right
+  0..400                                   138078        2551                     1514             1372                  335
+  400..800                                 206656        2280                      544             2251                  515
+  800..1200                                 54078        2625                      128             3521                 1024
+  1200..1600                                15223         208                       32              337                  161
+  1600..2000                                  887           0                        0                0                    0
+
+by our turn number
+  bin                                both covered  ours wrong of which sheetwalk right  sheetwalk wrong  of which ours right
+  turns 0..19                              201223        3008                     1488             1854                  334
+  turns 20..39                             174761        2905                      437             2788                  320
+  turns 40..59                              38938        1751                      293             2839                 1381
+
+by slab
+  bin                                both covered  ours wrong of which sheetwalk right  sheetwalk wrong  of which ours right
+  slab 0 (bottom)                          136800        2483                      509             2560                  586
+  slab 1                                   151437        2489                      822             2360                  693
+  slab 2                                   126685        2692                      887             2561                  756
+
+by angle around the axis (eighths, from axis.turn -0.5)
+  bin                                both covered  ours wrong of which sheetwalk right  sheetwalk wrong  of which ours right
+  sector 0                                  73204         329                       10             1047                  728
+  sector 1                                  50527         570                      115              745                  290
+  sector 2                                  35595         377                       39              421                   83
+  sector 3                                  32473         612                      307              591                  286
+  sector 4                                  75450        1187                      171             1352                  336
+  sector 5                                  70039        2557                      741             1850                   34
+  sector 6                                  38102        1454                      569             1001                  116
+  sector 7                                  39532         578                      266              474                  162
+
+by hand-made segment
+  bin                                both covered  ours wrong of which sheetwalk right  sheetwalk wrong  of which ours right
+  20230702185753                            39750          39                       31              100                   92
+  20231007101619                            26476         352                      198              154                    0
+  20231012184424                            35841          94                       52               49                    7
+  20231031143852                            31321         375                      151              286                   62
+  20231106155351                            31759          23                        0               64                   41
+  20231210121321                            37654          19                        4              115                  100
+  20231221180251                            37804         157                      104               96                   43
+  20260602204401-5753_-7                      310           9                        9              143                  143
+  20260602225659-5753_0                     14731        1290                        0             1290                    0
+  20260602230115-20230702185753_v14         21730          23                        0               47                   24
+  20260603005223-5753_-1                    12568          18                        0               18                    0
+  20260603024952-5753_-2                    16270           0                        0                0                    0
+  20260603042357-5753_-3                    15228           0                        0                0                    0
+  20260603145540-5753_-4                    14274           0                        0                0                    0
+  20260603185441-5753_-6                     8806        1339                     1339                3                    3
+  20260603190005-5753_-5                    12986           0                        0                0                    0
+  20260603193311-5753_-1_copy               12379           0                        0                0                    0
+  20260603222816-20231005123336_v2_flatboi         3533        2175                       37             2145                    7
+  20260604223808-20231210121321_v8           2432           0                        0                0                    0
+  20260623141135-w046-052_jordi             17193        1554                      245             2587                 1278
+  20260623141649-w053-058_jordi             21877         197                       48              384                  235
+
+by distance on our surface to the nearest bridged cell (support < 0.5)
+  bin                                both covered  ours wrong of which sheetwalk right  sheetwalk wrong  of which ours right
+  on a bridged cell                          6208         340                       69              381                  110
+  1..40 voxels                              20925        1630                      738             1565                  673
+  41..100                                   43038        1652                      676             1935                  959
+  101..300                                 113128        1855                      693             1451                  289
+  over 300 / none                          231623        2187                       42             2149                    4
+
+by distance to the edge of our surface
+  bin                                both covered  ours wrong of which sheetwalk right  sheetwalk wrong  of which ours right
+  up to 40 voxels                           34867         844                      309              700                  165
+  41..100                                   75659        1854                      642             1721                  509
+  101..300                                 223143        4139                     1180             4000                 1041
+  over 300                                  81253         827                       87             1060                  320
+
+by our piece
+  bin                                both covered  ours wrong of which sheetwalk right  sheetwalk wrong  of which ours right
+  largest piece (_0)                       413353        7606                     2160             7349                 1903
+  piece _1                                   1569          58                       58              132                  132
+
+the surfaces that carry "ours wrong, sheetwalk right" points, by the share of the surface's reference points that are wrong
+  most of the piece is off (80% up)    points       9, surfaces    1, of those smaller pieces    0
+  part off (20 to 80%)                 points    1587, surfaces    4, of those smaller pieces    1
+  a small part off (below 20%)         points     622, surfaces   25, of those smaller pieces    0
+  error in turns (ours - reference): {-1: 1625, 1: 593}
+  surfaces with the most such points: name, lost points, reference points, wrong, offsets, bridged share of the surface
+    w007_0      1339    1713    1358 {-1: 1358, 0: 355} 0.21 ['0603185441-5753_-6']
+    w033_0       183    3589     901 {-2: 606, -1: 96, 0: 2688, 1: 199} 0.03 ['20231007101619']
+    w018_0       122    9899     220 {-1: 195, 0: 9679, 1: 25} 0.07 ['20230702185753', '20231031143852']
+    w044_0        86    4132     568 {0: 3564, 1: 568} 0.11 ['135-w046-052_jordi']
+    w047_1        58     619     135 {0: 484, 1: 135} 0.17 ['135-w046-052_jordi']
+    w021_0        53   10425      85 {-1: 85, 0: 10340} 0.09 ['20231221180251']
+    w026_0        43    9992      86 {0: 9906, 1: 86} 0.05 ['20231012184424']
+    w043_0        42    2447      42 {-1: 42, 0: 2405} 0.12 ['135-w046-052_jordi']
+    w020_0        42    9832     109 {-1: 2, 0: 9723, 1: 107} 0.02 ['20231031143852']
+    w046_0        37    4336     103 {-2: 27, 0: 4233, 1: 76} 0.08 ['135-w046-052_jordi']
+    w051_0        32    3873      32 {0: 3841, 1: 32} 0.16 ['649-w053-058_jordi']
+    w023_0        25   13476      33 {-1: 33, 0: 13443} 0.06 ['20231221180251']
+    w036_0        25     746      60 {0: 686, 1: 60} 0.05 ['5123336_v2_flatboi']
+    w042_0        22    1478     122 {-1: 56, 0: 1356, 1: 66} 0.12 ['135-w046-052_jordi']
+    w025_0        16    8763      26 {0: 8737, 1: 26} 0.04 ['20231221180251']
+
+pairs (points of one segment, both on clear papyrus, covered by both programs at both ends)
+  same wrap, 30 to 100: 41777 pairs; ours wrong 168, sheetwalk wrong 154, ours wrong and sheetwalk right 111, the reverse 97
+  same wrap, 100 to 300: 167931 pairs; ours wrong 1754, sheetwalk wrong 910, ours wrong and sheetwalk right 1115, the reverse 271
+  same wrap, 300 to 1000: 692412 pairs; ours wrong 14657, sheetwalk wrong 9451, ours wrong and sheetwalk right 6531, the reverse 1325
+  next wrap, below 100: 15586 pairs; ours wrong 97, sheetwalk wrong 117, ours wrong and sheetwalk right 23, the reverse 43
+      both ends on one surface (slip inside a piece) 8; on two surfaces 15: the wrong end is on a piece that is mostly off 0, on a piece that is mostly right 15
+      an end on a smaller piece 0; an end within 40 voxels of a bridged cell 20; our difference too small (a sheet lost between) 8, too large (a sheet added) 15, equal size wrong sign 0
+  two or three wraps, below 150: 11359 pairs; ours wrong 112, sheetwalk wrong 141, ours wrong and sheetwalk right 55, the reverse 84
+      both ends on one surface (slip inside a piece) 0; on two surfaces 55: the wrong end is on a piece that is mostly off 0, on a piece that is mostly right 55
+      an end on a smaller piece 0; an end within 40 voxels of a bridged cell 44; our difference too small (a sheet lost between) 29, too large (a sheet added) 26, equal size wrong sign 0
+
+================ z 9984 ================
+clear-papyrus points: 438641; covered and scored: ours 334831, sheetwalk 337155, both 311415
+  both right                              292839   weighted share of clear papyrus 60.02%
+  ours wrong, sheetwalk right               3510   weighted share of clear papyrus 1.37%
+  ours right, sheetwalk wrong               4123   weighted share of clear papyrus 1.44%
+  both wrong                               10943   weighted share of clear papyrus 4.87%
+  ours not covered, sheetwalk right        22066   weighted share of clear papyrus 5.08%
+  sheetwalk not covered, ours right        21309   weighted share of clear papyrus 4.64%
+  of the both-wrong points, ours and sheetwalk give the same number at 10235 (reference suspect or a shared error)
+
+by radius from the axis (voxels of 9.6 um)
+  bin                                both covered  ours wrong of which sheetwalk right  sheetwalk wrong  of which ours right
+  0..400                                   147139        2875                     1193             3227                 1545
+  400..800                                 114477        7809                     1833             7726                 1750
+  800..1200                                 41179        2964                      392             2885                  313
+  1200..1600                                 8277         794                       92             1208                  506
+  1600..2000                                  343          11                        0               20                    9
+
+by our turn number
+  bin                                both covered  ours wrong of which sheetwalk right  sheetwalk wrong  of which ours right
+  turns 0..19                              173100        4250                     1573             4617                 1940
+  turns 20..39                             119057        7200                      767             7516                 1083
+  turns 40..59                              19258        3003                     1170             2933                 1100
+
+by slab
+  bin                                both covered  ours wrong of which sheetwalk right  sheetwalk wrong  of which ours right
+  slab 0 (bottom)                          110507        3349                      752             3570                  973
+  slab 1                                   115131        5787                     1455             5245                  913
+  slab 2                                    85777        5317                     1303             6251                 2237
+
+by angle around the axis (eighths, from axis.turn -0.5)
+  bin                                both covered  ours wrong of which sheetwalk right  sheetwalk wrong  of which ours right
+  sector 0                                  51600        1504                      364             1470                  330
+  sector 1                                  53227        3395                      592             3577                  774
+  sector 2                                  20402        1655                      469             1409                  223
+  sector 3                                  14290         678                      171              775                  268
+  sector 4                                  34162        2039                     1114             1659                  734
+  sector 5                                  76012        2385                      478             3079                 1172
+  sector 6                                  33394        1499                      242             1432                  175
+  sector 7                                  28328        1298                       80             1665                  447
+
+by hand-made segment
+  bin                                both covered  ours wrong of which sheetwalk right  sheetwalk wrong  of which ours right
+  20230702185753                            33049         685                      374              652                  341
+  20231007101619                            15289        1403                      126             1448                  171
+  20231012184424                            31151         139                       55              164                   80
+  20231031143852                            18141         649                      271              837                  459
+  20231106155351                            15102        1041                      309             1072                  340
+  20231210121321                            27950         185                       50              305                  170
+  20231221180251                            30905         648                      259              830                  441
+  20260602204401-5753_-7                      675         365                      348              303                  286
+  20260602225659-5753_0                     14633         291                       14              277                    0
+  20260602230115-20230702185753_v14         18424         370                      249              192                   71
+  20260603005223-5753_-1                    13552         316                       44              384                  112
+  20260603024952-5753_-2                    12462          83                       62               45                   24
+  20260603042357-5753_-3                    12875          44                       25               34                   15
+  20260603145540-5753_-4                    10616          17                        8              130                  121
+  20260603185441-5753_-6                     6430         118                        6              173                   61
+  20260603190005-5753_-5                     8694         319                       35              461                  177
+  20260603193311-5753_-1_copy               13128         333                       39              360                   66
+  20260603222816-20231005123336_v2_flatboi         1714         955                        4              951                    0
+  20260604223808-20231210121321_v8           3196        1150                        2             1185                   37
+  20260623141135-w046-052_jordi              9203        4020                      655             3675                  310
+  20260623141649-w053-058_jordi             14226        1322                      575             1588                  841
+
+by distance on our surface to the nearest bridged cell (support < 0.5)
+  bin                                both covered  ours wrong of which sheetwalk right  sheetwalk wrong  of which ours right
+  on a bridged cell                         14577        1397                      439             1343                  385
+  1..40 voxels                              46767        5033                     1883             4887                 1737
+  41..100                                   80832        4964                     1095             5331                 1462
+  101..300                                 133952        2402                       93             2770                  461
+  over 300 / none                           35287         657                        0              735                   78
+
+by distance to the edge of our surface
+  bin                                both covered  ours wrong of which sheetwalk right  sheetwalk wrong  of which ours right
+  up to 40 voxels                           28487        1611                      613             1560                  562
+  41..100                                   60270        2915                      996             3044                 1125
+  101..300                                 164870        7537                     1447             8105                 2015
+  over 300                                  57788        2390                      454             2357                  421
+
+by our piece
+  bin                                both covered  ours wrong of which sheetwalk right  sheetwalk wrong  of which ours right
+  largest piece (_0)                       308958       13834                     3362            14519                 4047
+  piece _1                                   2299         535                       64              547                   76
+  piece _2 and higher                         158          84                       84                0                    0
+
+the surfaces that carry "ours wrong, sheetwalk right" points, by the share of the surface's reference points that are wrong
+  most of the piece is off (80% up)    points     172, surfaces    2, of those smaller pieces    1
+  part off (20 to 80%)                 points    1171, surfaces   10, of those smaller pieces    1
+  a small part off (below 20%)         points    2167, surfaces   29, of those smaller pieces    0
+  error in turns (ours - reference): {-1: 902, 1: 2556, 2: 52}
+  surfaces with the most such points: name, lost points, reference points, wrong, offsets, bridged share of the surface
+    w043_0       526    4026     969 {0: 3057, 1: 964, 2: 5} 0.20 ['135-w046-052_jordi']
+    w015_0       408   14446     591 {-1: 67, 0: 13855, 1: 524} 0.13 ['20230702185753', '20230702185753_v14', '20231031143852']
+    w021_0       400   13083     822 {-1: 11, 0: 12261, 1: 811} 0.16 ['20231106155351', '20231221180251']
+    w047_0       322    2428     720 {-1: 342, 0: 1708, 1: 378} 0.22 ['649-w053-058_jordi']
+    w006_0       269    2385     307 {-1: 307, 0: 2078} 0.19 ['0602204401-5753_-7', '0603190005-5753_-5']
+    w014_0       242   22772     316 {-1: 168, 0: 22456, 1: 148} 0.15 ['20230702185753', '20230702185753_v14', '20231031143852', '60602225659-5753_0']
+    w018_0       111    5348     379 {-1: 238, 0: 4969, 1: 141} 0.18 ['20231031143852', '20231106155351']
+    w016_0       106    2031     161 {-1: 81, 0: 1870, 1: 75, 2: 5} 0.11 ['20230702185753', '20231031143852']
+    w005_0        88     141     141 {-1: 141} 0.14 ['0602204401-5753_-7']
+    w048_2        84      85      85 {1: 85} 0.53 ['649-w053-058_jordi']
+    w013_0        79   31067     144 {0: 30923, 1: 144} 0.05 ['0603005223-5753_-1', '93311-5753_-1_copy']
+    w049_0        74    2278     441 {0: 1837, 1: 399, 2: 42} 0.19 ['649-w053-058_jordi']
+    w030_0        68    2719     907 {-1: 23, 0: 1812, 1: 884} 0.09 ['20231007101619']
+    w016_1        64    2708     620 {-1: 60, 0: 2088, 1: 560} 0.25 ['20230702185753', '20231031143852']
+    w020_0        58   15504     113 {-1: 104, 0: 15391, 1: 9} 0.11 ['20231221180251']
+
+pairs (points of one segment, both on clear papyrus, covered by both programs at both ends)
+  same wrap, 30 to 100: 38634 pairs; ours wrong 459, sheetwalk wrong 695, ours wrong and sheetwalk right 207, the reverse 443
+  same wrap, 100 to 300: 171544 pairs; ours wrong 4823, sheetwalk wrong 5385, ours wrong and sheetwalk right 1407, the reverse 1969
+  same wrap, 300 to 1000: 564975 pairs; ours wrong 24972, sheetwalk wrong 27497, ours wrong and sheetwalk right 5706, the reverse 8231
+  next wrap, below 100: 11785 pairs; ours wrong 257, sheetwalk wrong 234, ours wrong and sheetwalk right 145, the reverse 122
+      both ends on one surface (slip inside a piece) 28; on two surfaces 117: the wrong end is on a piece that is mostly off 0, on a piece that is mostly right 117
+      an end on a smaller piece 10; an end within 40 voxels of a bridged cell 118; our difference too small (a sheet lost between) 28, too large (a sheet added) 117, equal size wrong sign 0
+  two or three wraps, below 150: 8416 pairs; ours wrong 527, sheetwalk wrong 484, ours wrong and sheetwalk right 204, the reverse 161
+      both ends on one surface (slip inside a piece) 0; on two surfaces 204: the wrong end is on a piece that is mostly off 2, on a piece that is mostly right 202
+      an end on a smaller piece 8; an end within 40 voxels of a bridged cell 137; our difference too small (a sheet lost between) 130, too large (a sheet added) 74, equal size wrong sign 0
