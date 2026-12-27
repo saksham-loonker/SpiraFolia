@@ -23,3 +23,26 @@
   unverified patches, fibers.afv.
 - Stores with vc_object_ingest (volume s1-reference; patches and shell scale 1, fibers scale 4 after removing their vc_open_data_* keys, which the
   ingest refused as a second volume name): base.vcobj, and ours.vcobj = base + our relative_windings.json of z8320 (4997 collections, 0 problems).
+
+## 2026-12-27 12:25 UTC: the comparison, fixed before any fit was run or scored
+Range: z [8704, 9088) of Scroll 1 (384 slices inside the development height 8320-9088), chosen as the 384-slice window of the two
+development heights with the most hand-placed "n wraps apart" steps (239, against 66 to 206), from the point files alone.
+Arms:
+- base: verified patches, fibres (eval_fibers), winding inference, lasagna normals, outer shell, umbilicus. No hand point files in any arm
+  (they are what is scored; the team's generation 19 fit was given them).
+- ours: base + our relative_windings.json (z8320 run), every setting of its losses at villa's config.py defaults
+  (loss_weight_rel_winding 5, loss_weight_unattached_pcl_radius 2, loss_weight_unattached_pcl_dt 4, spacing 16, counts 48 and 84 per 9500 slices).
+  Sampling group: the default for relative collections (no other collection is in it, so nothing competes with ours).
+- ours_gen19 (if time allows): the same store, with the point-collection settings the team's generation 19 fit used
+  (FIT_NOTES.md in the open-data bucket): weights rel 4, unattached radius 6, min spacing 5, link window 5 with 3 points, 387 pcls per
+  9500 slices for both counts, 48 points per unattached strip, pcl_stratified_pcl_sampling false.
+All other settings: config.py defaults, except input_use_gradient_magnitude false (nothing reads it in winding_model spacing mode),
+z_begin 8704, z_end 9088, and the step count N with the learning rate and the DT start scaled to it:
+  N = the largest multiple of 500, at most 6000, that the measured speed of a timing run allows within 2.5 h per fit (at least 1500);
+  optimizer_learning_rate = 3e-5 * min(10, 30000/N); loss_start_patch_dt = N * 5 / 6 (the default 25000 of 30000).
+  optimizer_random_seed 1 for every arm; a second seed (2) of base and ours if time allows.
+The timing run is scored by nothing.
+Scoring (bench/spiralfit.py, unspliced per-winding meshes; fixed now): primary 1, hand-made segments, share of points with the right
+winding, one offset per segment, on the points all compared fits cover; primary 2, hand-placed "n wraps apart" steps right; primary 3,
+"same wrap" steps right. Secondary: within one; each fit's own coverage; segments on points over 3 voxels from every verified patch given
+to the fits; the spliced meshes. Differences between seeds of one arm are the yardstick for any difference between arms.
