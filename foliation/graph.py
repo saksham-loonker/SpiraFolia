@@ -276,8 +276,9 @@ class Axis:
         return self.hand * np.arctan2(d[..., 0], d[..., 1]) / (2 * np.pi)
 
 
-def assemble(s, cont, hits, probes=6, sigma_off=1.0, w_gap=0.5, reach=24.0, axis=None, core=6.0):
-    """Weighted, oriented relation graph from raw relations over all patches. `core`: radius around the axis left alone."""
+def assemble(s, cont, hits, probes=6, sigma_off=1.0, w_gap=0.5, reach=24.0, axis=None, core=6.0, faces=None):
+    """Weighted, oriented relation graph from raw relations over all patches. `core`: radius around the axis left alone.
+    `faces(C, N)`: +1, -1 or 0 per patch, which way its normal points (fold.Field); it decides where the axis cannot."""
     m = s.m
     g = Graph()
     ci, cj, cn = cont
@@ -292,6 +293,10 @@ def assemble(s, cont, hits, probes=6, sigma_off=1.0, w_gap=0.5, reach=24.0, axis
         out = np.c_[np.zeros(m), axis.offset(s.C)]
         rad = np.linalg.norm(out, axis=1)
         radial = np.einsum('ij,ij->i', out, s.N) / np.maximum(rad, 1e-6)
+        if faces is not None:
+            f = faces(s.C, s.N)
+            k = (np.abs(radial) <= CLEAR) & (f != 0)
+            radial[k] = f[k] * (CLEAR + 0.01)
     r = np.r_[ci, cj, hi, hj]
     c = np.r_[cj, ci, hj, hi]
     w = np.r_[ni, ni, 0.8 * nn, 0.8 * nn]

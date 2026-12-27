@@ -14,7 +14,7 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
-from . import fibres, field, graph, io, mesh, pipeline
+from . import fibres, field, fold, graph, io, mesh, pipeline
 from .solve import SCALE, Problem, cascade
 
 REACH, SIZES = 24.0, (96, 48, 24, 16)  # largest gap to bridge and group sizes, in voxels
@@ -265,6 +265,8 @@ class Scroll:
         os.makedirs(work, exist_ok=True)
         s.points = [(P - s.origin, w) for P, w in points]
         s.threads = threads
+        s.fold = os.environ.get('FOLIATION_FOLD')  # off unless set: see fold.py and fold.options
+        s.faces = None
         s.second = second and pipeline.Region(second[0], s.origin, s.shape, second[1])  # (path, level)
         me = dict(path=path, origin=[int(v) for v in s.origin], shape=list(s.shape), level=level, slab=slab)
         if second:
@@ -349,6 +351,9 @@ class Scroll:
     # 2. weighted relations, each owned by one slab
     def relate(s, k, hand=None, block=4096, box=None):
         ax = s.axis if hand is None else graph.Axis(s.axis.centre, hand)
+        if s.fold and s.faces is None:
+            o = fold.options(s.fold)
+            s.faces = fold.Field(s.origin, s.shape, s.axis.centre, o, log=s.log).faces
         parts = []
         m = len(s.load('patches', k)['key'])
         turn, sign = np.zeros(m, np.float32), np.ones(m, np.int8)
@@ -368,7 +373,7 @@ class Scroll:
                     (s.slab * (k + 1), y1, x1),
                     max(64, REACH + 16),
                 )
-                g = graph.assemble(b, b.cont, b.hits, axis=ax, reach=REACH)
+                g = graph.assemble(b, b.cont, b.hits, axis=ax, reach=REACH, faces=s.faces)
                 g.sw = np.where(b.other[g.si] | b.other[g.sj], SECOND, 1.0) * g.sw
                 d = {}
                 for e, i, j, rest in (
