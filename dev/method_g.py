@@ -154,10 +154,10 @@ class Voters:
             use = base.s.load('layers', k)['use']
             C.append(base.s.load('patches', k)['C'][use])
         s.C = np.concatenate(C).astype(np.float64)
-        W, _, near = base(s.C)
+        W, _, near = base(np.clip(s.C, [0, -np.inf, -np.inf], [base.s.shape[0] - 1e-3, np.inf, np.inf]))
         s.offset, s.where = [], []
         for o in others:
-            Wo, _, no = o(s.C)
+            Wo, _, no = o(np.clip(s.C, [0, -np.inf, -np.inf], [base.s.shape[0] - 1e-3, np.inf, np.inf]))
             k = near & no
             d = np.rint(Wo[k] - W[k]).astype(int)
             s.offset.append(mode(d))
@@ -169,6 +169,8 @@ class Voters:
                 s.where.append((u, np.array([mode(v) for v in np.split(d[order], start[1:])])))
 
     def steps(s, P, reach=9.0, off=3.0):
+        P = np.array(P, float)
+        P[:, 0] = np.clip(P[:, 0], 0, s.base.s.shape[0] - 1e-3)  # centres of patches a little outside the region
         W, S, near = s.base(P, reach, off)
         D, has = np.zeros((len(s.others), len(P)), int), np.zeros((len(s.others), len(P)), bool)
         for i, o in enumerate(s.others):
@@ -295,11 +297,12 @@ def agree(a):
         votes['vote without the run without fibres'] = ([n for n in inputs if n != 'nofibres'], None)
     if noisy:
         votes['vote of disturbed'] = (list(noisy), None)
+        votes['vote of disturbed, offsets by block'] = (list(noisy), BLOCK)
     for name, (names, block) in votes.items():
         v = Voters(base, [every[n] for n in names], block)
         r = scored(s, folder, v)
         Wv = v(v.C)[0]
-        r['patches_moved'] = float(np.mean(Wv != base(v.C)[0]))
+        r['patches_moved'] = float(np.mean(Wv != v.steps(v.C)[0]))
         out['vote'][name] = r
         print(f'--- {name}: {100 * r["patches_moved"]:.2f}% of the patches moved')
         show(r)
