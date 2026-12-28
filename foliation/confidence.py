@@ -47,10 +47,14 @@ def _job(a):
 def _cuts(M, sets, hold, workers):
     """Margin of every node set in `sets` against `hold` (minus the set itself)."""
     global _STATE
-    from multiprocessing import get_context
+    from multiprocessing import get_all_start_methods, get_context
 
     _STATE = M, sets, hold
     out = np.full(len(sets), np.nan)
+    if 'fork' not in get_all_start_methods():
+        for i in range(len(sets)):
+            _, out[i], _ = _job((i,))
+        return out
     with get_context('fork').Pool(workers) as pool:
         for (i,), v, _ in pool.imap_unordered(_job, [(i,) for i in range(len(sets))], chunksize=1):
             out[i] = v

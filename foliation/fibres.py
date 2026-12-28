@@ -8,6 +8,7 @@ certified. Only fibres that run around the scroll are used: they lie on the pred
 several voxels behind it, closer to the next wrap."""
 
 import json
+import os
 import numba as nb
 import numpy as np
 from scipy.spatial import cKDTree
@@ -33,10 +34,11 @@ class Fibres:
             r = requests.get(path, timeout=60)
             r.raise_for_status()
             g = r.json()['groups']
+            at = path.rsplit('/', 1)[0]
         else:
             with open(path) as f:
                 g = json.load(f)['groups']
-        at = path.rsplit('/', 1)[0] if '/' in path else '.'
+            at = os.path.dirname(path) or '.'
         s.at = [f'{at}/{g[c]["zarr"]}'.rsplit('/', 1) for c in ('presence', 'nx', 'ny')]
 
     def read(s, lo, hi):
