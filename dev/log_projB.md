@@ -53,7 +53,7 @@ z [8704, 9088) (21 segments, every second node) lie within 3 voxels of a verifie
 A first attempt, which refined whole patches at once, ran outside the shared lock and was killed by the kernel at 9.5 GB resident
 (12:34 UTC; my process per dmesg). That broke the 2 GB rule once; the function now works block by block (ran under a 4 GB ulimit).
 
-## 2026-12-27 15:45 UTC: timing run, and N fixed (before any fit is scored)
+## 2026-12-27 15:43 UTC: timing run, and N fixed (before any fit is scored)
 Timing run (`scripts/fit.sh smoke base`, 30 steps, z [8704, 9088), 4 threads, under the lock): ran 14:11-14:13 UTC, total 128 s, peak RSS
 5.64 GB; 31 s loading, about 1.36 s per step (steps 4 to 29 in 34 s), the rest saving. 1587 patches and 645 fibres loaded; 57,798 winding
 rays in range. Its output was not scored and is deleted. It survived in the log; the machine restarted at about 15:41 UTC, after it.
@@ -62,3 +62,9 @@ By the rule above: (9000 s - 90 s) / 1.36 s = 6,551 steps, capped, so **N = 6000
 fit takes the shared lock by itself). Configs are `runs/<name>.json`; base and ours are identical, the store is the difference. After
 each fit its 0.5 GB checkpoint and private store copy are deleted. Note on sample counts: the fitter scales them by 384/9500, so base
 and ours draw 2 cross-patch and 3 unattached collections per step, ours_gen19 16 and 16.
+
+## Fit runs (command: `scripts/fit.sh NAME STORE runs/NAME.json`, one at a time under the shared lock)
+- base (seed 1): ended 2026-12-27 19:39 UTC, exit 0, 9682 s (2 h 41 min), peak RSS 6.28 GB. Slightly over the 2.5 h planned
+  (the machine's other jobs ran outside the lock); N unchanged.
+- ours (seed 1): ended 2026-12-28 about 03:11 UTC, exit 0, 7562 s (2 h 6 min), peak RSS 6.38 GB. In the window: 782 cross-patch and 2,551
+  unattached collections from our file (`logs/ours.log`).
