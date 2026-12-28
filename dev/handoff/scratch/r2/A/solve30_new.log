@@ -1,0 +1,5 @@
+[  160.4s] 30 slabs, 5778228 groups of patches, 35583431 relations 2.73 GB
+[  169.1s] groups up to 384 voxels: 4505475 nodes, 25483038 relations 3.40 GB
+[  863.8s] groups up to 192 voxels: 4553710 nodes, 25824270 relations 4.63 GB
+[ 2245.2s] solved, certified optimal: True 4.63 GB
+RESULT code=/tmp/claude-0/s/754604028403/scratchpad/wt/A slabs=30 solve_s=2276.9 peak_GB=4.633

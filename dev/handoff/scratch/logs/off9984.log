@@ -1,0 +1,21 @@
+['/tmp/claude-0/s/754604028403/scratchpad/v050/foliation'] ((9984, 1216, 1792), (768, 5248, 5888)) {}
+[  420.8s] slab 1/3: 6497798 patches 2.8 GB
+[  853.5s] slab 2/3: 6322334 patches 2.8 GB
+[ 1273.4s] slab 3/3: 6534672 patches 2.9 GB
+[ 1881.8s] direction of winding: +1 (the other one contradicts the data 4.9% more) 5.8 GB
+[ 2009.5s] slab 1/3: relations 6.9 GB
+[ 2175.2s] slab 2/3: relations 8.0 GB
+[ 2312.8s] slab 3/3: relations 8.0 GB
+[ 2404.8s] slab 1/3: 152412 fibres, 253291 pieces of those around the scroll 8.9 GB
+[ 2495.4s] slab 2/3: 140061 fibres, 231301 pieces of those around the scroll 8.9 GB
+[ 2586.9s] slab 3/3: 137522 fibres, 237879 pieces of those around the scroll 9.3 GB
+[ 2621.5s] 3 slabs, 2796626 groups of patches, 14292718 relations 9.3 GB
+[ 2626.2s] groups up to 384 voxels: 2383426 nodes, 11818646 relations 9.3 GB
+[ 3143.4s] groups up to 192 voxels: 2389348 nodes, 11838478 relations 9.3 GB
+[ 3858.4s] solved, certified optimal: True 9.3 GB
+/usr/local/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 3 leaked semaphore objects to clean up at shutdown: {'/mp-tgdv8kp5', '/mp-62zbi768', '/mp-_fuiobwt'}
+  warnings.warn(
+
+real	64m24.577s
+user	121m12.809s
+sys	8m37.850s

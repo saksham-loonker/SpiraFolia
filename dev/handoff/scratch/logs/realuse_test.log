@@ -1,0 +1,53 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: /tmp/claude-0/s/754604028403/scratchpad/realuse_test/vcr/bin/python3 -m pip install --upgrade pip
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: /tmp/claude-0/s/754604028403/scratchpad/realuse_test/vcr/bin/python3 -m pip install --upgrade pip
+surfaces 339 read back differently 0
+In file included from /usr/include/c++/13/vector:66,
+                 from /usr/include/c++/13/functional:64,
+                 from /tmp/claude-0/s/754604028403/scratchpad/realuse_test/villa/vc_reader/cmake/../include/vc_reader/source_reader.hpp:6,
+                 from /tmp/claude-0/s/754604028403/scratchpad/realuse_test/villa/vc_reader/src/cpp/sources/image_file.cpp:2:
+In member function 'constexpr std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = long int; _Alloc = std::allocator<long int>]',
+    inlined from 'int64_t vcr::sources::{anonymous}::product(const std::vector<long int>&, std::size_t, std::size_t)' at /tmp/claude-0/s/754604028403/scratchpad/realuse_test/villa/vc_reader/src/cpp/sources/image_file.cpp:39:87,
+    inlined from 'vcr::sources::Block vcr::sources::ImageFile::region(int64_t, const std::vector<vcr::sources::PageSlice>&, vcr::sources::DecodedCache&, std::size_t)' at /tmp/claude-0/s/754604028403/scratchpad/realuse_test/villa/vc_reader/src/cpp/sources/image_file.cpp:930:55:
+/usr/include/c++/13/bits/stl_vector.h:1148:46: warning: iteration 2305843009213693951 invokes undefined behavior [-Waggressive-loop-optimizations]
+ 1148 |         return *(this->_M_impl._M_start + __n);
+      |                                              ^
+In function 'int64_t vcr::sources::{anonymous}::product(const std::vector<long int>&, std::size_t, std::size_t)',
+    inlined from 'vcr::sources::Block vcr::sources::ImageFile::region(int64_t, const std::vector<vcr::sources::PageSlice>&, vcr::sources::DecodedCache&, std::size_t)' at /tmp/claude-0/s/754604028403/scratchpad/realuse_test/villa/vc_reader/src/cpp/sources/image_file.cpp:930:55:
+/tmp/claude-0/s/754604028403/scratchpad/realuse_test/villa/vc_reader/src/cpp/sources/image_file.cpp:39:35: note: within this loop
+   39 |     for (std::size_t i = begin; i < std::min(end, values.size()); ++i) out *= values[i];
+      |                                 ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In member function 'constexpr std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = long int; _Alloc = std::allocator<long int>]',
+    inlined from 'int64_t vcr::sources::{anonymous}::product(const std::vector<long int>&, std::size_t, std::size_t)' at /tmp/claude-0/s/754604028403/scratchpad/realuse_test/villa/vc_reader/src/cpp/sources/image_file.cpp:39:87,
+    inlined from 'std::vector<vcr::sources::{anonymous}::TiffSeries> vcr::sources::{anonymous}::shapedSeries(const std::vector<TiffPage>&)' at /tmp/claude-0/s/754604028403/scratchpad/realuse_test/villa/vc_reader/src/cpp/sources/image_file.cpp:597:53:
+/usr/include/c++/13/bits/stl_vector.h:1148:46: warning: iteration 2305843009213693951 invokes undefined behavior [-Waggressive-loop-optimizations]
+ 1148 |         return *(this->_M_impl._M_start + __n);
+      |                                              ^
+In function 'int64_t vcr::sources::{anonymous}::product(const std::vector<long int>&, std::size_t, std::size_t)',
+    inlined from 'std::vector<vcr::sources::{anonymous}::TiffSeries> vcr::sources::{anonymous}::shapedSeries(const std::vector<TiffPage>&)' at /tmp/claude-0/s/754604028403/scratchpad/realuse_test/villa/vc_reader/src/cpp/sources/image_file.cpp:597:53:
+/tmp/claude-0/s/754604028403/scratchpad/realuse_test/villa/vc_reader/src/cpp/sources/image_file.cpp:39:35: note: within this loop
+   39 |     for (std::size_t i = begin; i < std::min(end, values.size()); ++i) out *= values[i];
+      |                                 ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In member function 'constexpr std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = long int; _Alloc = std::allocator<long int>]',
+    inlined from 'int64_t vcr::sources::{anonymous}::product(const std::vector<long int>&, std::size_t, std::size_t)' at /tmp/claude-0/s/754604028403/scratchpad/realuse_test/villa/vc_reader/src/cpp/sources/image_file.cpp:39:87,
+    inlined from 'std::vector<vcr::sources::{anonymous}::TiffSeries> vcr::sources::{anonymous}::shapedSeries(const std::vector<TiffPage>&)' at /tmp/claude-0/s/754604028403/scratchpad/realuse_test/villa/vc_reader/src/cpp/sources/image_file.cpp:596:45:
+/usr/include/c++/13/bits/stl_vector.h:1148:46: warning: iteration 2305843009213693951 invokes undefined behavior [-Waggressive-loop-optimizations]
+ 1148 |         return *(this->_M_impl._M_start + __n);
+      |                                              ^
+In function 'int64_t vcr::sources::{anonymous}::product(const std::vector<long int>&, std::size_t, std::size_t)',
+    inlined from 'std::vector<vcr::sources::{anonymous}::TiffSeries> vcr::sources::{anonymous}::shapedSeries(const std::vector<TiffPage>&)' at /tmp/claude-0/s/754604028403/scratchpad/realuse_test/villa/vc_reader/src/cpp/sources/image_file.cpp:596:45:
+/tmp/claude-0/s/754604028403/scratchpad/realuse_test/villa/vc_reader/src/cpp/sources/image_file.cpp:39:35: note: within this loop
+   39 |     for (std::size_t i = begin; i < std::min(end, values.size()); ++i) out *= values[i];
+      |                                 ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+339 ingested, 0 problems
+339 ingested, 0 already in the store, 0 problems
+3886 ingested, 0 problems
+3886 ingested, 0 already in the store, 0 problems
+pcl-surfaces: 4225 objects, 38544 candidates, 38544 edges created, 0 updated, 0 skipped, 0 stale removed
+
+real	18m4.319s
+user	31m9.799s
+sys	1m1.383s

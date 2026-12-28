@@ -1,0 +1,470 @@
+[assemble] pile /tmp/claude-0/s/754604028403/scratchpad/runs/PHerc0139_0/sf_dec/mesh/dump: 64 cubes; out /tmp/claude-0/s/754604028403/scratchpad/runs/PHerc0139_0/sf_sheet; threads 2; resume 1
+[assemble] axis: pose + placement table /tmp/claude-0/s/754604028403/scratchpad/axis/axis.csv; verdict table /tmp/claude-0/s/754604028403/scratchpad/axis/axis.csv; mean direction over the box (0.9901, 0.1180, 0.0764) zyx, 8.1 deg off vertical
+[assemble] axis LOESS through 391 rows: rows off the curve 48.57 vox rms, smallest curvature radius 990 vox (the frame is rigid only well inside it)
+[assemble flatten] metric continuation: 2368 faces, bad source area 1.214% -> 0.4775%, alpha 1
+[assemble flatten] source projection recovery: 2368 faces, bad source area 46.649269443367622 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 2368 faces, stressed faces 8 -> 4, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 54 faces, stressed faces 15 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 199 faces, stressed faces 37 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 190 faces, bad source area 0.536% -> 0%, alpha 1
+[assemble flatten] source projection recovery: 190 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 132 faces, stressed faces 28 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 216 faces, bad source area 95.53% -> 0%, alpha 1
+[assemble flatten] source projection recovery: 201 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 90 faces, stressed faces 31 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 66 faces, stressed faces 9 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 548 faces, bad source area 1.715% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 548 faces, stressed faces 54 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 78 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 75 faces, bad source area 0.09784% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 493 faces, stressed faces 3 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 369 faces, stressed faces 2 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 2479 faces, bad source area 0.4643% -> 0.354%, alpha 1
+[assemble flatten] source projection recovery: 2479 faces, bad source area 43.148299300785951 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 136 faces, bad source area 24.31% -> 0%, alpha 1
+[assemble flatten] source projection recovery: 136 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 139 faces, bad source area 0.04801% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 139 faces, stressed faces 3 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 86 faces, stressed faces 10 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 683 faces, stressed faces 64 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 14994 faces, bad source area 0.0006675% -> 0.0006675%, alpha 1
+[assemble flatten] metric continuation: 11821 faces, bad source area 0.1064% -> 0.06606%, alpha 1
+[assemble flatten] source projection recovery: 11821 faces, bad source area 1.7360122074729967 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 76 faces, stressed faces 7 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 439 faces, stressed faces 5 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 305 faces, bad source area 95.64% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 305 faces, stressed faces 2 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 110 faces, bad source area 0.03108% -> 0%, alpha 1
+[assemble flatten] metric continuation: 454 faces, bad source area 0.01684% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 454 faces, stressed faces 3 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 1546 faces, bad source area 0.6881% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 1546 faces, stressed faces 45 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 64 faces, stressed faces 8 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 57 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 456 faces, stressed faces 2 -> 2, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 250 faces, bad source area 4.222% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 250 faces, stressed faces 25 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 254 faces, bad source area 2.792% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 254 faces, stressed faces 22 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 14994 faces, bad source area 0.017807859303881988 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 261 faces, stressed faces 5 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 50 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 57 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 304 faces, stressed faces 10 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 438 faces, stressed faces 22 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 378 faces, stressed faces 19 -> 5, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 307 faces, stressed faces 25 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 263 faces, bad source area 5.009% -> 0.9924%, alpha 1
+[assemble flatten] source projection recovery: 263 faces, bad source area 94.79167336612295 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 69 faces, stressed faces 6 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 5206 faces, stressed faces 129 -> 1, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 70 faces, stressed faces 3 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 58 faces, stressed faces 5 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 65 faces, stressed faces 5 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 56266 faces, bad source area 0.3966% -> 0.02476%, alpha 1
+[assemble flatten] conformal recovery: 56266 faces, stressed faces 4690 -> 26, bad source area 2.21478 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 182 faces, bad source area 12.45% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 182 faces, stressed faces 9 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 79 faces, stressed faces 1 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 737 faces, stressed faces 9 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 737 faces, stressed faces 66 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 140 faces, bad source area 3.615% -> 0%, alpha 1
+[assemble flatten] source projection recovery: 140 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 326 faces, bad source area 0.004435% -> 0.004435%, alpha 1
+[assemble flatten] source projection recovery: 326 faces, bad source area 0.005054836510763246 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 94128 faces, stressed faces 5 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 422 faces, stressed faces 104 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 256 faces, bad source area 0.3619% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 256 faces, stressed faces 20 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 69075 faces, bad source area 0.003458% -> 0.0009149%, alpha 1
+[assemble flatten] metric continuation: 56031 faces, bad source area 0.1758% -> 0.1221%, alpha 1
+[assemble flatten] source projection recovery: 56031 faces, bad source area 9.8336544063933378 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 90 faces, stressed faces 2 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 185 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 103 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 85 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 72 faces, stressed faces 4 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 80 faces, stressed faces 8 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 63 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 327 faces, stressed faces 6 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 259 faces, bad source area 0.6778% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 259 faces, stressed faces 9 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 99 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 124 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 165 faces, stressed faces 18 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 152 faces, stressed faces 18 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 908 faces, stressed faces 95 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 132 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 125 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 115 faces, stressed faces 11 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 69075 faces, bad source area 0.12842164100999556 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 191 faces, stressed faces 3 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 18554 faces, bad source area 0.02443% -> 0.02443%, alpha 0.03125
+[assemble flatten] source projection recovery: 18554 faces, bad source area 0.82259685191111842 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 72 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 162 faces, bad source area 0.7197% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 162 faces, stressed faces 12 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 87 faces, stressed faces 10 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 53871 faces, bad source area 1.041% -> 0.2529%, alpha 1
+[assemble flatten] metric continuation: 33181 faces, bad source area 0.3862% -> 0.1201%, alpha 1
+[assemble flatten] source projection recovery: 53871 faces, bad source area 32.429252968049049 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 68 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 316 faces, bad source area 15.81% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 169 faces, stressed faces 1 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 33181 faces, bad source area 10.07769732003803 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 33181 faces, stressed faces 5 -> 9, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 86 faces, stressed faces 4 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 374 faces, stressed faces 18 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 16360 faces, bad source area 0.2882% -> 0.2731%, alpha 1
+[assemble flatten] source projection recovery: 16360 faces, bad source area 17.525052760421179 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 16360 faces, stressed faces 1 -> 2, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 167 faces, bad source area 0.0188% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 167 faces, stressed faces 1 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 164 faces, stressed faces 1 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 69 faces, stressed faces 18 -> 4, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 58484 faces, bad source area 0.01035% -> 0.00285%, alpha 1
+[assemble flatten] conformal recovery: 18986 faces, stressed faces 4 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 187 faces, stressed faces 19 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 58484 faces, bad source area 0.4723048286390617 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 52 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 57 faces, stressed faces 25 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 726 faces, stressed faces 21 -> 1, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 235 faces, stressed faces 1 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 5716 faces, stressed faces 519 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 21418 faces, bad source area 0.05207% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 21418 faces, stressed faces 186 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 157 faces, bad source area 100% -> 0%, alpha 1
+[assemble flatten] source projection recovery: 157 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 51 faces, stressed faces 6 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 543 faces, stressed faces 19 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 91 faces, stressed faces 5 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 98 faces, stressed faces 5 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 16361 faces, bad source area 10.17% -> 1.291%, alpha 1
+[assemble flatten] source projection recovery: 16361 faces, bad source area 95.894717837722581 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 116 faces, stressed faces 3 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 234 faces, bad source area 0.06073% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 234 faces, stressed faces 7 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 180 faces, bad source area 2479.4995593104377 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 82 faces, stressed faces 6 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 63 faces, stressed faces 15 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 264 faces, stressed faces 7 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 161 faces, bad source area 3.198% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 109 faces, stressed faces 2 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 169 faces, stressed faces 1 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 64642 faces, bad source area 0.4221% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 60011 faces, stressed faces 563 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 48 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 345 faces, stressed faces 24 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 64 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 51 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 686 faces, stressed faces 20 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 341 faces, bad source area 2.163% -> 0.7556%, alpha 1
+[assemble flatten] source projection recovery: 341 faces, bad source area 93.018253200478938 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 271 faces, stressed faces 40 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 292 faces, bad source area 0.4747% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 292 faces, stressed faces 5 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 336 faces, stressed faces 5 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 693 faces, stressed faces 40 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 67 faces, stressed faces 12 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 82 faces, stressed faces 9 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 112 faces, stressed faces 54 -> 2, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 65 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 716 faces, bad source area 92.67% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 716 faces, stressed faces 18 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 1034 faces, stressed faces 5 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 80 faces, stressed faces 2 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 337 faces, bad source area 4.162% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 337 faces, stressed faces 1 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 291 faces, stressed faces 2 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 14784 faces, stressed faces 118 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 1924 faces, stressed faces 115 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 155 faces, stressed faces 1 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 164 faces, bad source area 100% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 83 faces, stressed faces 6 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 85 faces, stressed faces 6 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 322 faces, stressed faces 18 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 91 faces, bad source area 44.14% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 91 faces, stressed faces 21 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 74 faces, stressed faces 6 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 6001 faces, stressed faces 158 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 63 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 443 faces, stressed faces 12 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 705 faces, bad source area 1.811% -> 0.4279%, alpha 1
+[assemble flatten] source projection recovery: 705 faces, bad source area 56.092729892245202 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 793 faces, bad source area 2.737% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 177 faces, stressed faces 9 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 50 faces, stressed faces 7 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 149 faces, stressed faces 7 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 353 faces, stressed faces 2 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 52 faces, stressed faces 35 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 536 faces, bad source area 6.402% -> 0.2166%, alpha 1
+[assemble flatten] source projection recovery: 536 faces, bad source area 35.490649699959782 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 408 faces, bad source area 1.809% -> 0.3077%, alpha 1
+[assemble flatten] source projection recovery: 408 faces, bad source area 43.43584609760714 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 501 faces, stressed faces 2 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 1934 faces, bad source area 0.5435% -> 0.2571%, alpha 1
+[assemble flatten] source projection recovery: 1934 faces, bad source area 24.775727389525819 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 185 faces, stressed faces 17 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 1016 faces, stressed faces 101 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 121 faces, bad source area 2.087% -> 0%, alpha 1
+[assemble flatten] source projection recovery: 121 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 84 faces, stressed faces 8 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 82 faces, stressed faces 16 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 72 faces, stressed faces 9 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 660 faces, stressed faces 65 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 64 faces, stressed faces 16 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 53 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 745 faces, bad source area 0.1694% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 745 faces, stressed faces 13 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 132 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 112 faces, stressed faces 53 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 740 faces, stressed faces 35 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 286 faces, stressed faces 1 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 86 faces, stressed faces 5 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 85 faces, stressed faces 4 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 359 faces, stressed faces 4 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 69 faces, stressed faces 5 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 135 faces, stressed faces 33 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 64642 faces, stressed faces 1785 -> 6, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 117 faces, stressed faces 26 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 67082 faces, bad source area 5.715% -> 5.309%, alpha 0.5
+[assemble flatten] conformal recovery: 71873 faces, stressed faces 11 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 390 faces, stressed faces 2 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 206 faces, stressed faces 22 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 37863 faces, bad source area 0.2363% -> 0.2363%, alpha 6.104e-05
+[assemble flatten] metric continuation: 67082 faces, bad source area 0.3693% -> 0.2854%, alpha 1
+[assemble flatten] local original-metric recovery: 67082 faces, 3338 strict failures -> skipped (over 256)
+[assemble flatten] metric continuation: 260 faces, bad source area 1.668% -> 1.127%, alpha 1
+[assemble flatten] source projection recovery: 260 faces, bad source area 133.97072946234709 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 281 faces, stressed faces 1 -> 1, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 221 faces, stressed faces 6 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 77 faces, stressed faces 8 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 48 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 523 faces, stressed faces 4 -> 3, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 396 faces, bad source area 0.01138% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 396 faces, stressed faces 11 -> 14, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 92 faces, bad source area 0.02332% -> 0.02332%, alpha 1
+[assemble flatten] source projection recovery: 92 faces, bad source area 1.2256398417837999 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 182 faces, stressed faces 8 -> 9, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 479 faces, bad source area 8.228% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 479 faces, stressed faces 12 -> 8, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 37863 faces, bad source area 24.230323139768171 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 151 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 14819 faces, bad source area 0.05421% -> 0.01842%, alpha 1
+[assemble flatten] source projection recovery: 14819 faces, bad source area 0.8152321069602575 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 171 faces, stressed faces 7 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 79 faces, stressed faces 13 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 715 faces, stressed faces 39 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 582 faces, stressed faces 58 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 211 faces, stressed faces 2 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 153 faces, stressed faces 7 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 69 faces, stressed faces 9 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 68 faces, stressed faces 3 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 352 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 78 faces, stressed faces 3 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 70 faces, stressed faces 1 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 242 faces, bad source area 3.306% -> 0.6209%, alpha 1
+[assemble flatten] source projection recovery: 242 faces, bad source area 98.593036913556659 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 67873 faces, bad source area 13.96% -> 0.4155%, alpha 1
+  [slim] input boundary has 2 non-adjacent intersections
+[assemble flatten] metric continuation: 68384 faces, bad source area 1.856% -> 1.157%, alpha 1
+[assemble flatten] local original-metric recovery: 67873 faces, 2465 free vertices / 4963 active faces, 400 steps; 199 strict failures -> unchanged (proposal refused)
+[assemble flatten] source projection recovery: 205 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 142 faces, stressed faces 4 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 67 faces, stressed faces 10 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 173 faces, stressed faces 12 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 36801 faces, stressed faces 10 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 68384 faces, bad source area 136.28133801940908 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 434 faces, stressed faces 17 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 447 faces, stressed faces 1 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 72 faces, stressed faces 17 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 384 faces, stressed faces 11 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 202 faces, stressed faces 25 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 1469 faces, stressed faces 55 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 18423 faces, stressed faces 84 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 49 faces, stressed faces 9 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 297 faces, stressed faces 35 -> 2, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 429 faces, stressed faces 14 -> 14, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 437 faces, bad source area 0.005001% -> 0%, alpha 1
+[assemble flatten] metric continuation: 437 faces, bad source area 0.005001% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 437 faces, stressed faces 4 -> 3, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 277 faces, stressed faces 19 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 165 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 86 faces, stressed faces 13 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 379 faces, stressed faces 137 -> 5, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 423 faces, stressed faces 2 -> 2, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 142 faces, stressed faces 6 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 79 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 259 faces, stressed faces 10 -> 10, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 292 faces, bad source area 12.41% -> 1.051%, alpha 1
+[assemble flatten] source projection recovery: 292 faces, bad source area 161.62814424683683 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 1228 faces, bad source area 0.1218% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 1228 faces, stressed faces 14 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 83 faces, stressed faces 8 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 94 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 94 faces, stressed faces 6 -> 6, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 51 faces, stressed faces 12 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 429 faces, stressed faces 6 -> 5, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 298 faces, stressed faces 7 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 76 faces, stressed faces 5 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 202 faces, stressed faces 25 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 2337 faces, bad source area 0.616% -> 0.36%, alpha 1
+[assemble flatten] source projection recovery: 2337 faces, bad source area 41.976914739214926 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 77 faces, stressed faces 9 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 71 faces, stressed faces 9 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 440 faces, bad source area 7.025% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 440 faces, stressed faces 22 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 152 faces, stressed faces 11 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 100287 faces, bad source area 30.99% -> 12.62%, alpha 1
+[assemble flatten] metric continuation: 41142 faces, bad source area 0.06919% -> 0.04379%, alpha 1
+[assemble flatten] source projection recovery: 100287 faces, bad source area 2047.5331089246288 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 510 faces, bad source area 3.734% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 760 faces, stressed faces 9 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 317 faces, bad source area 0.2993% -> 0.136%, alpha 1
+[assemble flatten] conformal recovery: 317 faces, stressed faces 9 -> 0, bad source area 0.38245 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 156 faces, stressed faces 6 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 68 faces, stressed faces 1 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 74 faces, stressed faces 6 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 41142 faces, bad source area 2.9024938742863799 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 216 faces, bad source area 1.888% -> 0.4436%, alpha 1
+[assemble flatten] source projection recovery: 216 faces, bad source area 58.789777880931751 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 153 faces, stressed faces 17 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 732 faces, stressed faces 10 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 70 faces, stressed faces 4 -> 1, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 3339 faces, bad source area 43.2% -> 2.062%, alpha 1
+[assemble flatten] local original-metric recovery: 3339 faces, 722 free vertices / 1400 active faces, 400 steps; 48 strict failures -> unchanged (proposal refused)
+[assemble flatten] conformal recovery: 161 faces, stressed faces 29 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 67268 faces, bad source area 1.56% -> 0.3365%, alpha 1
+[assemble flatten] source projection recovery: 67268 faces, bad source area 49.518753887418157 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 205 faces, stressed faces 16 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 240 faces, stressed faces 8 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 174 faces, stressed faces 2 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 68 faces, stressed faces 7 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 320 faces, stressed faces 2 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 60809 faces, bad source area 0.3648% -> 0.3641%, alpha 0.01562
+[assemble flatten] metric continuation: 81019 faces, bad source area 0.05179% -> 0.0379%, alpha 0.5
+[assemble flatten] source projection recovery: 81019 faces, bad source area 5.0226764131562351 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 249 faces, stressed faces 2 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 60 faces, stressed faces 9 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 221 faces, stressed faces 8 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 81 faces, stressed faces 5 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 1296 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 480 faces, stressed faces 122 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 571 faces, stressed faces 5 -> 5, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 1378 faces, bad source area 0.4682% -> 0.1084%, alpha 1
+[assemble flatten] source projection recovery: 1378 faces, bad source area 14.539813469127656 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 72 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 1278 faces, stressed faces 14 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 242 faces, stressed faces 1 -> 1, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 375 faces, stressed faces 12 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 289 faces, stressed faces 6 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 2370 faces, bad source area 0.1387% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 2370 faces, stressed faces 123 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 76 faces, stressed faces 11 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 360 faces, bad source area 0.03764% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 360 faces, stressed faces 9 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 195 faces, bad source area 0.4257% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 195 faces, stressed faces 17 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 110 faces, stressed faces 13 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 341 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 48 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 125 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 249 faces, bad source area 2.03% -> 0.4295%, alpha 1
+[assemble flatten] source projection recovery: 249 faces, bad source area 50.133266374885167 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 165 faces, stressed faces 29 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 232 faces, stressed faces 35 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 78 faces, stressed faces 8 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 281 faces, stressed faces 55 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 76 faces, stressed faces 8 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 269 faces, bad source area 1.348% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 269 faces, stressed faces 18 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 88 faces, stressed faces 4 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 238 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 131 faces, stressed faces 9 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 351 faces, stressed faces 10 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 49 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 314 faces, stressed faces 6 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 60809 faces, bad source area 0.03524% -> 0.02846%, alpha 1
+[assemble flatten] conformal recovery: 60809 faces, stressed faces 19185 -> 93, bad source area 38.7573 -> 3.02993; original metric and encoded contact guards pass
+[assemble flatten] local original-metric recovery: 60809 faces, 236 free vertices / 476 active faces, 75 steps; 6 strict failures -> unchanged (proposal refused)
+[assemble flatten] conformal recovery: 124 faces, stressed faces 42 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 63 faces, stressed faces 3 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 24228 faces, bad source area 0.4568% -> 0.2351%, alpha 1
+[assemble flatten] source projection recovery: 24228 faces, bad source area 10.496647286389344 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 95 faces, bad source area 20.24% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 95 faces, stressed faces 8 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 76 faces, bad source area 0.08024% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 83 faces, stressed faces 4 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 404 faces, stressed faces 40 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 43818 faces, bad source area 93.22% -> 90.87%, alpha 1
+[assemble flatten] source projection recovery: 43818 faces, bad source area 7656.6811456074911 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 193 faces, stressed faces 22 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 335 faces, bad source area 0.3774% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 335 faces, stressed faces 13 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 50 faces, stressed faces 7 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 2494 faces, bad source area 99.73% -> 0.1042%, alpha 1
+[assemble flatten] source projection recovery: 2494 faces, bad source area 14.42683433622183 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 333 faces, stressed faces 12 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 4055 faces, stressed faces 219 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 720 faces, bad source area 0.1722% -> 0.1457%, alpha 1
+[assemble flatten] source projection recovery: 720 faces, bad source area 13.323785745093261 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 137 faces, stressed faces 32 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 179 faces, stressed faces 1 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 89 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 81 faces, bad source area 17.14% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 334 faces, stressed faces 18 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 69 faces, stressed faces 11 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 77 faces, stressed faces 1 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 70 faces, stressed faces 6 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 52 faces, stressed faces 13 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 162 faces, stressed faces 8 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 78 faces, stressed faces 5 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 406 faces, stressed faces 1 -> 1, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 258 faces, stressed faces 23 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 588 faces, bad source area 95.33% -> 0.5984%, alpha 1
+[assemble flatten] source projection recovery: 588 faces, bad source area 82.217740119864771 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 83 faces, stressed faces 1 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 349 faces, bad source area 6.758% -> 0%, alpha 1
+[assemble flatten] metric continuation: 1786 faces, bad source area 1.388% -> 0.09456%, alpha 1
+[assemble flatten] conformal recovery: 8093 faces, stressed faces 11 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 1786 faces, bad source area 13.046050372664135 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 261 faces, bad source area 93.1% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 261 faces, stressed faces 14 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 201 faces, stressed faces 20 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 151 faces, stressed faces 10 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 60 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 128 faces, stressed faces 39 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 410 faces, bad source area 0.4325% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 328 faces, stressed faces 69 -> 2, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 378 faces, bad source area 1.32% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 378 faces, stressed faces 21 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 355 faces, stressed faces 79 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 381 faces, stressed faces 5 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 64 faces, stressed faces 3 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 252 faces, bad source area 100% -> 1.995%, alpha 1
+[assemble flatten] source projection recovery: 252 faces, bad source area 251.94273920449228 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 126 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 122 faces, bad source area 0.6716% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 122 faces, stressed faces 22 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 313 faces, bad source area 90.03% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 313 faces, stressed faces 16 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 198 faces, stressed faces 1 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 88 faces, stressed faces 1 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 72 faces, bad source area 0.02715% -> 0%, alpha 1
+[assemble flatten] conformal recovery: 70 faces, stressed faces 3 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 74 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 87 faces, stressed faces 6 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 75 faces, stressed faces 2 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 243 faces, bad source area 47.97% -> 2.679%, alpha 1
+[assemble flatten] source projection recovery: 243 faces, bad source area 401.8143312396935 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 54 faces, stressed faces 4 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 331 faces, stressed faces 15 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 607 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 337 faces, bad source area 2.036% -> 0.7075%, alpha 1
+[assemble flatten] source projection recovery: 337 faces, bad source area 65.90846251498229 -> 0; original metric and encoded contact guards pass
+[assemble flatten] metric continuation: 146 faces, bad source area 1.057% -> 0%, alpha 0.5
+[assemble flatten] source projection recovery: 146 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 72 faces, stressed faces 11 -> 0, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] conformal recovery: 113 faces, stressed faces 39 -> 2, bad source area 0 -> 0; original metric and encoded contact guards pass
+[assemble flatten] source projection recovery: 276 faces, bad source area 0 -> 0; original metric and encoded contact guards pass
+sheet_assemble stopped by hand after Thu Dec 24 17:30:43 UTC 2026 in stage clean

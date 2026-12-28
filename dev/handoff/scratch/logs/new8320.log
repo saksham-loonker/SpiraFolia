@@ -1,0 +1,3 @@
+['/tmp/claude-0/s/754604028403/scratchpad/v050/foliation'] ((8320, 1216, 1792), (768, 4928, 5760)) {'second': ('https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/representations/predictions/surfaces/20260411134726-surface-20260413141734-surface-recto-2um-ps256-L0-th0.45.zarr', '2')}
+[  122.9s] slab 1/3: relations 11.1 GB
+[  257.2s] slab 2/3: relations 13.2 GB

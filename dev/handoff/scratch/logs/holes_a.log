@@ -1,0 +1,7 @@
+PHerc0139_3 hole samples 1605 (25680 vox^2) bridged by the right sheet within 3 vox: 0.623 depth error p50/p90 [2.07 4.84]
+PHerc0139_4 hole samples 660 (10560 vox^2) bridged by the right sheet within 3 vox: 0.652 depth error p50/p90 [2.1  4.57]
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/754604028403/scratchpad/work/holes.py", line 8, in <module>
+    d=edt.edt(~pred,parallel=1)[tuple(np.clip(np.rint(P).astype(int),0,511).T)]; x,q,m=pickle.load(open(f'{S}/cache/{w}_{tag}.pkl','rb')); t=cKDTree(m.V)
+                                                                                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/754604028403/scratchpad/cache/PHerc0139_5_rel.pkl'

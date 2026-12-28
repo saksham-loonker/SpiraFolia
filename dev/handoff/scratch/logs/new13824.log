@@ -1,0 +1,16 @@
+['/home/user/vesuviusmesh/foliation'] ((13824, 1600, 1664), (768, 5568, 5504)) {'second': ('https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/representations/predictions/surfaces/20260411134726-surface-20260413141734-surface-recto-2um-ps256-L0-th0.45.zarr', '2')}
+[  416.8s] direction of winding: +1 (the other one contradicts the data 28.4% more) 5.0 GB
+[  586.2s] slab 1/3: relations 5.7 GB
+[  800.3s] slab 2/3: relations 7.0 GB
+[  960.1s] slab 3/3: relations 7.0 GB
+[ 1053.4s] slab 1/3: 138093 fibres, 200977 pieces of those around the scroll 7.0 GB
+[ 1141.6s] slab 2/3: 139168 fibres, 208458 pieces of those around the scroll 7.1 GB
+[ 1231.3s] slab 3/3: 133597 fibres, 206189 pieces of those around the scroll 7.2 GB
+[ 1275.1s] 3 slabs, 2837177 groups of patches, 13420586 relations 7.2 GB
+[ 1279.1s] groups up to 384 voxels: 2296146 nodes, 10493872 relations 7.2 GB
+[ 1963.1s] groups up to 192 voxels: 2306975 nodes, 10543190 relations 7.2 GB
+[ 2971.3s] solved, certified optimal: True 7.2 GB
+
+real	49m39.340s
+user	59m27.001s
+sys	2m56.177s

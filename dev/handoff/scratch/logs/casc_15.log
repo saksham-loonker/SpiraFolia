@@ -1,0 +1,7 @@
+nodes 116710 relations 692006
+   level (384, 192, 96): 81021 nodes 435805 relations 9 cuts 25 s E 1747222300
+   level (192, 96): 83609 nodes 452981 relations 4 cuts 0 s E 1737345266
+   pass 1: 116710 nodes 692006 relations 5 cuts 1 s E 1716040316 optimal True
+   pass 2: 13 cuts 1 s optimal True
+cascade slab 15: exact 0.515 within one 0.966 per side 0.856 per sheet 0.850 usual [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+33 s 1.7 GB

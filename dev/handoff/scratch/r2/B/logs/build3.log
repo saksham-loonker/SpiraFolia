@@ -1,0 +1,25 @@
++ date -u
+Sun Dec 27 11:40:02 UTC 2026
++ cd /tmp/claude-0/s/754604028403/scratchpad/r2/B
++ export UV_PYTHON_INSTALL_DIR=/tmp/claude-0/s/754604028403/scratchpad/r2/B/uvpy UV_CACHE_DIR=/tmp/claude-0/s/754604028403/scratchpad/r2/B/uvcache CMAKE_BUILD_PARALLEL_LEVEL=1 MAKEFLAGS=-j1 OMP_NUM_THREADS=2
++ UV_PYTHON_INSTALL_DIR=/tmp/claude-0/s/754604028403/scratchpad/r2/B/uvpy
++ UV_CACHE_DIR=/tmp/claude-0/s/754604028403/scratchpad/r2/B/uvcache
++ CMAKE_BUILD_PARALLEL_LEVEL=1
++ MAKEFLAGS=-j1
++ OMP_NUM_THREADS=2
++ export CMAKE_ARGS=-DOpenCV_DIR=/tmp/claude-0/s/754604028403/scratchpad/cvstub
++ CMAKE_ARGS=-DOpenCV_DIR=/tmp/claude-0/s/754604028403/scratchpad/cvstub
++ for p in vc_object_store
++ date -u
+Sun Dec 27 11:40:02 UTC 2026
++ uv pip install --python venv/bin/python --no-deps --no-build-isolation -e villa/vc_object_store
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using Python 3.14.6 environment at: venv
+Resolved 1 package in 12ms
+   Building vc-object-store @ file:///tmp/claude-0/s/754604028403/scratchpad/r2/B/villa/vc_object_store
+      Built vc-object-store @ file:///tmp/claude-0/s/754604028403/scratchpad/r2/B/villa/vc_object_store
+Prepared 1 package in 18m 29s
+Installed 1 package in 1ms
+ + vc-object-store==0.1.0 (from file:///tmp/claude-0/s/754604028403/scratchpad/r2/B/villa/vc_object_store)
++ date -u
+Sun Dec 27 11:58:31 UTC 2026

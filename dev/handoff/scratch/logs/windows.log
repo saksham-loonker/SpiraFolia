@@ -1,0 +1,11 @@
+PHerc0139_3 foliation                    cov 0.994  ECSA 0.695  mergedComps  10  mergedArea 0.310  prec 0.928 rec 0.964 F1 0.946  E[area] 113472 {'seconds': 38.8, 'optimal': True}
+PHerc0139_4 foliation                    cov 0.997  ECSA 0.882  mergedComps   6  mergedArea 0.140  prec 0.967 rec 0.956 F1 0.962  E[area] 191625 {'seconds': 38.0, 'optimal': True}
+PHerc0139_5 foliation                    cov 0.993  ECSA 0.617  mergedComps   6  mergedArea 0.298  prec 0.961 rec 0.980 F1 0.971  E[area] 96542 {'seconds': 37.0, 'optimal': True}
+PHerc0139_6 foliation                    cov 0.994  ECSA 0.715  mergedComps   4  mergedArea 0.215  prec 0.947 rec 0.928 F1 0.937  E[area] 189384 {'seconds': 37.5, 'optimal': True}
+PHerc0814_3 foliation                    cov 0.992  ECSA 0.782  mergedComps   3  mergedArea 0.144  prec 0.986 rec 0.874 F1 0.927  E[area] 251668 {'seconds': 55.5, 'optimal': True}
+PHerc0814_4 foliation                    cov 0.987  ECSA 0.759  mergedComps   3  mergedArea 0.096  prec 0.989 rec 0.773 F1 0.867  E[area] 249010 {'seconds': 45.1, 'optimal': True}
+PHerc0814_5 foliation                    cov 0.996  ECSA 0.870  mergedComps   1  mergedArea 0.071  prec 0.967 rec 0.895 F1 0.929  E[area] 270835 {'seconds': 46.6, 'optimal': True}
+PHerc0814_6 foliation                    cov 0.985  ECSA 0.780  mergedComps   1  mergedArea 0.034  prec 0.995 rec 0.784 F1 0.877  E[area] 135677 {'seconds': 59.8, 'optimal': True}
+PHerc0500P2_3 foliation                    cov 0.995  ECSA 0.731  mergedComps   2  mergedArea 0.236  prec 0.955 rec 0.983 F1 0.969  E[area] 129018 {'seconds': 39.2, 'optimal': True}
+PHerc0500P2_4 foliation                    cov 0.994  ECSA 0.871  mergedComps   2  mergedArea 0.182  prec 0.992 rec 0.979 F1 0.986  E[area] 149854 {'seconds': 29.8, 'optimal': True}
+PHerc1447_4 foliation                    cov 0.996  ECSA 0.987  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.987 F1 0.993  E[area] 317078 {'seconds': 39.7, 'optimal': True}

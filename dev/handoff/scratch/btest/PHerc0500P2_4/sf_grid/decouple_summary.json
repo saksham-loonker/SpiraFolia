@@ -1,0 +1,13 @@
+{
+ "policy": "decouple_v1",
+ "input": "/tmp/claude-0/s/754604028403/scratchpad/btest/PHerc0500P2_4",
+ "window": {"origin_zyx": [4352, 1536, 768], "size_zyx": [512, 512, 512], "cubes": [4, 4, 4]},
+ "fields": {"foreground": 22924811, "medial": 4146893, "t_med": 4.000},
+ "tangle": {"merged_vox": 474577, "junction_seeds": 2761, "bridges": 51679, "bridge_path_vox": 251989, "junction_vox": 1157303, "collar_vox": 327661, "tiny_returned_vox": 9882, "skins": 30, "segments": 122, "regions": 990, "regions_by_kind": {"mixed": 761, "merged": 75, "junction": 154}, "regions_with_2plus_valid_ports": 110, "ports": 493},
+ "stack": {"pitch": 12.00, "patches": 10849, "intra_edges": 19312, "probes": 927236, "rays_hit": 1356568, "pairs": 20088, "hard": 14414},
+ "match": {"candidates": 1164, "decidable_regions": 239, "too_complex": 2},
+ "solve": {"violations_greedy": 2128, "violations_final": 0, "decided_by_evidence": 67, "exact_clusters": 87, "annealed_regions": 90, "polish_moves": 0, "conflicts_final": {"sign": 0, "dphi_1": 0, "dphi_2plus": 0}},
+ "layers": {"clusters": 161, "merges": 10688, "intra_cut": 518, "intra_edges": 19312, "stacks_inside_cluster": 110, "stacks_inside_segment": 11235, "DC_LAYERS_REPULSE": 5.00, "DC_LAYERS_W_INTRA": 1.00},
+ "paint": {"sheets": 900, "colours": 5, "matched_pairs": 29, "ended_ports": 365, "lane_regions": 27, "port_lane_regions": 0, "nearest_regions": 963, "gap_regions": 83, "region_vox": 1842305, "erased_vox": 603932, "DC_ENDED_REGION_GAP": 1, "DC_ENDED_MERGED_LANES": 0},
+ "seconds": {"load": 0.1, "fields": 6.6, "tangle": 14.0, "stack": 1.8, "match": 0.0, "solve": 0.2, "layers": 0.0, "paint": 0.6, "write": 0.1, "total": 23.4}
+}

@@ -1,0 +1,23 @@
+tiles 1366 237.0791699886322
+segment, tiles, mean profile contrast (on sheet minus lowest) m7/recto, share of tiles whose own best offset has contrast > .3, of those within 4 voxels
+20230702185753                              90  0.66 0.81   tiles: some sheet follows 1.00  on it 1.00  radius  406
+20231007101619                              90  0.39 0.48   tiles: some sheet follows 0.84  on it 0.81  radius  695
+20231012184424                              90  0.63 0.79   tiles: some sheet follows 0.99  on it 0.99  radius  628
+20231031143852                              90  0.42 0.64   tiles: some sheet follows 1.00  on it 0.99  radius  464
+20231106155351                              90  0.53 0.72   tiles: some sheet follows 0.99  on it 0.98  radius  501
+20231210121321                              90  0.64 0.76   tiles: some sheet follows 0.99  on it 0.99  radius  641
+20231221180251                              90  0.52 0.69   tiles: some sheet follows 1.00  on it 1.00  radius  603
+20260602204401-5753_-7                      22  0.18 0.62   tiles: some sheet follows 1.00  on it 0.95  radius  204
+20260602225659-5753_0                       40  0.68 0.75   tiles: some sheet follows 0.88  on it 0.85  radius  399
+20260602230115-20230702185753_v14           88  0.35 0.40   tiles: some sheet follows 0.88  on it 0.75  radius  375
+20260603005223-5753_-1                      40  0.57 0.65   tiles: some sheet follows 0.68  on it 0.68  radius  366
+20260603024952-5753_-2                      34  0.80 0.96   tiles: some sheet follows 1.00  on it 1.00  radius  330
+20260603042357-5753_-3                      32  0.79 0.96   tiles: some sheet follows 1.00  on it 1.00  radius  330
+20260603145540-5753_-4                      31  0.75 0.95   tiles: some sheet follows 1.00  on it 1.00  radius  309
+20260603185441-5753_-6                      29  0.62 0.74   tiles: some sheet follows 0.97  on it 0.97  radius  276
+20260603190005-5753_-5                      32  0.70 0.89   tiles: some sheet follows 1.00  on it 1.00  radius  253
+20260603193311-5753_-1_copy                 28  0.84 0.97   tiles: some sheet follows 1.00  on it 1.00  radius  368
+20260603222816-20231005123336_v2_flatboi    90  0.06 0.07   tiles: some sheet follows 0.29  on it 0.18  radius  891
+20260604223808-20231210121321_v8            90  0.06 0.07   tiles: some sheet follows 0.31  on it 0.13  radius  709
+20260623141135-w046-052_jordi               90  0.22 0.26   tiles: some sheet follows 0.77  on it 0.60  radius  961
+20260623141649-w053-058_jordi               90  0.28 0.34   tiles: some sheet follows 0.81  on it 0.67  radius 1166

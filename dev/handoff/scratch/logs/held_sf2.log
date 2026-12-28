@@ -1,0 +1,12 @@
+PHerc1447_3 decouple rc=0 ms=49925
+PHerc1447_3 raw components               cov 1.000  ECSA 1.000  mergedComps   0  mergedArea 0.000  prec 1.000 rec 1.000 F1 1.000  E[area] 489877
+PHerc1447_3 scrollfiesta untangler       cov 1.000  ECSA 0.996  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.996 F1 0.998  E[area] 488133
+PHerc1447_3 scrollfiesta untangler tol4  cov 1.000  ECSA 0.996  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.996 F1 0.998  E[area] 488133
+PHerc0500P2_2 decouple rc=0 ms=150868
+PHerc0500P2_2 raw components               cov 1.000  ECSA 0.000  mergedComps   2  mergedArea 1.000  prec 0.169 rec 1.000 F1 0.289  E[area] 0
+PHerc0500P2_2 scrollfiesta untangler       cov 0.990  ECSA 0.924  mergedComps   0  mergedArea 0.000  prec 0.983 rec 0.924 F1 0.952  E[area] 67730
+PHerc0500P2_2 scrollfiesta untangler tol4  cov 0.994  ECSA 0.784  mergedComps   1  mergedArea 0.104  prec 0.981 rec 0.927 F1 0.954  E[area] 57487
+PHerc1447_2 decouple rc=0 ms=233244
+PHerc1447_2 raw components               cov 1.000  ECSA 0.000  mergedComps   1  mergedArea 1.000  prec 0.338 rec 1.000 F1 0.506  E[area] 0
+PHerc1447_2 scrollfiesta untangler       cov 0.974  ECSA 0.904  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.904 F1 0.949  E[area] 68477
+PHerc1447_2 scrollfiesta untangler tol4  cov 0.979  ECSA 0.907  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.907 F1 0.951  E[area] 68702

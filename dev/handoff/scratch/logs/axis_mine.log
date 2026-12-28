@@ -1,0 +1,20 @@
+[    8.2s] tile 1/9: 75456 patches
+[   15.6s] tile 2/9: 58328 patches
+[   18.1s] tile 3/9: 11348 patches
+[   26.8s] tile 4/9: 46089 patches
+[   34.6s] tile 5/9: 58193 patches
+[   37.3s] tile 6/9: 13026 patches
+[   40.4s] tile 7/9: 20200 patches
+[   43.3s] tile 8/9: 16471 patches
+[   44.4s] tile 9/9: 3880 patches
+[   72.2s] direction of winding: -1 (energy 37341334 for +1, 14756161 for -1)
+[  109.9s] graph: 302991 patches, 1196059 continuity (3917 across gaps), 865152 stacking relations
+[  110.1s] solved: energy 12729293, certified optimal True, layer indices -14..31
+[  148.4s] field (129, 577, 577), 5941459 level-set quads
+[  169.2s] 62 sheets, 13847805 vox^2, 0.9% bridged
+27 area 3954573 winding -9.12..-0.98
+26 area 602214 winding 0.06..0.88
+25 area 352021 winding 1.07..1.55
+22 area 348128 winding 2.08..2.54
+17 area 340433 winding 9.10..9.51
+37 area 339100 winding 3.60..3.96

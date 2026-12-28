@@ -1,0 +1,384 @@
+Sun Dec 27 14:11:12 UTC 2026
+scaled per-step counts by 0.040 for the 384-slice z-range [8704, 9088) (reference 9500 slices):
+  sample_count_patches_per_step=15
+  sample_count_patches_per_step_for_dt=10
+  sample_count_relative_winding_pcls=2
+  sample_count_absolute_winding_pcls=2
+  sample_count_unattached_pcls_per_step=3
+  sample_count_tracks_per_step=1940
+  sample_count_dense_normal_points=2425
+  sample_count_fiber_direction_points=2425
+  sample_count_winding_model_relative_pairs=5174
+  sample_count_winding_model_density_pairs=5174
+  sample_count_regularisation_points=182
+  sample_count_shell_samples=993
+PROGRESS Loading umbilicus — elapsed 0s
+PROGRESS Loading fiber direction samples — elapsed 0s
+PROGRESS Reading object-store inputs — store.vcobj — elapsed 0s
+PROGRESS Reading the selected inputs — head — elapsed 0s
+PROGRESS Reading the selected inputs — commit 1911 — elapsed 0s
+fiber-patch normals: lasagna at scale 4 (pack /tmp/claude-0/s/754604028403/scratchpad/r2/B/data/cache/lasagna/s1slab/normals_g4)
+link refresh: full: the store has no link marker
+link refresh fiber_patch: running (full)
+link refresh patch_overlap: running (full)
+PROGRESS link refresh fiber_patch — elapsed 0s
+PROGRESS link refresh fiber_patch — 263/645 (40.8%) — elapsed 5s — ETA 7s
+PROGRESS link refresh patch_overlap — elapsed 0s
+PROGRESS link refresh patch_overlap — 633,075/1,821,186 (34.8%) — elapsed 5s — ETA 9s
+PROGRESS link refresh patch_overlap — 1,517,376/1,821,186 (83.3%) — elapsed 10s — ETA 2s
+PROGRESS link refresh fiber_patch — elapsed 0s
+PROGRESS link refresh patch_overlap — elapsed 0s
+PROGRESS link refresh marker — elapsed 0s
+PROGRESS Reading the inputs at commit 1912 — selection — elapsed 0s
+link refresh pcl_patch: skipped (no selected point collections)
+link refresh fiber_patch: 77 created, 0 updated, 0 unchanged, 0 stale removed [full]
+  255 note(s): 00f9015d-948e-574d-ad82-273912b3fb83: no valid sheet normals along fiber 00f9015d-948e-574d-ad82-273912b3fb83, skipped; 027ea7bf-260d-54d9-a0dd-5ec20aeb0901: no valid sheet normals along fiber 027ea7bf-260d-54d9-a0dd-5ec20aeb0901, skipped; 02a8da99-1a7b-5b9a-a4cd-a3abfdd28469: no valid sheet normals along fiber 02a8da99-1a7b-5b9a-a4cd-a3abfdd28469, skipped; and 252 more
+link refresh patch_overlap: 902 created, 0 updated, 0 unchanged, 0 stale removed [full, 24.5 s in all]
+  5 note(s): surface-overlap: 317 pair(s) rejected: insufficient_inliers; surface-overlap: 2 pair(s) rejected: insufficient_inliers_after_refit; surface-overlap: 2 pair(s) rejected: insufficient_overlap_samples; and 2 more
+link refresh: full refresh (the store has no link marker) took 24.5 s
+links committed at commit 1912 (linked at 1911)
+PROGRESS Reading object-store inputs — store.vcobj — elapsed 31s
+object-store inputs frozen: digest 42ac3e60076f9b57
+ loaded 1587 patches from the object store
+object store /tmp/claude-0/s/754604028403/scratchpad/r2/B/runs/smoke/store.vcobj (1a80cd11-dc88-45a7-9321-d0f1149969b5, generation 930b9f05-b267-4c72-b30e-c3cf86f17007)
+fit volume s1-reference (inferred); units: reference-volume voxels (ZYX)
+surfaces: 1909 selected (all active); 1909 at scale 1
+point collections: 0 selected (all active)
+fibers: 645 selected (all active); 645 at scale 4
+tracks: 0 selected (0 UUID(s))
+outer shell: 'outer_shell' (0609f2a5-731f-5f64-a278-9271fbc829fb)
+relationships consumed (pending and approved): fiber_branch 33, fiber_patch 77, patch_overlap 902
+constraints: fiber attachments 32, fiber branches 33, fiber contacts off sampled quads 41, fiber contacts with unfitted patches 4, fibers 645, overlap pairs 2595, overlap pairs off sampled quads 9981, patch overlaps 479, patch overlaps off sampled quads 307, patch overlaps with unfitted patches 116, patches 1587, patches dropped by erosion 21, patches dropped by z ROI after erosion 78, patches outside z ROI 223
+WARNING: 348 consumed attachment(s) lie on patch quads the losses do not sample (eroded, outside the z window or a detached island) and were dropped: a65218db-e875-417d-b0be-1635a7844ad2, 6e0cd77a-0a31-4e5b-829c-ceb9f91f8bfa, 3fc977eb-05ad-4aaa-8ac2-a6572b6d10e9, ad1e7811-fac3-41ec-ac33-7988ddcd73c2, 9266815b-6b1c-48b5-96d0-fd7ea5e1ff46, and 343 more
+views: 2601 cross-patch (fibers 6, patch_overlaps 2595), 161 strips (fibers 161)
+fiber links: 33 in 16 component(s); 0 merged cross-patch fiber component(s)
+patch overlaps: 479 edge(s) as 2595 pair view(s)
+pcls: 2601 cross-patch, 161 unattached
+  cross-patch sampling groups: fibers: 6, patch_overlaps: 2595
+  unattached sampling groups: fibers: 161
+PROGRESS Preparing patch sampling — 0/1,587 patches (0.0%) — elapsed 0s
+fitting 1587 patches
+patch atlas: 584.6 MB
+compact patch topology: 880,720 quads, 0.01 GiB host (peak RSS 1.93 GiB)
+object-store input manifest: /tmp/claude-0/s/754604028403/scratchpad/r2/B/runs/smoke/out/object_store_inputs.json
+loading lasagna resident pools of s1slab, group 4
+PROGRESS Loading normal volumes onto GPU — elapsed 0s
+lasagna normals: resident pool 3,463/5,772 bricks of (32, 32, 32) x2 channel(s) (0.21 GiB) loaded in 0.2s from normals_g4
+PROGRESS Loading winding-inference supervision — winding_inference — elapsed 0s
+loaded winding inference: 1,147,551 rays (57,798 intersect z-range [8704, 9088)), 22,706,484 crossings, 4,850 inward rays flipped
+PROGRESS Building verified-patch GPU atlas — 1,587 patches — elapsed 0s
+PROGRESS Constructing spiral model — elapsed 0s
+shell polar table: 705 z bins x 720 theta bins, 21255/507600 occupied (4.2%)
+using configured shell_outer_winding_idx = 130
+PROGRESS Creating optimizer — elapsed 0s
+PROGRESS Synchronizing model across GPU workers — elapsed 0s
+flow field: no fused kernel on cpu, using the upsampled field (model_flow_field_direct_lr applies only where the kernel runs)
+theta topology ready (7.0s, peak RSS 5.38 GiB)
+trainable parameters: 43,682,392 (174.7 MB) - gradient volume all-reduced every step in distributed mode
+PROGRESS Optimizing — 0/30 iterations (0.0%) — elapsed 0s
+/tmp/claude-0/s/754604028403/scratchpad/r2/B/villa/spiral-fitting/losses.py:284: UserWarning: torch.searchsorted(): input value tensor is non-contiguous, this will lower the performance due to extra data copy when converting non-contiguous tensor to contiguous, please use contiguous input value tensor if possible. This message will only appear once per program. (Triggered internally at /pytorch/aten/src/ATen/native/BucketizationUtils.h:32.)
+  left_count = torch.searchsorted(sorted_p1, p2, right=False)
+/tmp/claude-0/s/754604028403/scratchpad/r2/B/villa/spiral-fitting/geom_utils.py:113: UserWarning: torch.searchsorted(): boundary tensor is non-contiguous, this will lower the performance due to extra data copy when converting non-contiguous tensor to contiguous, please use contiguous boundary tensor if possible. This message will only appear once per program. (Triggered internally at /pytorch/aten/src/ATen/native/BucketizationUtils.h:38.)
+  indices = torch.searchsorted(xp.squeeze(-1), x) - 1
+step 0: loss = 2598.4, umbilicus = 4.1, patch_radius = 842.9, patch_dt = 0.0, sym_dirichlet = 0.3, rel_winding = 1148.8, abs_winding = 0.0, dense_normals = 25.3, dense_spacing_winding_model_relative = 18.4, dense_spacing_winding_model_density = 1.2, min_spacing = 0.0, unattached_pcl_radius = 80.9, unattached_pcl_dt = 0.0, shell_outer = 476.5
+PROGRESS Optimizing — 4/30 iterations (13.3%) — 0.6 it/s — elapsed 7s — ETA 43s
+PROGRESS Optimizing — 8/30 iterations (26.7%) — 0.6 it/s — elapsed 13s — ETA 37s
+PROGRESS Optimizing — 12/30 iterations (40.0%) — 0.6 it/s — elapsed 19s — ETA 28s
+PROGRESS Optimizing — 17/30 iterations (56.7%) — 0.7 it/s — elapsed 25s — ETA 19s
+PROGRESS Optimizing — 21/30 iterations (70.0%) — 0.7 it/s — elapsed 30s — ETA 13s
+PROGRESS Optimizing — 25/30 iterations (83.3%) — 0.7 it/s — elapsed 35s — ETA 7s
+PROGRESS Optimizing — 29/30 iterations (96.7%) — 0.7 it/s — elapsed 41s — ETA 1s
+PROGRESS Saving final checkpoint — checkpoint_fitted.ckpt — elapsed 0s
+PROGRESS Computing satisfaction metrics and outputs — elapsed 0s
+PROGRESS Evaluating verified patches — 1,587 patches — elapsed 0s
+Warning: patch 2 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 8 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 17 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 19 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 20 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 23 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 42 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 44 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 49 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 65 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 66 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 70 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 77 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 87 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 92 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 106 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 108 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 112 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 116 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 122 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 124 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 153 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 154 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 157 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 158 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 160 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 167 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 173 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 176 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 182 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 193 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 201 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 202 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 203 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 215 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 218 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 222 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 224 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 231 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 239 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 245 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 251 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 255 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 265 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 284 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 285 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 288 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 292 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 296 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 297 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 307 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 311 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 320 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 322 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 324 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 326 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 357 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 363 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 372 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 377 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 380 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 381 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 387 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 394 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 398 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 406 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 411 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 422 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 425 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 426 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 427 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 430 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 436 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 439 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 446 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 452 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 455 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 458 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 462 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 463 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 468 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 471 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 485 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 490 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 491 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 503 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 504 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 509 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 510 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 513 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 517 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 521 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 525 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 531 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 542 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 544 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 547 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 550 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 556 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 564 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 569 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 570 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 571 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 572 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 573 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 574 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 580 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 582 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 594 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 601 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 604 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 608 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 610 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 616 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 622 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 625 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 626 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 638 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 652 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 657 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 659 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 662 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 665 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 668 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 681 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 684 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 686 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 691 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 692 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 711 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 712 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 713 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 714 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 720 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 723 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 731 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 734 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 735 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 737 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 739 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 745 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 752 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 756 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 768 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 776 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 779 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 780 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 781 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 784 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 794 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 795 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 799 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 800 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 804 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 806 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 813 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 823 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 824 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 825 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 829 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 843 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 845 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 848 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 850 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 858 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 865 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 872 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 896 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 902 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 909 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 912 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 913 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 915 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 929 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 934 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 936 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 938 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 940 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 954 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 965 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 976 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 978 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 984 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 986 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 987 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 996 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 998 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1007 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1013 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1016 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1020 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1030 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1033 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1041 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1047 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1050 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1052 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1061 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1068 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1074 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1079 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1096 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1097 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1100 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1106 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1123 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1125 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1128 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1136 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1141 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1146 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1147 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1148 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1152 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1157 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1164 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1174 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1175 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1187 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1195 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1196 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1227 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1228 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1231 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1237 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1238 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1245 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1246 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1256 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1259 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1268 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1271 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1279 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1281 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1291 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1298 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1305 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1316 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1317 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1323 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1336 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1344 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1346 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1348 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1351 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1358 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1361 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1362 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1371 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1373 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1403 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1415 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1424 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1441 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1469 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1473 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1474 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1483 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1486 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1503 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1508 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1509 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1511 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1512 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1518 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1529 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1530 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1533 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1544 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1558 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1572 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1577 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1579 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1583 has multiple disconnected subrow components; using only the component containing the center column
+Warning: patch 1586 has multiple disconnected subrow components; using only the component containing the center column
+patch satisfaction: 1,587 patches, 1,021,503 quad centers, 18 forward + 18 inverse batches, 21.29s
+satisfied_patches = 31/1587 (2.0%)
+satisfied_patches_area_weighted = 20400.0/408601200.0 (0.0%)
+boundary_satisfied_patches = 33/1587 (2.1%)
+satisfied_area = 18770000.0/408601200.0 (4.6%)
+PROGRESS Evaluating point collections — 161 collections — elapsed 0s
+satisfied_unattached_pcls = 1/161 (0.6%)
+satisfied_unattached_pcl_points = 432/4067 (10.6%)
+save_mesh fitted: winding range [10, 130)
+PROGRESS Transforming final mesh — 0/24 chunks (0.0%) — elapsed 0s
+PROGRESS Transforming final mesh — 14/24 chunks (58.3%) — elapsed 5s — ETA 4s
+splice rasterization: 123 eligible quads, 272 transformed unique vertices in 1 batches, 0.01s
+PROGRESS Writing final mesh windings — 0/260 windings (0.0%) — elapsed 0s
+PROGRESS Writing final mesh windings — 260/260 windings (100.0%) — elapsed 0s — ETA 0s
+EXIT 0 seconds 128 peak_rss_gb 5.64
+Sun Dec 27 14:13:20 UTC 2026

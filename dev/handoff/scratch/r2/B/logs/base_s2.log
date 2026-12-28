@@ -1,0 +1,25 @@
+Mon Dec 28 06:28:13 UTC 2026
+scaled per-step counts by 0.040 for the 384-slice z-range [8704, 9088) (reference 9500 slices):
+  sample_count_patches_per_step=15
+  sample_count_patches_per_step_for_dt=10
+  sample_count_relative_winding_pcls=2
+  sample_count_absolute_winding_pcls=2
+  sample_count_unattached_pcls_per_step=3
+  sample_count_tracks_per_step=1940
+  sample_count_dense_normal_points=2425
+  sample_count_fiber_direction_points=2425
+  sample_count_winding_model_relative_pairs=5174
+  sample_count_winding_model_density_pairs=5174
+  sample_count_regularisation_points=182
+  sample_count_shell_samples=993
+PROGRESS Loading umbilicus — elapsed 0s
+PROGRESS Loading fiber direction samples — elapsed 0s
+PROGRESS Reading object-store inputs — store.vcobj — elapsed 0s
+PROGRESS Reading the selected inputs — head — elapsed 0s
+PROGRESS Reading the selected inputs — commit 1911 — elapsed 0s
+fiber-patch normals: lasagna at scale 4 (pack /tmp/claude-0/s/754604028403/scratchpad/r2/B/data/cache/lasagna/s1slab/normals_g4)
+link refresh: full: the store has no link marker
+link refresh fiber_patch: running (full)
+link refresh patch_overlap: running (full)
+PROGRESS link refresh fiber_patch — elapsed 0s
+PROGRESS link refresh fiber_patch — 314/645 (48.7%) — elapsed 5s — ETA 5s

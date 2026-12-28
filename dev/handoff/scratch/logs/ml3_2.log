@@ -1,0 +1,8 @@
+single slab, base       exact 0.823 within1 0.981 inner 0.867 outer 0.772 between 23 by_slab {2: 0.823} per_sheet 0.882 largest_sheet_share 0.061 largest_sheet_right 0.920
+single slab, c:1        exact 0.824 within1 0.980 inner 0.868 outer 0.772 between 23 by_slab {2: 0.824} per_sheet 0.884 largest_sheet_share 0.061 largest_sheet_right 0.922
+single slab, c:2        exact 0.824 within1 0.980 inner 0.868 outer 0.772 between 23 by_slab {2: 0.824} per_sheet 0.886 largest_sheet_share 0.085 largest_sheet_right 0.991
+single slab, c:3        exact 0.809 within1 0.980 inner 0.839 outer 0.773 between 23 by_slab {2: 0.809} per_sheet 0.895 largest_sheet_share 0.085 largest_sheet_right 0.991
+single slab, s:1        exact 0.829 within1 0.980 inner 0.878 outer 0.771 between 23 by_slab {2: 0.829} per_sheet 0.882 largest_sheet_share 0.061 largest_sheet_right 0.925
+single slab, cs:2:1     exact 0.823 within1 0.980 inner 0.862 outer 0.776 between 23 by_slab {2: 0.823} per_sheet 0.887 largest_sheet_share 0.085 largest_sheet_right 0.991
+single slab, cs:2:.5    exact 0.824 within1 0.980 inner 0.867 outer 0.772 between 23 by_slab {2: 0.824} per_sheet 0.886 largest_sheet_share 0.085 largest_sheet_right 0.991
+single slab, all:2:.5:1 exact 0.822 within1 0.980 inner 0.866 outer 0.771 between 23 by_slab {2: 0.822} per_sheet 0.886 largest_sheet_share 0.111 largest_sheet_right 0.985

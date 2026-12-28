@@ -1,0 +1,7 @@
+[  163.8s] slab 1/3: relations
+[  352.8s] slab 2/3: relations
+[  507.3s] slab 3/3: relations
+
+real	8m28.339s
+user	7m36.314s
+sys	0m39.199s

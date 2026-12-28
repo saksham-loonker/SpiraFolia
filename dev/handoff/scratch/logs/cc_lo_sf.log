@@ -1,0 +1,3 @@
+loaded 22 s
+followed 124 s, components 13906 largest share 0.853 share of volume in components that join windings 0.853
+lo sf {'right': 0.029827907323219556, 'wrong': 0.9034833591643002, 'unconnected': 0.06668873351248017, 'matched': 0.9683271207500282, 'joined': 0.8534031112152706}

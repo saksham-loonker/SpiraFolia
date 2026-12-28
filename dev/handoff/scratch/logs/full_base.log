@@ -1,0 +1,9 @@
+nodes 2385661 relations 14910742 75 s
+   level (384, 192, 96): 1642873 nodes 9310401 relations 21 cuts 133 s E 36023838112 8.3 GB
+   level (192, 96): 1677513 nodes 9562751 relations 8 cuts 42 s E 35810932393 8.3 GB
+   pass 1: 2385661 nodes 14910742 relations 17 cuts 92 s E 35121250283 optimal True 8.3 GB
+   pass 2: 26 cuts 130 s optimal True 8.3 GB
+full_base slab 2: exact 0.744 within one 0.962 per side 0.818 per sheet 0.756 usual [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+full_base slab 9: exact 0.901 within one 0.998 per side 0.959 per sheet 0.904 usual [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+full_base slab 15: exact 0.511 within one 0.961 per side 0.868 per sheet 0.615 usual [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+479 s

@@ -1,0 +1,9 @@
+3
+[  530.1s] direction of winding: +1 (energy 6631631311 for +1, 6688761422 for -1) 7.3 GB
+[  640.2s] slab 1/3: relations 7.3 GB
+[  770.7s] slab 2/3: relations 7.3 GB
+[  875.5s] slab 3/3: relations 7.3 GB
+[  908.7s] 3 slabs, 1105509 groups of patches, 7017143 relations 7.3 GB
+[  910.6s] groups up to 384 voxels: 895810 nodes, 5137173 relations 7.3 GB
+[ 1099.0s] groups up to 192 voxels: 903723 nodes, 5191325 relations 7.3 GB
+[ 1241.2s] solved, certified optimal: True 7.3 GB

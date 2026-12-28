@@ -1,0 +1,13 @@
+INK TEST, Scroll 1 outer wraps. Written Fri Dec 25 12:07:55 UTC 2026, before any ink measurement or picture beyond wrap 60 was made.
+Question: which surfaces lie in the written layer, mine as exported (p4out) or the team's fit generation 19? This does NOT test wrap numbers.
+Ink: published 3D prediction 20260428123845-v3-78k-fullsup at 19.2 um, same volume for both. Region z 8320..9088, whole cross-section.
+Bands by the fit's own wrap label, for my surface the label of the nearest fit point (max 40 voxels): 30-44 (control, both good), 60-74, 75-89, 90-104, 105-119.
+M1 depth contrast: mean ink over the surface at normal offsets -12..12 voxels; (max-min)/mean. A surface that stays in one layer has a peak, one that cuts through layers is flat.
+M2 whole letters: max ink within 3 voxels of the surface (at the one constant offset, per method, where the control band peaks), threshold 128, connected areas on the flattened surface; share of the surface covered by connected ink >= 0.5 mm2, and area-weighted median size of a connected area.
+M2b the same with max within 8 voxels, closer to how the team renders ink.
+Null: both surfaces moved by 6 voxels (about half a wrap spacing further out).
+Rule: holds up if mine is ahead in M1 and in the size of M2 in at least 3 of the 4 outer bands. Otherwise reported as not shown.
+Pictures: per outer band the 10 mm window with most connected ink on the FIT and the one with most on MINE, each shown on both surfaces.
+RESULT Fri Dec 25 12:16:26 UTC 2026: M1 ahead in 4 of 4, M2 size ahead in 4 of 4, M2b size (8 voxels) behind in 4 of 4 but equal to its null for both. See ink_test.json. Extra check added after this result: M1 with the student model v12A.
+EXTRA CHECK planned Fri Dec 25 12:24:46 UTC 2026, before its result: M1 at matched places only (cells of 32 voxels where both surfaces exist, equal weight min(area)), both ink models, 95% interval of the difference by resampling 256-voxel blocks.
+RESULT Fri Dec 25 12:44:16 UTC 2026: matched places: difference above zero in all outer bands, both models (bench/ink_PHercParis4.json).

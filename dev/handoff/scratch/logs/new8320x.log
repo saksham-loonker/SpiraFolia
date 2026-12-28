@@ -1,0 +1,4 @@
+['/home/user/vesuviusmesh/foliation'] ((8320, 1216, 1792), (768, 4928, 5760)) {'second': ('https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/representations/predictions/surfaces/20260411134726-surface-20260413141734-surface-recto-2um-ps256-L0-th0.45.zarr', '2')}
+[  851.9s] slab 3/3: 7033557 patches 3.0 GB
+/usr/local/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 2 leaked semaphore objects to clean up at shutdown: {'/mp-i_xpb88_', '/mp-91sakfs9'}
+  warnings.warn(

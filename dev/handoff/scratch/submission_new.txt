@@ -1,0 +1,32 @@
+Title
+foliation: a scroll cross-section unrolled into long flat strips by one exact solve
+
+Code
+[your public repository link] (MIT licence)
+
+What it does
+foliation takes a surface prediction (surface-m7) and returns separate, connected, flattened sheets as tifxyz. It targets the "Meshes: adding connectivity" problem: false joins between wraps, small holes and sheet switches.
+
+Every small surface patch gets an integer layer number. Touching patches want the same number, patches stacked on each other want different ones. All numbers of a region are solved together with minimum cuts to a certified global optimum, and each sheet is a level set of the resulting field, so output sheets do not cross. With the scroll axis given, the numbers become winding numbers and the cross-section unrolls into strips. It runs on a CPU, needs no training and uses the same settings for every scroll.
+
+Result 1: most of a PHerc0139 cross-section in one solve
+A slab of 256 x 2816 x 3712 voxels (z 5376 to 5632) comes out as strips that follow one another. Five of them cover 39 turns and 2.39 m of papyrus, with the fibres visible throughout. The longest is one connected surface of 13.6 turns and 692 mm. 137,756 points of the team's traces lie on it, from 11 wraps, and 97.9% have the right winding relative to each other. No trace was used to make the strips. About 15 minutes on 4 CPU cores, under 10 GB of memory.
+
+Winding numbers were scored on three slabs against the team's 37 consecutive wraps w023 to w059. One weight was set on the first slab. The other two were scored for validation.
+z 5376 (weight set here): 90.6% of the matched points get exactly the right winding, 99.9% are at most one off, 91.2% are right relative to their own connected sheet.
+z 3584 (validation): 68.3% of the matched points get exactly the right winding, 95.5% are at most one off, 72.4% are right relative to their own connected sheet.
+z 6912 (validation): 51.7% of the matched points get exactly the right winding, 97.3% are at most one off, 85.3% are right relative to their own connected sheet.
+At z 6912 the solver puts one wrap too many between w046 and w047, which shifts everything outside it by one.
+
+Result 2: 11 validation windows of 512 cubed voxels on four scrolls
+PHerc0139, PHerc0814, PHerc0500P2 and PHerc1447, scored against the team's published traces. No setting was chosen on these windows. The baseline is the ScrollFiesta untangler, unmodified, on the same prediction.
+Same-sheet F1: 0.942, baseline 0.893. Better on 10 of 11 windows.
+Traced area wrongly joined to another wrap: 15.7%, baseline 22.0%. Better on 9, worse on 1.
+Correct connected area around a point: 190k square voxels, baseline 172k. Better on 10 of 11.
+Time from prediction to flattened surfaces: 44 to 47 s per window on 4 CPU cores.
+
+Limits
+Winding numbers can slip in damaged stretches, and strips there are less reliable. 16% of traced area in the windows is still wrongly joined, for example where two layers fuse in the prediction. About half of the sampled hole area is bridged within 3 voxels of the trace. The comparison is with ScrollFiesta's untangler, not its full assembly. Slabs are not yet joined along the scroll, and no full scroll has been attempted.
+
+Reproducing
+The repository contains both benchmark scripts, the window list and all scores. Side-by-side images and the unrolled strips are in the README.

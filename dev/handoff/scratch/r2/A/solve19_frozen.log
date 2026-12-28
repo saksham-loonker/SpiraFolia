@@ -1,0 +1,5 @@
+[  176.8s] 19 slabs, 2384931 groups of patches, 14901213 relations 2.34 GB
+[  181.1s] groups up to 384 voxels: 1642094 nodes, 9301176 relations 3.57 GB
+[  398.8s] groups up to 192 voxels: 1676745 nodes, 9553551 relations 4.08 GB
+[  801.2s] solved, certified optimal: True 5.37 GB
+RESULT code=/home/user/vesuviusmesh slabs=19 solve_s=827.9 peak_GB=5.368

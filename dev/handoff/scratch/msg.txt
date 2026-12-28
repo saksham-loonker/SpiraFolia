@@ -1,0 +1,7 @@
+Version 0.5.0: results first, head to head with turncount and sheetwalk, two unseen heights, related work credited
+
+README leads with the comparisons of written surfaces on PHerc0139 and Scroll 1, the unseen heights z 13824 and z 15232, the second prediction switched on and off, and the methods tried and dropped. Score files in bench/scores_0.5. Novelty claims corrected.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EcPfL2WsmXZLwesgmrjZwV
+

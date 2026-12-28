@@ -1,0 +1,23 @@
+[   69.9s] slab 1/19: 116881 fibres, 169659 pieces of those around the scroll
+[  131.6s] slab 2/19: 114245 fibres, 167663 pieces of those around the scroll
+[  187.9s] slab 3/19: 106610 fibres, 159573 pieces of those around the scroll
+[  244.6s] slab 4/19: 98513 fibres, 150703 pieces of those around the scroll
+[  307.5s] slab 5/19: 95479 fibres, 139482 pieces of those around the scroll
+[  369.2s] slab 6/19: 91610 fibres, 137866 pieces of those around the scroll
+[  429.5s] slab 7/19: 88255 fibres, 136278 pieces of those around the scroll
+[  489.7s] slab 8/19: 88209 fibres, 134898 pieces of those around the scroll
+[  550.4s] slab 9/19: 89059 fibres, 138252 pieces of those around the scroll
+[  614.7s] slab 10/19: 89710 fibres, 140126 pieces of those around the scroll
+[  676.0s] slab 11/19: 92871 fibres, 142939 pieces of those around the scroll
+[  728.6s] slab 12/19: 92145 fibres, 139099 pieces of those around the scroll
+[  787.0s] slab 13/19: 94902 fibres, 147784 pieces of those around the scroll
+[  841.4s] slab 14/19: 92964 fibres, 139082 pieces of those around the scroll
+[  898.3s] slab 15/19: 94257 fibres, 139401 pieces of those around the scroll
+[  955.7s] slab 16/19: 96798 fibres, 141221 pieces of those around the scroll
+[ 1014.7s] slab 17/19: 100627 fibres, 151483 pieces of those around the scroll
+[ 1074.2s] slab 18/19: 100878 fibres, 148370 pieces of those around the scroll
+[ 1133.3s] slab 19/19: 103086 fibres, 157480 pieces of those around the scroll
+
+real	18m54.546s
+user	13m5.200s
+sys	1m27.679s

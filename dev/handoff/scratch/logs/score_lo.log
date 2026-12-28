@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/754604028403/scratchpad/work/slab_score.py", line 3, in <module>
+    from scipy.spatial import cKDTree; name=sys.argv[1]; o,shape,m=pickle.load(open(f'{S}/slab/{name}_mesh.pkl','rb')); G=np.load(f'{S}/slab/{name}_gt.npz'); V=np.load(f'{S}/slab/{name}_true.npy'); P,L=G['P'],G['L']; ref=G['d']<3
+                                                                               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/754604028403/scratchpad/slab/lo_mesh.pkl'

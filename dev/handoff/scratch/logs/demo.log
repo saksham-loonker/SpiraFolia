@@ -1,0 +1,25 @@
+[   82.3s] 47 sheets, 7783985 vox^2, 1.7% bridged
+47 sheets written to /tmp/claude-0/s/754604028403/scratchpad/demo/PHerc0139_3 in 114 s
+/tmp/claude-0/s/754604028403/scratchpad/demo/PHerc0139_3_0000.png (531, 711)
+/tmp/claude-0/s/754604028403/scratchpad/demo/PHerc0139_3_0001.png (541, 671)
+/tmp/claude-0/s/754604028403/scratchpad/demo/PHerc0139_3_0002.png (531, 641)
+[  171.3s] 66 sheets, 7412020 vox^2, 6.2% bridged
+66 sheets written to /tmp/claude-0/s/754604028403/scratchpad/demo/PHerc0814_3 in 202 s
+/tmp/claude-0/s/754604028403/scratchpad/demo/PHerc0814_3_0000.png (581, 551)
+/tmp/claude-0/s/754604028403/scratchpad/demo/PHerc0814_3_0001.png (561, 591)
+/tmp/claude-0/s/754604028403/scratchpad/demo/PHerc0814_3_0002.png (551, 561)
+[   76.4s] 48 sheets, 6755758 vox^2, 3.9% bridged
+48 sheets written to /tmp/claude-0/s/754604028403/scratchpad/demo/PHerc0500P2_3 in 99 s
+/tmp/claude-0/s/754604028403/scratchpad/demo/PHerc0500P2_3_0000.png (541, 681)
+/tmp/claude-0/s/754604028403/scratchpad/demo/PHerc0500P2_3_0001.png (541, 661)
+/tmp/claude-0/s/754604028403/scratchpad/demo/PHerc0500P2_3_0002.png (531, 651)
+[   66.3s] 44 sheets, 8132216 vox^2, 0.7% bridged
+44 sheets written to /tmp/claude-0/s/754604028403/scratchpad/demo/PHerc1447_4 in 97 s
+/tmp/claude-0/s/754604028403/scratchpad/demo/PHerc1447_4_0000.png (561, 561)
+/tmp/claude-0/s/754604028403/scratchpad/demo/PHerc1447_4_0001.png (561, 561)
+/tmp/claude-0/s/754604028403/scratchpad/demo/PHerc1447_4_0002.png (561, 561)
+[  122.1s] solved: energy 10818407, certified optimal True, layer indices -13..31
+[  154.9s] field (129, 577, 577), 5596807 level-set quads
+[  167.6s] 61 sheets, 13741004 vox^2, 0.8% bridged
+61 sheets written to /tmp/claude-0/s/754604028403/scratchpad/demo/axis in 209 s
+/tmp/claude-0/s/754604028403/scratchpad/demo/axis_0000.png (311, 15071)

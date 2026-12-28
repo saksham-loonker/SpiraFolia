@@ -1,0 +1,1 @@
+{"coverage": 1.0, "ecsa": 0.032100937491284176, "merged_components": 2.0, "merged_area": 0.938882354984542, "pair_precision": 0.30021753301928145, "pair_recall": 0.9999851008146646, "pair_f1": 0.4617942653098139, "correct_sheet_mm2": null, "mean_correct_area_vox2": 10529.31612352553, "gt_area_vox2": 3224208.0}

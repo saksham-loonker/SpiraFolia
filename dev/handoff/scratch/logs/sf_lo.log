@@ -1,0 +1,232 @@
+[decouple] tiled: 1276 cubes in tiles of 8 cubes + a 1-cube halo, part 0 of 1
+[decouple] tile t00_00_00 (1 of 12) 162 cubes (128 written), window 256x1152x1152 voxels (2 x 9 x 9 cubes)
+[decouple] tile t00_00_00 (1 of 12) load 0.6 s
+[decouple] fields steps (s / cores busy): threshold 0.2 / 2.0, edt 7.9 / 1.9, medial 1.0 / 2.0, pca 12.7 / 2.0, fill 0.4 / 2.0, propagate 11.1 / 2.0, balls + hist 6.7 / 1.7
+[decouple] tile t00_00_00 (1 of 12) fields: medial 4892244, t_med 4.50 vox (39.9 s)
+[decouple] bridges: 3045044 probes from 4892244 medial voxels: 2443881 cut by the gap band, 601163 walked, 248857 found; voxels reached 1673985417 (2785 per walk; found 2086, none 3278)
+[decouple] bridges CPU s: gap bands 41.8 (13.7 us per probe), walks 86.2 (51.5 ns per voxel reached)
+[decouple] bridges found by path hops / reach (eighths): 0 3701 22064 31609 40194 38576 46448 66265
+[decouple] tangle steps (s): merged 0.3, junction seeds 9.0, contact bridges 65.2, dilate 1.2, collar 1.4, segments + regions + stats 4.3, skins 1.4, medial buckets + kinds 0.3, ports + sides 1.7
+[decouple] tangle steps (cores busy): merged 2.0, junction seeds 2.0, contact bridges 2.0, dilate 2.0, collar 2.0, segments + regions + stats 1.9, skins 1.8, medial buckets + kinds 1.0, ports + sides 1.2
+[decouple] tile t00_00_00 (1 of 12) tangle: fg 67390660, merged 8146723, junction seeds 11799 + bridges 248857 (1273122 path vox) -> 5253740 vox, collar 1193582, tiny returned 35633, skins 97; segments 338, regions 3676, ports 1684 (85.3 s)
+[decouple] stack steps (s / cores busy): signs 5.0 / 1.6, patches 3.0 / 2.0, probes 1.7 / 2.0, pairs 0.0 / 1.0
+[decouple] tile t00_00_00 (1 of 12) stack: pitch 12.0 vox, patches 32611 (intra edges 56599), probes 833042, pairs 41460 (hard 26448) (9.7 s)
+[decouple] tile t00_00_00 (1 of 12) match: 4274 candidate matchings over 688 decidable regions, 22 too complex (0.0 s)
+[decouple] tile t00_00_00 (1 of 12) solve: violations greedy 4594 -> final 0; decided by evidence 225; exact clusters 255, annealed regions 272 (0.7 s)
+[decouple] tile t00_00_00 (1 of 12) layers: 391 clusters over 32611 patches (32220 merges); intra edges cut 826 of 56599; hard stacks inside one cluster 517 (inside one segment 19623) (0.1 s)
+[decouple] paint steps (s / cores busy): sheets 0.3 / 1.9, regions 0.9 / 1.4, segments 0.3 / 2.0, graph 1.9 / 2.0, colours 0.3 / 1.9
+[decouple] tile t00_00_00 (1 of 12) paint: 3359 sheets, 5 colours, ended ports 975, port-lane regions 0, gap regions 264, erased 4388978 vox (3.7 s)
+[decouple] tile t00_00_00 (1 of 12) done (140.1 s total: load 0.6 fields 39.9 tangle 85.3 stack 9.7 match 0.0 solve 0.7 layers 0.1 paint 3.7 write 0.2)
+[decouple] tile t00_00_00 (1 of 12) cores busy (CPU s / wall s): 1.9 overall; load 1.4 fields 1.9 tangle 2.0 stack 1.8 solve 1.0 paint 1.8 write 1.9
+[decouple] tile t00_00_01 (2 of 12) 180 cubes (128 written), window 256x1152x1280 voxels (2 x 9 x 10 cubes)
+[decouple] tile t00_00_01 (2 of 12) load 0.6 s
+[decouple] fields steps (s / cores busy): threshold 0.3 / 1.8, edt 8.2 / 1.8, medial 1.1 / 2.0, pca 11.1 / 2.0, fill 0.1 / 1.9, propagate 8.5 / 2.0, balls + hist 1.0 / 1.6
+[decouple] tile t00_00_01 (2 of 12) fields: medial 6262086, t_med 4.00 vox (30.3 s)
+[decouple] bridges: 2929898 probes from 6262086 medial voxels: 2831274 cut by the gap band, 98624 walked, 29047 found; voxels reached 233094424 (2363 per walk; found 1131, none 2878)
+[decouple] bridges CPU s: gap bands 34.1 (11.6 us per probe), walks 10.6 (45.5 ns per voxel reached)
+[decouple] bridges found by path hops / reach (eighths): 0 903 3508 3431 4508 4037 5025 7635
+[decouple] tangle steps (s): merged 0.2, junction seeds 7.4, contact bridges 23.5, dilate 0.5, collar 0.6, segments + regions + stats 2.8, skins 1.3, medial buckets + kinds 0.2, ports + sides 0.7
+[decouple] tangle steps (cores busy): merged 2.0, junction seeds 2.0, contact bridges 2.0, dilate 2.0, collar 2.0, segments + regions + stats 2.0, skins 1.9, medial buckets + kinds 1.0, ports + sides 1.5
+[decouple] tile t00_00_01 (2 of 12) tangle: fg 61017411, merged 93012, junction seeds 3617 + bridges 29047 (152849 path vox) -> 885704 vox, collar 243810, tiny returned 10011, skins 14; segments 167, regions 1828, ports 505 (37.9 s)
+[decouple] stack steps (s / cores busy): signs 2.7 / 2.0, patches 3.4 / 2.0, probes 1.1 / 2.0, pairs 0.0 / 1.0
+[decouple] tile t00_00_01 (2 of 12) stack: pitch 13.0 vox, patches 30943 (intra edges 56464), probes 1516450, pairs 41544 (hard 26687) (7.2 s)
+[decouple] tile t00_00_01 (2 of 12) match: 1975 candidate matchings over 268 decidable regions, 3 too complex (0.0 s)
+[decouple] tile t00_00_01 (2 of 12) solve: violations greedy 1332 -> final 0; decided by evidence 82; exact clusters 98, annealed regions 100 (0.1 s)
+[decouple] tile t00_00_01 (2 of 12) layers: 220 clusters over 30943 patches (30723 merges); intra edges cut 317 of 56464; hard stacks inside one cluster 79 (inside one segment 9319) (0.1 s)
+[decouple] paint steps (s / cores busy): sheets 0.3 / 1.9, regions 0.7 / 1.7, segments 0.3 / 1.8, graph 1.4 / 2.0, colours 0.3 / 1.9
+[decouple] tile t00_00_01 (2 of 12) paint: 1773 sheets, 4 colours, ended ports 269, port-lane regions 0, gap regions 106, erased 567470 vox (3.1 s)
+[decouple] tile t00_00_01 (2 of 12) done (79.9 s total: load 0.6 fields 30.3 tangle 37.9 stack 7.2 match 0.0 solve 0.1 layers 0.1 paint 3.1 write 0.6)
+[decouple] tile t00_00_01 (2 of 12) cores busy (CPU s / wall s): 1.9 overall; load 1.4 fields 1.9 tangle 2.0 stack 2.0 solve 1.0 paint 1.9 write 1.3
+[decouple] tile t00_00_02 (3 of 12) 180 cubes (128 written), window 256x1152x1280 voxels (2 x 9 x 10 cubes)
+[decouple] tile t00_00_02 (3 of 12) load 0.6 s
+[decouple] fields steps (s / cores busy): threshold 0.2 / 1.9, edt 7.4 / 1.8, medial 1.1 / 2.0, pca 13.9 / 2.0, fill 0.1 / 1.9, propagate 9.2 / 2.0, balls + hist 0.8 / 1.8
+[decouple] tile t00_00_02 (3 of 12) fields: medial 6334809, t_med 4.00 vox (32.8 s)
+[decouple] bridges: 2802258 probes from 6334809 medial voxels: 2712921 cut by the gap band, 89337 walked, 24748 found; voxels reached 228465496 (2557 per walk; found 1295, none 3041)
+[decouple] bridges CPU s: gap bands 38.7 (13.8 us per probe), walks 12.5 (54.6 ns per voxel reached)
+[decouple] bridges found by path hops / reach (eighths): 1 580 2629 3123 3748 3344 4380 6943
+[decouple] tangle steps (s): merged 0.2, junction seeds 6.6, contact bridges 27.0, dilate 0.6, collar 0.7, segments + regions + stats 4.3, skins 1.4, medial buckets + kinds 0.3, ports + sides 0.9
+[decouple] tangle steps (cores busy): merged 2.0, junction seeds 2.0, contact bridges 2.0, dilate 2.0, collar 2.0, segments + regions + stats 2.0, skins 1.9, medial buckets + kinds 1.0, ports + sides 1.5
+[decouple] tile t00_00_02 (3 of 12) tangle: fg 55129754, merged 114705, junction seeds 1973 + bridges 24748 (123244 path vox) -> 621241 vox, collar 159692, tiny returned 6873, skins 4; segments 125, regions 1037, ports 299 (42.8 s)
+[decouple] stack steps (s / cores busy): signs 3.0 / 2.0, patches 3.5 / 2.0, probes 1.3 / 2.0, pairs 0.0 / 1.0
+[decouple] tile t00_00_02 (3 of 12) stack: pitch 13.0 vox, patches 26768 (intra edges 49461), probes 1544106, pairs 32720 (hard 21792) (7.8 s)
+[decouple] tile t00_00_02 (3 of 12) match: 1160 candidate matchings over 160 decidable regions, 1 too complex (0.0 s)
+[decouple] tile t00_00_02 (3 of 12) solve: violations greedy 1248 -> final 0; decided by evidence 53; exact clusters 67, annealed regions 69 (0.1 s)
+[decouple] tile t00_00_02 (3 of 12) layers: 163 clusters over 26768 patches (26605 merges); intra edges cut 171 of 49461; hard stacks inside one cluster 88 (inside one segment 4068) (0.1 s)
+[decouple] paint steps (s / cores busy): sheets 0.3 / 2.0, regions 0.7 / 1.6, segments 0.3 / 1.8, graph 1.5 / 2.0, colours 0.3 / 1.9
+[decouple] tile t00_00_02 (3 of 12) paint: 1033 sheets, 4 colours, ended ports 146, port-lane regions 0, gap regions 55, erased 332111 vox (3.2 s)
+[decouple] tile t00_00_02 (3 of 12) done (87.5 s total: load 0.6 fields 32.8 tangle 42.8 stack 7.8 match 0.0 solve 0.1 layers 0.1 paint 3.2 write 0.2)
+[decouple] tile t00_00_02 (3 of 12) cores busy (CPU s / wall s): 1.9 overall; load 1.4 fields 1.9 tangle 2.0 stack 2.0 solve 1.0 paint 1.9 write 1.9
+[decouple] tile t00_00_03 (4 of 12) 108 cubes (80 written), window 256x1152x768 voxels (2 x 9 x 6 cubes)
+[decouple] tile t00_00_03 (4 of 12) load 0.4 s
+[decouple] fields steps (s / cores busy): threshold 0.2 / 2.0, edt 5.1 / 2.0, medial 0.7 / 2.0, pca 11.0 / 2.0, fill 0.4 / 2.0, propagate 4.9 / 2.0, balls + hist 4.8 / 1.6
+[decouple] tile t00_00_03 (4 of 12) fields: medial 4776626, t_med 4.00 vox (27.0 s)
+[decouple] bridges: 2504378 probes from 4776626 medial voxels: 2302843 cut by the gap band, 201535 walked, 79664 found; voxels reached 527062020 (2615 per walk; found 1688, none 3222)
+[decouple] bridges CPU s: gap bands 32.4 (12.9 us per probe), walks 25.9 (49.1 ns per voxel reached)
+[decouple] bridges found by path hops / reach (eighths): 0 1634 9413 9222 11820 10969 14248 22358
+[decouple] tangle steps (s): merged 0.2, junction seeds 4.9, contact bridges 30.0, dilate 0.4, collar 0.7, segments + regions + stats 2.4, skins 0.8, medial buckets + kinds 0.3, ports + sides 0.8
+[decouple] tangle steps (cores busy): merged 1.8, junction seeds 2.0, contact bridges 2.0, dilate 2.0, collar 2.0, segments + regions + stats 1.9, skins 1.8, medial buckets + kinds 1.0, ports + sides 1.3
+[decouple] tile t00_00_03 (4 of 12) tangle: fg 39069150, merged 5516030, junction seeds 8404 + bridges 79664 (390403 path vox) -> 1813193 vox, collar 466869, tiny returned 21063, skins 52; segments 204, regions 2016, ports 663 (41.1 s)
+[decouple] stack steps (s / cores busy): signs 2.2 / 2.0, patches 1.9 / 2.0, probes 0.9 / 2.0, pairs 0.0 / 1.0
+[decouple] tile t00_00_03 (4 of 12) stack: pitch 13.0 vox, patches 16748 (intra edges 29816), probes 983509, pairs 23797 (hard 16182) (4.9 s)
+[decouple] tile t00_00_03 (4 of 12) match: 2226 candidate matchings over 283 decidable regions, 11 too complex (0.0 s)
+[decouple] tile t00_00_03 (4 of 12) solve: violations greedy 2080 -> final 0; decided by evidence 75; exact clusters 100, annealed regions 104 (0.3 s)
+[decouple] tile t00_00_03 (4 of 12) layers: 204 clusters over 16748 patches (16544 merges); intra edges cut 191 of 29816; hard stacks inside one cluster 200 (inside one segment 8696) (0.0 s)
+[decouple] paint steps (s / cores busy): sheets 0.2 / 1.9, regions 0.5 / 1.7, segments 0.2 / 2.0, graph 0.9 / 2.0, colours 0.2 / 2.0
+[decouple] tile t00_00_03 (4 of 12) paint: 1915 sheets, 4 colours, ended ports 311, port-lane regions 0, gap regions 88, erased 6489962 vox (2.1 s)
+[decouple] tile t00_00_03 (4 of 12) done (76.3 s total: load 0.4 fields 27.0 tangle 41.1 stack 4.9 match 0.0 solve 0.3 layers 0.0 paint 2.1 write 0.4)
+[decouple] tile t00_00_03 (4 of 12) cores busy (CPU s / wall s): 1.9 overall; load 1.5 fields 1.9 tangle 2.0 stack 2.0 solve 1.0 paint 1.9 write 1.3
+[decouple] tile t00_01_00 (5 of 12) 180 cubes (128 written), window 256x1280x1152 voxels (2 x 10 x 9 cubes)
+[decouple] tile t00_01_00 (5 of 12) load 0.7 s
+[decouple] fields steps (s / cores busy): threshold 0.3 / 1.8, edt 8.4 / 1.9, medial 1.3 / 2.0, pca 26.2 / 2.0, fill 0.5 / 2.0, propagate 10.4 / 2.0, balls + hist 1.9 / 1.7
+[decouple] tile t00_01_00 (5 of 12) fields: medial 12032449, t_med 4.00 vox (49.0 s)
+[decouple] bridges: 7725395 probes from 12032449 medial voxels: 6628936 cut by the gap band, 1096459 walked, 437392 found; voxels reached 3073012376 (2803 per walk; found 2252, none 3168)
+[decouple] bridges CPU s: gap bands 98.1 (12.7 us per probe), walks 154.9 (50.4 ns per voxel reached)
+[decouple] bridges found by path hops / reach (eighths): 0 4335 25586 42828 67251 70248 90955 136189
+[decouple] tangle steps (s): merged 0.3, junction seeds 10.0, contact bridges 128.9, dilate 2.2, collar 1.3, segments + regions + stats 4.4, skins 1.5, medial buckets + kinds 0.5, ports + sides 2.2
+[decouple] tangle steps (cores busy): merged 2.0, junction seeds 2.0, contact bridges 2.0, dilate 2.0, collar 1.9, segments + regions + stats 1.9, skins 1.8, medial buckets + kinds 1.0, ports + sides 1.2
+[decouple] tile t00_01_00 (5 of 12) tangle: fg 76532483, merged 1374671, junction seeds 12827 + bridges 437392 (2155097 path vox) -> 7893284 vox, collar 1438805, tiny returned 34814, skins 85; segments 285, regions 3398, ports 1978 (152.0 s)
+[decouple] stack steps (s / cores busy): signs 6.4 / 1.6, patches 5.5 / 2.0, probes 4.8 / 2.0, pairs 0.0 / 1.0
+[decouple] tile t00_01_00 (5 of 12) stack: pitch 12.0 vox, patches 37099 (intra edges 64213), probes 2449195, pairs 64883 (hard 46076) (16.8 s)
+[decouple] tile t00_01_00 (5 of 12) match: 4056 candidate matchings over 802 decidable regions, 24 too complex (0.0 s)
+[decouple] tile t00_01_00 (5 of 12) solve: violations greedy 6921 -> final 0; decided by evidence 278; exact clusters 303, annealed regions 323 (1.3 s)
+[decouple] tile t00_01_00 (5 of 12) layers: 442 clusters over 37099 patches (36657 merges); intra edges cut 1182 of 64213; hard stacks inside one cluster 211 (inside one segment 37028) (0.2 s)
+[decouple] paint steps (s / cores busy): sheets 0.4 / 2.0, regions 1.2 / 1.5, segments 0.4 / 2.0, graph 1.9 / 2.0, colours 0.4 / 2.0
+[decouple] tile t00_01_00 (5 of 12) paint: 3019 sheets, 5 colours, ended ports 1203, port-lane regions 0, gap regions 332, erased 6060683 vox (4.2 s)
+[decouple] tile t00_01_00 (5 of 12) done (224.9 s total: load 0.7 fields 49.0 tangle 152.0 stack 16.8 match 0.0 solve 1.3 layers 0.2 paint 4.2 write 0.7)
+[decouple] tile t00_01_00 (5 of 12) cores busy (CPU s / wall s): 1.9 overall; load 1.4 fields 2.0 tangle 2.0 stack 1.8 solve 1.0 paint 1.9 write 1.2
+[decouple] tile t00_01_01 (6 of 12) 200 cubes (128 written), window 256x1280x1280 voxels (2 x 10 x 10 cubes)
+[decouple] tile t00_01_01 (6 of 12) load 0.6 s
+[decouple] fields steps (s / cores busy): threshold 0.3 / 2.0, edt 9.5 / 1.7, medial 1.3 / 2.0, pca 11.6 / 2.0, fill 0.1 / 1.9, propagate 9.9 / 2.0, balls + hist 1.0 / 1.8
+[decouple] tile t00_01_01 (6 of 12) fields: medial 6458816, t_med 4.00 vox (33.7 s)
+[decouple] bridges: 3179556 probes from 6458816 medial voxels: 2889638 cut by the gap band, 289918 walked, 90428 found; voxels reached 747997290 (2580 per walk; found 1711, none 2974)
+[decouple] bridges CPU s: gap bands 39.7 (12.5 us per probe), walks 36.9 (49.3 ns per voxel reached)
+[decouple] bridges found by path hops / reach (eighths): 0 1660 6742 9647 13705 13519 17878 27277
+[decouple] tangle steps (s): merged 0.3, junction seeds 7.7, contact bridges 39.7, dilate 0.7, collar 0.7, segments + regions + stats 4.3, skins 1.5, medial buckets + kinds 0.2, ports + sides 1.0
+[decouple] tangle steps (cores busy): merged 2.0, junction seeds 2.0, contact bridges 2.0, dilate 2.0, collar 2.0, segments + regions + stats 1.9, skins 1.9, medial buckets + kinds 1.0, ports + sides 1.5
+[decouple] tile t00_01_01 (6 of 12) tangle: fg 63802683, merged 208313, junction seeds 5581 + bridges 90428 (460305 path vox) -> 2059233 vox, collar 493133, tiny returned 22872, skins 24; segments 198, regions 3394, ports 1030 (56.7 s)
+[decouple] stack steps (s / cores busy): signs 4.3 / 1.8, patches 4.5 / 2.0, probes 2.5 / 2.0, pairs 0.0 / 1.0
+[decouple] tile t00_01_01 (6 of 12) stack: pitch 12.0 vox, patches 33482 (intra edges 60109), probes 1489163, pairs 37832 (hard 25402) (11.3 s)
+[decouple] tile t00_01_01 (6 of 12) match: 3746 candidate matchings over 507 decidable regions, 8 too complex (0.0 s)
+[decouple] tile t00_01_01 (6 of 12) solve: violations greedy 2916 -> final 0; decided by evidence 141; exact clusters 175, annealed regions 189 (0.4 s)
+[decouple] tile t00_01_01 (6 of 12) layers: 314 clusters over 33482 patches (33168 merges); intra edges cut 781 of 60109; hard stacks inside one cluster 178 (inside one segment 19641) (0.1 s)
+[decouple] paint steps (s / cores busy): sheets 0.4 / 1.9, regions 0.7 / 1.6, segments 0.3 / 1.8, graph 1.6 / 2.0, colours 0.4 / 1.8
+[decouple] tile t00_01_01 (6 of 12) paint: 3184 sheets, 4 colours, ended ports 497, port-lane regions 0, gap regions 167, erased 1298118 vox (3.2 s)
+[decouple] tile t00_01_01 (6 of 12) done (106.9 s total: load 0.6 fields 33.7 tangle 56.7 stack 11.3 match 0.0 solve 0.4 layers 0.1 paint 3.2 write 0.7)
+[decouple] tile t00_01_01 (6 of 12) cores busy (CPU s / wall s): 1.9 overall; load 1.5 fields 1.9 tangle 2.0 stack 1.9 solve 1.0 paint 1.9 write 1.2
+[decouple] tile t00_01_02 (7 of 12) 200 cubes (128 written), window 256x1280x1280 voxels (2 x 10 x 10 cubes)
+[decouple] tile t00_01_02 (7 of 12) load 0.6 s
+[decouple] fields steps (s / cores busy): threshold 0.3 / 1.8, edt 9.2 / 2.0, medial 1.3 / 2.0, pca 17.8 / 2.0, fill 0.5 / 2.0, propagate 8.6 / 2.0, balls + hist 1.6 / 1.5
+[decouple] tile t00_01_02 (7 of 12) fields: medial 7615544, t_med 4.00 vox (39.2 s)
+[decouple] bridges: 3246824 probes from 7615544 medial voxels: 2600644 cut by the gap band, 646180 walked, 272002 found; voxels reached 1885997616 (2919 per walk; found 2700, none 3078)
+[decouple] bridges CPU s: gap bands 37.4 (11.5 us per probe), walks 89.5 (47.5 ns per voxel reached)
+[decouple] bridges found by path hops / reach (eighths): 0 3580 22639 40565 49898 44601 48958 61761
+[decouple] tangle steps (s): merged 0.3, junction seeds 9.1, contact bridges 64.8, dilate 1.4, collar 1.1, segments + regions + stats 4.0, skins 1.7, medial buckets + kinds 0.3, ports + sides 1.7
+[decouple] tangle steps (cores busy): merged 2.0, junction seeds 2.0, contact bridges 2.0, dilate 2.0, collar 2.0, segments + regions + stats 1.9, skins 1.9, medial buckets + kinds 1.0, ports + sides 1.3
+[decouple] tile t00_01_02 (7 of 12) tangle: fg 62949982, merged 2165244, junction seeds 10378 + bridges 272002 (1637736 path vox) -> 6574049 vox, collar 906773, tiny returned 52867, skins 123; segments 359, regions 5729, ports 1797 (85.1 s)
+[decouple] stack steps (s / cores busy): signs 3.6 / 2.0, patches 3.7 / 2.0, probes 1.2 / 2.0, pairs 0.0 / 1.0
+[decouple] tile t00_01_02 (7 of 12) stack: pitch 13.0 vox, patches 32266 (intra edges 56388), probes 1495525, pairs 34445 (hard 22323) (8.5 s)
+[decouple] tile t00_01_02 (7 of 12) match: 6207 candidate matchings over 643 decidable regions, 12 too complex (0.0 s)
+[decouple] tile t00_01_02 (7 of 12) solve: violations greedy 2453 -> final 0; decided by evidence 156; exact clusters 205, annealed regions 234 (0.4 s)
+[decouple] tile t00_01_02 (7 of 12) layers: 363 clusters over 32266 patches (31903 merges); intra edges cut 676 of 56388; hard stacks inside one cluster 260 (inside one segment 16644) (0.1 s)
+[decouple] paint steps (s / cores busy): sheets 0.3 / 2.0, regions 0.8 / 1.6, segments 0.3 / 1.9, graph 1.5 / 2.0, colours 0.4 / 1.8
+[decouple] tile t00_01_02 (7 of 12) paint: 5414 sheets, 4 colours, ended ports 879, port-lane regions 0, gap regions 171, erased 6178101 vox (3.3 s)
+[decouple] tile t00_01_02 (7 of 12) done (138.0 s total: load 0.6 fields 39.2 tangle 85.1 stack 8.5 match 0.0 solve 0.4 layers 0.1 paint 3.3 write 0.7)
+[decouple] tile t00_01_02 (7 of 12) cores busy (CPU s / wall s): 2.0 overall; load 1.4 fields 2.0 tangle 2.0 stack 2.0 solve 1.0 paint 1.9 write 1.2
+[decouple] tile t00_01_03 (8 of 12) 120 cubes (80 written), window 256x1280x768 voxels (2 x 10 x 6 cubes)
+[decouple] tile t00_01_03 (8 of 12) load 0.4 s
+[decouple] fields steps (s / cores busy): threshold 0.2 / 2.0, edt 5.3 / 1.8, medial 0.8 / 2.0, pca 18.0 / 2.0, fill 0.4 / 2.0, propagate 4.2 / 2.0, balls + hist 5.4 / 1.6
+[decouple] tile t00_01_03 (8 of 12) fields: medial 7203062, t_med 4.00 vox (34.3 s)
+[decouple] bridges: 3575261 probes from 7203062 medial voxels: 3210469 cut by the gap band, 364792 walked, 148221 found; voxels reached 945712282 (2592 per walk; found 2022, none 2983)
+[decouple] bridges CPU s: gap bands 45.6 (12.8 us per probe), walks 49.2 (52.1 ns per voxel reached)
+[decouple] bridges found by path hops / reach (eighths): 0 2335 13549 19175 24204 22370 27274 39314
+[decouple] tangle steps (s): merged 0.2, junction seeds 4.9, contact bridges 48.7, dilate 0.8, collar 0.8, segments + regions + stats 2.3, skins 0.8, medial buckets + kinds 0.3, ports + sides 0.8
+[decouple] tangle steps (cores busy): merged 1.9, junction seeds 2.0, contact bridges 2.0, dilate 2.0, collar 2.0, segments + regions + stats 1.9, skins 1.8, medial buckets + kinds 1.0, ports + sides 1.3
+[decouple] tile t00_01_03 (8 of 12) tangle: fg 39945859, merged 5329055, junction seeds 6793 + bridges 148221 (761582 path vox) -> 3112258 vox, collar 670299, tiny returned 40692, skins 97; segments 311, regions 3859, ports 1065 (60.0 s)
+[decouple] stack steps (s / cores busy): signs 2.2 / 1.6, patches 1.7 / 2.0, probes 1.0 / 2.0, pairs 0.0 / 1.0
+[decouple] tile t00_01_03 (8 of 12) stack: pitch 13.0 vox, patches 16550 (intra edges 28586), probes 1527298, pairs 28504 (hard 20080) (5.0 s)
+[decouple] tile t00_01_03 (8 of 12) match: 4093 candidate matchings over 399 decidable regions, 16 too complex (0.0 s)
+[decouple] tile t00_01_03 (8 of 12) solve: violations greedy 2106 -> final 0; decided by evidence 92; exact clusters 119, annealed regions 123 (0.2 s)
+[decouple] tile t00_01_03 (8 of 12) layers: 286 clusters over 16550 patches (16264 merges); intra edges cut 318 of 28586; hard stacks inside one cluster 366 (inside one segment 15035) (0.0 s)
+[decouple] paint steps (s / cores busy): sheets 0.2 / 1.9, regions 0.5 / 1.6, segments 0.2 / 2.0, graph 1.1 / 2.0, colours 0.2 / 2.0
+[decouple] tile t00_01_03 (8 of 12) paint: 3730 sheets, 4 colours, ended ports 510, port-lane regions 0, gap regions 110, erased 2665630 vox (2.2 s)
+[decouple] tile t00_01_03 (8 of 12) done (102.5 s total: load 0.4 fields 34.3 tangle 60.0 stack 5.0 match 0.0 solve 0.2 layers 0.0 paint 2.2 write 0.4)
+[decouple] tile t00_01_03 (8 of 12) cores busy (CPU s / wall s): 1.9 overall; load 1.5 fields 1.9 tangle 2.0 stack 1.8 solve 1.0 paint 1.9 write 1.3
+[decouple] tile t00_02_00 (9 of 12) 126 cubes (96 written), window 256x896x1152 voxels (2 x 7 x 9 cubes)
+[decouple] tile t00_02_00 (9 of 12) load 0.3 s
+[decouple] fields steps (s / cores busy): threshold 0.2 / 2.0, edt 5.5 / 2.0, medial 0.7 / 2.0, pca 16.7 / 2.0, fill 0.2 / 2.0, propagate 4.0 / 2.0, balls + hist 6.4 / 1.7
+[decouple] tile t00_02_00 (9 of 12) fields: medial 7938665, t_med 4.00 vox (33.7 s)
+[decouple] bridges: 5479867 probes from 7938665 medial voxels: 4861113 cut by the gap band, 618754 walked, 219623 found; voxels reached 1630920602 (2636 per walk; found 1898, none 3042)
+[decouple] bridges CPU s: gap bands 67.1 (12.2 us per probe), walks 82.3 (50.4 ns per voxel reached)
+[decouple] bridges found by path hops / reach (eighths): 0 2476 11689 17524 30653 33745 47216 76320
+[decouple] tangle steps (s): merged 0.1, junction seeds 5.6, contact bridges 76.1, dilate 0.8, collar 0.9, segments + regions + stats 2.2, skins 1.0, medial buckets + kinds 0.3, ports + sides 1.2
+[decouple] tangle steps (cores busy): merged 2.0, junction seeds 2.0, contact bridges 2.0, dilate 2.0, collar 2.0, segments + regions + stats 1.9, skins 1.8, medial buckets + kinds 1.0, ports + sides 1.3
+[decouple] tile t00_02_00 (9 of 12) tangle: fg 46697984, merged 6595630, junction seeds 7358 + bridges 219623 (1002197 path vox) -> 3632288 vox, collar 945199, tiny returned 18144, skins 51; segments 191, regions 2001, ports 1117 (88.7 s)
+[decouple] stack steps (s / cores busy): signs 1.8 / 1.9, patches 1.9 / 2.0, probes 2.2 / 2.0, pairs 0.0 / 1.0
+[decouple] tile t00_02_00 (9 of 12) stack: pitch 12.0 vox, patches 19352 (intra edges 33319), probes 1643446, pairs 38132 (hard 27442) (6.0 s)
+[decouple] tile t00_02_00 (9 of 12) match: 2329 candidate matchings over 503 decidable regions, 15 too complex (0.0 s)
+[decouple] tile t00_02_00 (9 of 12) solve: violations greedy 4674 -> final 0; decided by evidence 148; exact clusters 166, annealed regions 174 (0.4 s)
+[decouple] tile t00_02_00 (9 of 12) layers: 295 clusters over 19352 patches (19057 merges); intra edges cut 724 of 33319; hard stacks inside one cluster 211 (inside one segment 23468) (0.0 s)
+[decouple] paint steps (s / cores busy): sheets 0.2 / 1.9, regions 0.9 / 1.5, segments 0.2 / 1.8, graph 0.9 / 2.0, colours 0.2 / 1.7
+[decouple] tile t00_02_00 (9 of 12) paint: 1781 sheets, 5 colours, ended ports 597, port-lane regions 0, gap regions 175, erased 2773061 vox (2.5 s)
+[decouple] tile t00_02_00 (9 of 12) done (131.8 s total: load 0.3 fields 33.7 tangle 88.7 stack 6.0 match 0.0 solve 0.4 layers 0.0 paint 2.5 write 0.1)
+[decouple] tile t00_02_00 (9 of 12) cores busy (CPU s / wall s): 2.0 overall; load 1.6 fields 1.9 tangle 2.0 stack 1.9 solve 1.0 paint 1.8 write 1.8
+[decouple] tile t00_02_01 (10 of 12) 140 cubes (96 written), window 256x896x1280 voxels (2 x 7 x 10 cubes)
+[decouple] tile t00_02_01 (10 of 12) load 0.5 s
+[decouple] fields steps (s / cores busy): threshold 0.2 / 2.0, edt 6.5 / 2.0, medial 0.7 / 2.0, pca 12.1 / 2.0, fill 0.4 / 2.0, propagate 5.1 / 2.0, balls + hist 3.2 / 1.8
+[decouple] tile t00_02_01 (10 of 12) fields: medial 6715952, t_med 4.00 vox (28.1 s)
+[decouple] bridges: 4290783 probes from 6715952 medial voxels: 3524892 cut by the gap band, 765891 walked, 318610 found; voxels reached 2157063968 (2816 per walk; found 2322, none 3169)
+[decouple] bridges CPU s: gap bands 56.8 (13.2 us per probe), walks 117.8 (54.6 ns per voxel reached)
+[decouple] bridges found by path hops / reach (eighths): 0 3626 20945 40861 53483 50376 61559 87760
+[decouple] tangle steps (s): merged 0.2, junction seeds 6.7, contact bridges 88.4, dilate 1.3, collar 1.0, segments + regions + stats 2.7, skins 1.1, medial buckets + kinds 0.2, ports + sides 1.7
+[decouple] tangle steps (cores busy): merged 1.9, junction seeds 2.0, contact bridges 2.0, dilate 2.0, collar 2.0, segments + regions + stats 2.0, skins 1.7, medial buckets + kinds 1.0, ports + sides 1.2
+[decouple] tile t00_02_01 (10 of 12) tangle: fg 51539429, merged 4542919, junction seeds 9604 + bridges 318610 (1729002 path vox) -> 6779003 vox, collar 1178748, tiny returned 44971, skins 111; segments 301, regions 4079, ports 1641 (103.9 s)
+[decouple] stack steps (s / cores busy): signs 2.2 / 1.7, patches 2.2 / 2.0, probes 1.7 / 2.0, pairs 0.0 / 1.0
+[decouple] tile t00_02_01 (10 of 12) stack: pitch 12.0 vox, patches 24643 (intra edges 42092), probes 1219341, pairs 37885 (hard 25844) (6.1 s)
+[decouple] tile t00_02_01 (10 of 12) match: 4644 candidate matchings over 599 decidable regions, 17 too complex (0.0 s)
+[decouple] tile t00_02_01 (10 of 12) solve: violations greedy 4122 -> final 0; decided by evidence 170; exact clusters 202, annealed regions 225 (0.6 s)
+[decouple] tile t00_02_01 (10 of 12) layers: 312 clusters over 24643 patches (24331 merges); intra edges cut 670 of 42092; hard stacks inside one cluster 316 (inside one segment 20741) (0.0 s)
+[decouple] paint steps (s / cores busy): sheets 0.2 / 2.0, regions 0.5 / 1.6, segments 0.2 / 1.8, graph 0.9 / 2.0, colours 0.2 / 2.0
+[decouple] tile t00_02_01 (10 of 12) paint: 3770 sheets, 5 colours, ended ports 917, port-lane regions 0, gap regions 194, erased 6112862 vox (2.0 s)
+[decouple] tile t00_02_01 (10 of 12) done (141.5 s total: load 0.5 fields 28.1 tangle 103.9 stack 6.1 match 0.0 solve 0.6 layers 0.0 paint 2.0 write 0.4)
+[decouple] tile t00_02_01 (10 of 12) cores busy (CPU s / wall s): 2.0 overall; load 1.5 fields 2.0 tangle 2.0 stack 1.9 solve 1.0 paint 1.9 write 1.3
+[decouple] tile t00_02_02 (11 of 12) 140 cubes (96 written), window 256x896x1280 voxels (2 x 7 x 10 cubes)
+[decouple] tile t00_02_02 (11 of 12) load 0.3 s
+[decouple] fields steps (s / cores busy): threshold 0.1 / 2.0, edt 6.2 / 2.0, medial 0.7 / 2.0, pca 10.0 / 2.0, fill 0.7 / 2.0, propagate 4.3 / 2.0, balls + hist 10.4 / 1.6
+[decouple] tile t00_02_02 (11 of 12) fields: medial 4620974, t_med 4.50 vox (32.3 s)
+[decouple] bridges: 1661664 probes from 4620974 medial voxels: 977357 cut by the gap band, 684307 walked, 304908 found; voxels reached 2208228603 (3227 per walk; found 3018, none 3395)
+[decouple] bridges CPU s: gap bands 19.3 (11.6 us per probe), walks 91.2 (41.3 ns per voxel reached)
+[decouple] bridges found by path hops / reach (eighths): 0 4427 26922 48144 57211 49769 53184 65251
+[decouple] tangle steps (s): merged 0.2, junction seeds 4.3, contact bridges 56.0, dilate 1.5, collar 1.8, segments + regions + stats 2.2, skins 1.1, medial buckets + kinds 0.2, ports + sides 1.3
+[decouple] tangle steps (cores busy): merged 1.8, junction seeds 1.9, contact bridges 2.0, dilate 2.0, collar 2.0, segments + regions + stats 1.9, skins 1.7, medial buckets + kinds 1.0, ports + sides 1.3
+[decouple] tile t00_02_02 (11 of 12) tangle: fg 41686937, merged 16612540, junction seeds 14555 + bridges 304908 (1792495 path vox) -> 6894278 vox, collar 1211064, tiny returned 73218, skins 174; segments 496, regions 6097, ports 1667 (69.0 s)
+[decouple] stack steps (s / cores busy): signs 1.3 / 1.8, patches 1.7 / 2.0, probes 0.5 / 2.0, pairs 0.0 / 1.0
+[decouple] tile t00_02_02 (11 of 12) stack: pitch 13.0 vox, patches 13761 (intra edges 21532), probes 583375, pairs 15667 (hard 10368) (3.4 s)
+[decouple] tile t00_02_02 (11 of 12) match: 6490 candidate matchings over 526 decidable regions, 13 too complex (0.0 s)
+[decouple] tile t00_02_02 (11 of 12) solve: violations greedy 1785 -> final 0; decided by evidence 110; exact clusters 158, annealed regions 189 (0.3 s)
+[decouple] tile t00_02_02 (11 of 12) layers: 385 clusters over 13761 patches (13376 merges); intra edges cut 222 of 21532; hard stacks inside one cluster 479 (inside one segment 5867) (0.0 s)
+[decouple] paint steps (s / cores busy): sheets 0.2 / 1.7, regions 0.8 / 1.5, segments 0.2 / 1.9, graph 0.9 / 2.0, colours 0.2 / 2.0
+[decouple] tile t00_02_02 (11 of 12) paint: 5920 sheets, 4 colours, ended ports 839, port-lane regions 0, gap regions 117, erased 6458230 vox (2.3 s)
+[decouple] tile t00_02_02 (11 of 12) done (107.7 s total: load 0.3 fields 32.3 tangle 69.0 stack 3.4 match 0.0 solve 0.3 layers 0.0 paint 2.3 write 0.1)
+[decouple] tile t00_02_02 (11 of 12) cores busy (CPU s / wall s): 1.9 overall; load 1.6 fields 1.9 tangle 2.0 stack 1.9 solve 1.0 paint 1.8 write 1.7
+[decouple] tile t00_02_03 (12 of 12) 84 cubes (60 written), window 256x896x768 voxels (2 x 7 x 6 cubes)
+[decouple] tile t00_02_03 (12 of 12) load 0.2 s
+[decouple] fields steps (s / cores busy): threshold 0.1 / 1.9, edt 3.9 / 1.8, medial 0.4 / 2.0, pca 6.4 / 2.0, fill 0.3 / 2.0, propagate 1.8 / 2.0, balls + hist 7.9 / 1.8
+[decouple] tile t00_02_03 (12 of 12) fields: medial 1732830, t_med 4.50 vox (20.8 s)
+[decouple] bridges: 572226 probes from 1732830 medial voxels: 449699 cut by the gap band, 122527 walked, 43839 found; voxels reached 342001314 (2791 per walk; found 2307, none 3061)
+[decouple] bridges CPU s: gap bands 8.1 (14.1 us per probe), walks 18.4 (53.9 ns per voxel reached)
+[decouple] bridges found by path hops / reach (eighths): 0 817 4774 5738 7358 6651 7973 10528
+[decouple] tangle steps (s): merged 0.1, junction seeds 2.2, contact bridges 13.6, dilate 0.4, collar 0.9, segments + regions + stats 1.0, skins 0.5, medial buckets + kinds 0.1, ports + sides 0.5
+[decouple] tangle steps (cores busy): merged 2.0, junction seeds 2.0, contact bridges 2.0, dilate 2.0, collar 2.0, segments + regions + stats 1.9, skins 1.8, medial buckets + kinds 1.1, ports + sides 1.4
+[decouple] tile t00_02_03 (12 of 12) tangle: fg 18175239, merged 11250494, junction seeds 2878 + bridges 43839 (216176 path vox) -> 871410 vox, collar 474186, tiny returned 26981, skins 54; segments 236, regions 4073, ports 574 (19.5 s)
+[decouple] stack steps (s / cores busy): signs 0.6 / 1.5, patches 0.7 / 2.0, probes 0.2 / 2.0, pairs 0.0 / 1.0
+[decouple] tile t00_02_03 (12 of 12) stack: pitch 13.0 vox, patches 4467 (intra edges 6483), probes 277447, pairs 5453 (hard 3612) (1.4 s)
+[decouple] tile t00_02_03 (12 of 12) match: 4181 candidate matchings over 196 decidable regions, 11 too complex (0.0 s)
+[decouple] tile t00_02_03 (12 of 12) solve: violations greedy 598 -> final 0; decided by evidence 33; exact clusters 48, annealed regions 60 (0.1 s)
+[decouple] tile t00_02_03 (12 of 12) layers: 196 clusters over 4467 patches (4271 merges); intra edges cut 58 of 6483; hard stacks inside one cluster 250 (inside one segment 2807) (0.0 s)
+[decouple] paint steps (s / cores busy): sheets 0.1 / 1.9, regions 0.3 / 1.6, segments 0.1 / 1.9, graph 0.5 / 2.0, colours 0.1 / 2.0
+[decouple] tile t00_02_03 (12 of 12) paint: 4061 sheets, 3 colours, ended ports 238, port-lane regions 0, gap regions 38, erased 779738 vox (1.2 s)
+[decouple] tile t00_02_03 (12 of 12) done (43.4 s total: load 0.2 fields 20.8 tangle 19.5 stack 1.4 match 0.0 solve 0.1 layers 0.0 paint 1.2 write 0.2)
+[decouple] tile t00_02_03 (12 of 12) cores busy (CPU s / wall s): 1.9 overall; load 1.6 fields 1.9 tangle 2.0 stack 1.8 solve 1.0 paint 1.9 write 1.3
+[decouple] tiles: 12 of 12 tiles run in part 0 of 1, 0 failed
+[decouple] done: /tmp/claude-0/s/754604028403/scratchpad/slab/sf/lo (1382.5 s)
+rc=0 s=1382

@@ -1,0 +1,18 @@
+slab 1 2670816 patches 10605516 contacts 11683791 hits 141570 outside, 103 s
+slab 3 2648508 patches 10518797 contacts 11647392 hits 142534 outside, 111 s
+slab 8 2525029 patches 10062856 contacts 10868708 hits 124929 outside, 124 s
+slab 10 2638658 patches 10563658 contacts 11383982 hits 130798 outside, 118 s
+slab 14 2714766 patches 10858534 contacts 11594823 hits 138965 outside, 114 s
+slab 16 2790800 patches 11190019 contacts 12120509 hits 146994 outside, 129 s
+slab 0 2728063 patches 10788859 contacts 11853111 hits 84317 outside, 120 s
+slab 4 2499204 patches 9978071 contacts 10747581 hits 127878 outside, 114 s
+slab 5 2454660 patches 9823623 contacts 10512999 hits 121351 outside, 111 s
+slab 6 2487133 patches 9960369 contacts 10759841 hits 124615 outside, 111 s
+slab 7 2485870 patches 9922872 contacts 10774258 hits 123872 outside, 94 s
+slab 11 2727296 patches 10918829 contacts 11806906 hits 148127 outside, 96 s
+slab 12 2810982 patches 11237915 contacts 12202358 hits 154590 outside, 97 s
+slab 13 2762251 patches 11033062 contacts 11872853 hits 146615 outside, 100 s
+slab 17 2896817 patches 11634537 contacts 12549064 hits 159117 outside, 102 s
+slab 18 3144559 patches 12226119 contacts 13824075 hits 70102 outside, 113 s
+/usr/local/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 3 leaked semaphore objects to clean up at shutdown: {'/mp-cmn324b2', '/mp-po92v5m5', '/mp-17l55yge'}
+  warnings.warn(

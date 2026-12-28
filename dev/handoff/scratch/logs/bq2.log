@@ -1,0 +1,6 @@
+PHerc0500P2_1 1,0.005,4000 cut weight 2210 of 374177 stack violated 375 skips 91387  cov 1.000  ECSA 0.409  mergedComps   3  mergedArea 0.411  prec 0.954 rec 0.990 F1 0.972  E[area] 56589 24s opt True
+PHerc0500P2_1 1,0.001,20000 cut weight 2193 of 374177 stack violated 361 skips 107554  cov 1.000  ECSA 0.409  mergedComps   3  mergedArea 0.411  prec 0.954 rec 0.990 F1 0.972  E[area] 56589 25s opt True
+PHerc0139_2 1,0.005,4000 cut weight 1300 of 492421 stack violated 59 skips 63241  cov 1.000  ECSA 0.773  mergedComps   7  mergedArea 0.219  prec 0.984 rec 0.973 F1 0.979  E[area] 104094 29s opt True
+PHerc0139_2 1,0.001,20000 cut weight 1300 of 492421 stack violated 59 skips 63243  cov 1.000  ECSA 0.773  mergedComps   7  mergedArea 0.219  prec 0.984 rec 0.973 F1 0.979  E[area] 104094 29s opt True
+PHerc0139_1 1,0.005,4000 cut weight 1869 of 470795 stack violated 187 skips 99396  cov 1.000  ECSA 0.517  mergedComps   9  mergedArea 0.396  prec 0.968 rec 0.966 F1 0.967  E[area] 138309 28s opt True
+PHerc0139_1 1,0.001,20000 cut weight 1770 of 470795 stack violated 142 skips 121663  cov 1.000  ECSA 0.450  mergedComps   9  mergedArea 0.429  prec 0.963 rec 0.927 F1 0.944  E[area] 120443 35s opt True

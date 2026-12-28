@@ -1,0 +1,11 @@
+windings.tif is a float32 integer label image aligned pixel-for-pixel with this rotated mesh.
+
+10 through 135: source winding IDs, assigned only where exactly one source winding bounding box covers a valid mesh vertex.
+-1: invalid mesh vertex.
+-2: ambiguous winding membership (overlapping source winding bounds).
+
+The original winding-ids.tif was absent from the provided mesh. This is a conservative location aid, not a complete recovery of the original per-pixel winding boundaries. 43,204,693 valid vertices have unambiguous IDs and 3,821,913 are marked ambiguous.
+
+meta.json preserves the complete original winding bounds, transformed into the rotated grid. Bounds are half-open, with end excluded. The grid is 956 rows by 56913 columns; scale is 0.05 in both axes (20 volume voxels per grid step).
+
+The x/y/z/d arrays were rotated 180 degrees in grid space, without changing volume-coordinate values. All output samples were checked bit-for-bit against the reversed original arrays. The original input directory was left untouched.

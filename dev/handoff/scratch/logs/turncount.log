@@ -1,0 +1,105 @@
+rolling direction ACW (-1), from the public metadata of volume 20250728140407
+-- read: read the scan's predictions and keep nodes and links per window
+PHerc0139 3072: 744350 nodes, 3674845 sheet links, 1388824 steps, usual gap 1.164; read in 32 s, linked in 21 s
+PHerc0139 3472: 763483 nodes, 3792517 sheet links, 1455211 steps, usual gap 1.160; read in 29 s, linked in 18 s
+PHerc0139 3872: 663992 nodes, 2746995 sheet links, 1199384 steps, usual gap 1.143; read in 27 s, linked in 18 s
+PHerc0139 4272: 698990 nodes, 3491924 sheet links, 1362344 steps, usual gap 1.134; read in 27 s, linked in 21 s
+PHerc0139 4672: 695560 nodes, 3445910 sheet links, 1349294 steps, usual gap 1.121; read in 25 s, linked in 17 s
+PHerc0139 5072: 717394 nodes, 3541351 sheet links, 1394456 steps, usual gap 1.125; read in 24 s, linked in 20 s
+PHerc0139 5472: 747976 nodes, 3731935 sheet links, 1457612 steps, usual gap 1.122; read in 29 s, linked in 22 s
+PHerc0139 5872: 763867 nodes, 3841244 sheet links, 1488477 steps, usual gap 1.142; read in 28 s, linked in 23 s
+PHerc0139 6272: 758430 nodes, 3814716 sheet links, 1462446 steps, usual gap 1.149; read in 28 s, linked in 21 s
+PHerc0139 6672: 744563 nodes, 3751619 sheet links, 1435244 steps, usual gap 1.200; read in 28 s, linked in 22 s
+PHerc0139 7072: 743239 nodes, 3398448 sheet links, 1366456 steps, usual gap 1.204; read in 28 s, linked in 21 s
+PHerc0139 7472: 864589 nodes, 4301445 sheet links, 1646888 steps, usual gap 1.198; read in 34 s, linked in 21 s
+PHerc0139 7872: 916285 nodes, 4469040 sheet links, 1721922 steps, usual gap 1.243; read in 34 s, linked in 24 s
+-- solve: number the turns of every window
+PHerc0139 3472: 763483 nodes, 12090 clusters, goes against 2.43% of the sheet links and 14.42% of the steps, cost 666494, 9 s
+PHerc0139 3072: 744350 nodes, 13086 clusters, goes against 2.34% of the sheet links and 14.35% of the steps, cost 593947, 11 s
+PHerc0139 3872: 663992 nodes, 49089 clusters, goes against 2.14% of the sheet links and 15.40% of the steps, cost 374723, 8 s
+PHerc0139 4272: 698990 nodes, 9765 clusters, goes against 2.12% of the sheet links and 11.64% of the steps, cost 553488, 7 s
+PHerc0139 4672: 695560 nodes, 9405 clusters, goes against 1.92% of the sheet links and 10.38% of the steps, cost 465453, 8 s
+PHerc0139 5072: 717394 nodes, 9790 clusters, goes against 1.76% of the sheet links and 10.21% of the steps, cost 448208, 7 s
+PHerc0139 5472: 747976 nodes, 10037 clusters, goes against 1.88% of the sheet links and 11.03% of the steps, cost 509455, 7 s
+PHerc0139 5872: 763867 nodes, 10686 clusters, goes against 2.08% of the sheet links and 11.83% of the steps, cost 564987, 7 s
+PHerc0139 6272: 758430 nodes, 11397 clusters, goes against 2.32% of the sheet links and 13.30% of the steps, cost 605372, 10 s
+PHerc0139 6672: 744563 nodes, 11704 clusters, goes against 2.58% of the sheet links and 14.32% of the steps, cost 671880, 9 s
+PHerc0139 7072: 743239 nodes, 42878 clusters, goes against 2.36% of the sheet links and 16.28% of the steps, cost 569867, 9 s
+PHerc0139 7472: 864589 nodes, 20019 clusters, goes against 2.46% of the sheet links and 15.31% of the steps, cost 732324, 11 s
+PHerc0139 7872: 916285 nodes, 19031 clusters, goes against 3.14% of the sheet links and 17.98% of the steps, cost 877641, 15 s
+-- repeat: solve every window again with disturbed evidence, to see which numbers are sure
+PHerc0139 3472: solved 5 more times, 40 s
+PHerc0139 3072: solved 5 more times, 47 s
+PHerc0139 3872: solved 5 more times, 36 s
+PHerc0139 4272: solved 5 more times, 38 s
+PHerc0139 4672: solved 5 more times, 43 s
+PHerc0139 5072: solved 5 more times, 38 s
+PHerc0139 5472: solved 5 more times, 38 s
+PHerc0139 5872: solved 5 more times, 38 s
+PHerc0139 6272: solved 5 more times, 48 s
+PHerc0139 6672: solved 5 more times, 44 s
+PHerc0139 7072: solved 5 more times, 42 s
+PHerc0139 7472: solved 5 more times, 55 s
+PHerc0139 7872: solved 5 more times, 64 s
+-- join: join the windows into one numbering
+PHerc0139: joined 13 windows with 228977 clusters and 1100544 links, cost 8208217 -> 7269747, 9 s
+shared nodes with one turn number in both windows: 84.8%, worst pair of windows 74.2%
+-- seams: solve again where two windows meet
+PHerc0139 seam 3872: 702272 nodes, 3.7% got a new turn, goes against 2.67% of the sheet links and 14.85% of the steps, 3 s
+PHerc0139 seam 3472: 718031 nodes, 3.2% got a new turn, goes against 2.74% of the sheet links and 14.88% of the steps, 4 s
+PHerc0139 seam 4272: 608193 nodes, 3.4% got a new turn, goes against 2.41% of the sheet links and 15.22% of the steps, 3 s
+PHerc0139 seam 4672: 664178 nodes, 2.8% got a new turn, goes against 2.28% of the sheet links and 11.03% of the steps, 3 s
+PHerc0139 seam 5072: 668930 nodes, 2.4% got a new turn, goes against 2.05% of the sheet links and 11.34% of the steps, 3 s
+PHerc0139 seam 5472: 693544 nodes, 2.5% got a new turn, goes against 2.08% of the sheet links and 11.99% of the steps, 3 s
+PHerc0139 seam 5872: 723591 nodes, 4.1% got a new turn, goes against 2.79% of the sheet links and 12.41% of the steps, 3 s
+PHerc0139 seam 6272: 728287 nodes, 3.8% got a new turn, goes against 2.62% of the sheet links and 12.94% of the steps, 3 s
+PHerc0139 seam 6672: 712055 nodes, 3.7% got a new turn, goes against 2.95% of the sheet links and 14.83% of the steps, 4 s
+PHerc0139 seam 7072: 719711 nodes, 3.3% got a new turn, goes against 2.77% of the sheet links and 14.65% of the steps, 4 s
+PHerc0139 seam 7472: 726050 nodes, 4.3% got a new turn, goes against 2.91% of the sheet links and 16.71% of the steps, 3 s
+PHerc0139 seam 7872: 860001 nodes, 4.8% got a new turn, goes against 3.27% of the sheet links and 16.89% of the steps, 5 s
+PHerc0139 3072: goes against 2.57% of the sheet links and 15.40% of the steps
+PHerc0139 3472: goes against 2.79% of the sheet links and 14.67% of the steps
+PHerc0139 3872: goes against 2.49% of the sheet links and 16.77% of the steps
+PHerc0139 4272: goes against 2.38% of the sheet links and 11.96% of the steps
+PHerc0139 4672: goes against 2.08% of the sheet links and 11.09% of the steps
+PHerc0139 5072: goes against 2.06% of the sheet links and 11.79% of the steps
+PHerc0139 5472: goes against 2.61% of the sheet links and 12.22% of the steps
+PHerc0139 5872: goes against 2.56% of the sheet links and 12.57% of the steps
+PHerc0139 6272: goes against 2.68% of the sheet links and 14.04% of the steps
+PHerc0139 6672: goes against 2.94% of the sheet links and 14.99% of the steps
+PHerc0139 7072: goes against 2.83% of the sheet links and 16.32% of the steps
+PHerc0139 7472: goes against 2.94% of the sheet links and 15.66% of the steps
+PHerc0139 7872: goes against 3.42% of the sheet links and 19.44% of the steps
+-- unroll: give every node its length along the spiral
+PHerc0139 band 3072: 3 windows, about 951357 voxels long, corrected by -10220 to 5028 voxels, 6 s
+PHerc0139 band 4272: 3 windows, about 1035787 voxels long, corrected by -8645 to 4360 voxels, 6 s
+PHerc0139 4272: 697816 nodes unrolled, 96.9% kept, error of a link 0.41 voxels, 4 s
+PHerc0139 3472: 762053 nodes unrolled, 94.4% kept, error of a link 0.68 voxels, 4 s
+PHerc0139 5072: 716168 nodes unrolled, 96.2% kept, error of a link 0.43 voxels, 4 s
+PHerc0139 3072: 737974 nodes unrolled, 93.8% kept, error of a link 1.22 voxels, 4 s
+PHerc0139 3872: 646203 nodes unrolled, 91.8% kept, error of a link 0.97 voxels, 4 s
+PHerc0139 4672: 694461 nodes unrolled, 96.5% kept, error of a link 2.22 voxels, 5 s
+PHerc0139 band 3072: lengths of 65748 nodes in two windows differ by 0.0 voxels before the last correction and 0.03 after it
+PHerc0139 band 4272: lengths of 62966 nodes in two windows differ by 0.2 voxels before the last correction and 0.07 after it
+PHerc0139 band 5472: 3 windows, about 1005148 voxels long, corrected by -10060 to 4025 voxels, 6 s
+PHerc0139 band 6672: 3 windows, about 1118943 voxels long, corrected by -8810 to 4397 voxels, 6 s
+PHerc0139 5872: 762505 nodes unrolled, 95.3% kept, error of a link 0.71 voxels, 4 s
+PHerc0139 6672: 743126 nodes unrolled, 95.8% kept, error of a link 0.63 voxels, 5 s
+PHerc0139 5472: 746485 nodes unrolled, 95.1% kept, error of a link 1.15 voxels, 4 s
+PHerc0139 7472: 861390 nodes unrolled, 94.2% kept, error of a link 0.79 voxels, 6 s
+PHerc0139 6272: 757106 nodes unrolled, 95.0% kept, error of a link 1.17 voxels, 4 s
+PHerc0139 band 5472: lengths of 66448 nodes in two windows differ by 0.0 voxels before the last correction and 0.04 after it
+PHerc0139 band 7872: 1 windows, about 1004178 voxels long, corrected by -12839 to 4846 voxels, 3 s
+PHerc0139 7072: 728062 nodes unrolled, 93.0% kept, error of a link 2.06 voxels, 5 s
+PHerc0139 band 6672: lengths of 60466 nodes in two windows differ by 0.1 voxels before the last correction and 0.05 after it
+PHerc0139 7872: 915855 nodes unrolled, 90.6% kept, error of a link 0.93 voxels, 5 s
+-- surfaces: write one tifxyz surface per turn
+PHerc0139 band 3072: 111 turns with 562 cm2, 11 s
+PHerc0139 band 4272: 115 turns with 580 cm2, 11 s
+PHerc0139 band 5472: 116 turns with 594 cm2, 12 s
+PHerc0139 band 6672: 116 turns with 603 cm2, 12 s
+turncount: array of sample points is empty
+
+real	18m53.388s
+user	33m5.931s
+sys	1m35.445s

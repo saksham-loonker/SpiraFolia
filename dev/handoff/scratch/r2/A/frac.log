@@ -1,0 +1,4 @@
+test 1 heights 3072..7936: 0.744 of the papyrus foreground is inside the box
+25 slabs: 0.724 of the papyrus foreground is inside the box
+30 slabs: 0.699 of the papyrus foreground is inside the box
+whole height (every 256 slices): 0.669 of the papyrus foreground is inside the box

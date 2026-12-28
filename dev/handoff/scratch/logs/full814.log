@@ -1,0 +1,3 @@
+PHerc0814_0 gap1 nodes 369325 gap edges 8804 optimal True sheets 79 bridged 0.032 {'surfels': 12.1, 'graph': 22.1, 'solve': 60.3, 'field': 17.9, 'mesh': 10.6} total 123.0
+   points                       cov 1.000  ECSA 0.831  mergedComps   2  mergedArea 0.112  prec 0.975 rec 0.909 F1 0.941  E[area] 293535
+   mesh                         cov 0.989  ECSA 0.821  mergedComps   2  mergedArea 0.113  prec 0.975 rec 0.899 F1 0.935  E[area] 289974

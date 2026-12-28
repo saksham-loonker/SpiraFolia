@@ -1,0 +1,31 @@
+[  122.9s] slab 1/1: relations
+[  207.2s] slab 1/1: 152412 fibres, 253291 pieces of those around the scroll
+[  219.4s] 1 slabs, 1174031 groups of patches, 5668231 relations
+[  220.8s] groups up to 384 voxels: 1034001 nodes, 4806005 relations
+[  449.4s] groups up to 192 voxels: 1037905 nodes, 4821052 relations
+[  711.2s] solved, certified optimal: True
+h_off_9984 on 0.8906 0.9793 (0.743) | off 0.5670 0.9363 | all 0.7991 0.9667 | 0.9731 0.9544 0.9201 0.9575 0.9128 | points [0.98, 1.0] 779 s 7.4 GB
+off 0
+[  152.7s] slab 1/1: relations
+[  240.9s] slab 1/1: 152412 fibres, 253291 pieces of those around the scroll
+[  255.9s] 1 slabs, 1174031 groups of patches, 5668231 relations
+[  257.5s] groups up to 384 voxels: 1034001 nodes, 4806005 relations
+[  470.0s] groups up to 192 voxels: 1037905 nodes, 4821052 relations
+[  732.7s] solved, certified optimal: True
+h_e_9984 on 0.8329 0.9715 (0.743) | off 0.5215 0.9326 | all 0.7435 0.9589 | 0.9736 0.9499 0.9025 0.9594 0.8706 | points [0.98, 1.0] 747 s 7.5 GB
+e 0
+[   16.7s] 1 slabs, 1174031 groups of patches, 5668231 relations
+es stopped by me after e was worse
+[   16.0s] 1 slabs, 1174031 groups of patches, 5668231 relations
+[   18.1s] groups up to 384 voxels: 1034001 nodes, 4806005 relations
+[  250.4s] groups up to 192 voxels: 1037905 nodes, 4821052 relations
+[  567.7s] solved, certified optimal: True
+h_s_9984 on 0.8343 0.9783 (0.743) | off 0.5281 0.9338 | all 0.7496 0.9691 | 0.9734 0.9544 0.9190 0.9572 0.9118 | points [0.98, 1.0] 581 s 3.5 GB
+s 0
+[   15.8s] 1 slabs, 1174031 groups of patches, 5824609 relations
+[   17.9s] groups up to 384 voxels: 1034001 nodes, 4961612 relations
+[  234.4s] groups up to 192 voxels: 1037905 nodes, 4976765 relations
+[  515.5s] solved, certified optimal: True
+h_m_9984 on 0.8419 0.9916 (0.743) | off 0.5367 0.9381 | all 0.7647 0.9741 | 0.9737 0.9550 0.9212 0.9601 0.9207 | points [0.96, 1.0] 530 s 3.9 GB
+m 0
+H-SLAB-DONE Sat Dec 26 14:03:30 UTC 2026

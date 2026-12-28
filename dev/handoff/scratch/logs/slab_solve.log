@@ -1,0 +1,45 @@
+[     6s 6.8GB] 2548875 patches 130751778 points
+[    40s 7.3GB] graph 10026128 7469263
+[    43s 8.7GB] level 96 352241 nodes 2136067 rel
+[    54s 8.7GB] warm
+[    61s 8.7GB]   cut   1 step +1 moved  185990  E 710952172 -> 527533029
+[    66s 8.7GB]   cut   2 step +1 moved   82919  E 527533029 -> 497372196
+[    71s 8.7GB]   cut   3 step +1 moved  118635  E 497372196 -> 470453815
+[    75s 8.7GB]   cut   4 step +1 moved   66432  E 470453815 -> 447016906
+[    79s 8.7GB]   cut   5 step +1 moved   56103  E 447016906 -> 430263424
+[    84s 8.7GB]   cut   6 step +1 moved  306622  E 430263424 -> 416197960
+[    89s 8.7GB]   cut   7 step +1 moved   57741  E 416197960 -> 402954250
+[    93s 8.7GB]   cut   8 step +1 moved  100878  E 402954250 -> 389770819
+[    96s 8.7GB]   cut   9 step +1 moved  331774  E 389770819 -> 381322893
+[   101s 8.7GB]   cut  10 step +1 moved  211848  E 381322893 -> 374796032
+[   105s 8.7GB]   cut  11 step +1 moved  348108  E 374796032 -> 368657104
+[   110s 8.7GB]   cut  12 step +1 moved  278147  E 368657104 -> 363095201
+[   114s 8.7GB]   cut  13 step +1 moved  257136  E 363095201 -> 358070341
+[   118s 8.7GB]   cut  14 step +1 moved  319844  E 358070341 -> 353119135
+[   123s 8.7GB]   cut  15 step +1 moved   15651  E 353119135 -> 350222489
+[   128s 8.7GB]   cut  16 step +1 moved   38286  E 350222489 -> 347749767
+[   133s 8.7GB]   cut  17 step +1 moved   24750  E 347749767 -> 345537570
+[   137s 8.7GB]   cut  18 step +1 moved  335937  E 345537570 -> 343342168
+[   141s 8.7GB]   cut  19 step +1 moved  343758  E 343342168 -> 341963420
+[   146s 8.7GB]   cut  20 step +1 moved    6974  E 341963420 -> 340985238
+[   150s 8.7GB]   cut  21 step +1 moved   73813  E 340985238 -> 340157611
+[   154s 8.7GB]   cut  22 step +1 moved  349141  E 340157611 -> 339357622
+[   158s 8.7GB]   cut  23 step +1 moved    2796  E 339357622 -> 338868223
+[   162s 8.7GB]   cut  24 step +1 moved       1  E 338868223 -> 338867462
+[   169s 8.7GB] level done 26
+[   171s 8.7GB] level 48 218639 nodes 1297622 rel
+[   174s 8.7GB]   cut   1 step +1 moved   92727  E 391459352 -> 372295939
+[   176s 8.7GB]   cut   2 step +1 moved  118183  E 372295939 -> 363454372
+[   179s 8.7GB]   cut   3 step +1 moved   19233  E 363454372 -> 363062224
+[   181s 8.7GB]   cut   4 step +1 moved   23954  E 363062224 -> 362965409
+[   184s 8.7GB]   cut   5 step +1 moved  217492  E 362965409 -> 362875844
+[   186s 8.7GB]   cut   6 step +1 moved       2  E 362875844 -> 362875820
+[   191s 8.7GB] level done 8
+[   193s 8.7GB] level 24 369635 nodes 2412139 rel
+[   201s 8.7GB]   cut   1 step +1 moved  338064  E 405476012 -> 379997681
+[   208s 8.7GB]   cut   2 step +1 moved   27238  E 379997681 -> 366141983
+[   218s 8.7GB]   cut   3 step +1 moved      59  E 366141983 -> 365467356
+[   227s 8.7GB]   cut   4 step +1 moved  350675  E 365467356 -> 365237137
+[   236s 8.7GB]   cut   5 step +1 moved       3  E 365237137 -> 365101221
+[   251s 8.7GB] level done 7
+[   334s 8.7GB]   cut   1 step +1 moved   79208  E 365101221 -> 336034014

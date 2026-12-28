@@ -1,0 +1,99 @@
+Sun Dec 27 11:44:46 UTC 2026
+[  578.6s] 3 slabs, 2796626 nodes
+[ 1884.3s] labels identical to the written ones
+[ 1887.3s] residual graph ready
+[ 1909.3s] 352 pieces hold 771025 of 2796626 nodes
+[ 3063.7s] piece margins done: median 39257.83, zero for 5 pieces
+[ 3064.5s] 1697 parts of pieces (one sheet each, at least 150 ridge points) of 13901
+[ 7370.3s] part margins done: median 7.23
+[ 7370.8s] written
+peak 6.4 GB
+{
+ "points": 334831,
+ "all": {
+  "points": 334831,
+  "weight": 1.0,
+  "right": 0.9030868245180353
+ },
+ "largest": {
+  "points": 331933,
+  "weight": 0.9921057618237954,
+  "right": 0.9048578512973501
+ },
+ "smaller": {
+  "points": 2898,
+  "weight": 0.007894238176204531,
+  "right": 0.6805136220273469
+ },
+ "by_vertex_confidence": {
+  "points": 334831,
+  "auc": 0.4637327955536995,
+  "deciles": [
+   0.9083895183151456,
+   0.9693416027950058,
+   0.9647528452522507,
+   0.9804279220591215,
+   0.9830158128638854,
+   0.9511207317924726,
+   0.8937435843444845,
+   0.953500426881327,
+   0.9644632664334377,
+   0.9447060142368702
+  ],
+  "edges": [
+   0.08460000157356262,
+   59550.1640625,
+   64434.5546875,
+   66301.9296875,
+   75379.171875,
+   80847.84375,
+   88340.4765625,
+   108809.734375,
+   129449.0703125,
+   139511.46875,
+   151840.5
+  ]
+ },
+ "by_piece_confidence": {
+  "points": 334831,
+  "auc": 0.4210274999860736,
+  "deciles": [
+   0.9400793803706986,
+   0.9682078502584159,
+   0.9676104789626886,
+   0.986123309327244,
+   0.9823051500963922,
+   0.9511207317924726,
+   0.8719730202601618,
+   0.9771881296315268,
+   0.9441812792598133,
+   0.9444989213571289
+  ],
+  "edges": [
+   375.82745,
+   59759.27495,
+   64467.95695,
+   74139.46215,
+   75379.07215,
+   80847.84625,
+   88549.1843,
+   108809.7084,
+   129449.07885,
+   139626.3292,
+   151840.48925
+  ]
+ }
+}
+Sun Dec 27 13:48:01 UTC 2026
+Terminated
+Traceback (most recent call last):
+  File "/home/user/vesuviusmesh/bench/pieces.py", line 203, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/vesuviusmesh/bench/pieces.py", line 161, in main
+    G = list(grids(a.folder, s))
+  File "/home/user/vesuviusmesh/bench/pieces.py", line 34, in grids
+    with open(d + '/meta.json') as f:
+         ~~~~^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/754604028403/scratchpad/r2/s7/conf8320/w136_4/meta.json'
+Sun Dec 27 13:50:07 UTC 2026

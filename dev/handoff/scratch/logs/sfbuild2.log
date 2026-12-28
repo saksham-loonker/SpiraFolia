@@ -1,0 +1,154 @@
+[1/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_complex_GEN.c.o
+[2/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_complex_D.c.o
+[3/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_logging_GEN.c.o
+[4/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_timer_GEN.c.o
+[5/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_malloc_GEN.c.o
+[6/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_ccs_base_GEN.c.o
+[7/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_ccs_base_D.c.o
+[8/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_vec_base_GEN.c.o
+[9/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_vec_base_D.c.o
+[10/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_ccs_ops_GEN.c.o
+[11/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_ccs_order_GEN.c.o
+[12/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_ccs_ops_D.c.o
+[13/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_sn_llt_D.c.o
+[14/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_ccs_factor_llt_GEN.c.o
+[15/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_sn_llt_GEN.c.o
+[16/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_ccs_solve_llt_GEN.c.o
+[17/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_ccs_solve_llt_D.c.o
+[18/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_ccs_factor_llt_D.c.o
+[19/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_linsolve_GEN.c.o
+[20/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/external/src/genmmd.c.o
+[21/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/taucs_stubs.c.o
+[22/95] Building C object CMakeFiles/sf_taucs.dir/deps/taucs/build/wrap/taucs_iter_D.c.o
+[23/95] Building C object CMakeFiles/obj_bake_raw.dir/src/tools/obj_bake_raw.c.o
+[24/95] Building C object CMakeFiles/sf_taucs.dir/src/flatten/sparse_solve.c.o
+[25/95] Linking C static library libsf_taucs.a
+[26/95] Building C object CMakeFiles/obj_bake_raw.dir/src/flatten/textured_obj.c.o
+[27/95] Building C object CMakeFiles/obj_bake_raw.dir/src/flatten/marble_diag.c.o
+[28/95] Building C object CMakeFiles/obj_bake_raw.dir/src/flatten/rawtex_bake.c.o
+[29/95] Building C object CMakeFiles/obj_bake_raw.dir/src/common/tif_strip.c.o
+[30/95] Building C object CMakeFiles/vmesh_tifxyz.dir/src/tools/vmesh_tifxyz.c.o
+[31/95] Building C object CMakeFiles/vmesh_tifxyz.dir/src/flatten/tifxyz_write.c.o
+[32/95] Linking CXX executable vmesh_tifxyz
+[33/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/src/algebra_libs.c.o
+[34/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/src/auxil.c.o
+[35/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/src/csc_math.c.o
+[36/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/src/csc_utils.c.o
+[37/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/src/error.c.o
+[38/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/src/kkt.c.o
+[39/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/src/matrix.c.o
+[40/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/src/osqp_api.c.o
+[41/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/src/polish.c.o
+[42/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/src/qdldl.c.o
+[43/95] Building C object CMakeFiles/obj_bake_raw.dir/src/common/ves_png.c.o
+[44/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/src/qdldl_interface.c.o
+[45/95] Linking CXX executable obj_bake_raw
+[46/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/src/scaling.c.o
+[47/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/src/util.c.o
+[48/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/amd/src/SuiteSparse_config.c.o
+[49/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/amd/src/amd_1.c.o
+[50/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/src/vector.c.o
+[51/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/amd/src/amd_2.c.o
+[52/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/amd/src/amd_aat.c.o
+[53/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/amd/src/amd_control.c.o
+[54/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/amd/src/amd_defaults.c.o
+[55/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/amd/src/amd_order.c.o
+[56/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/amd/src/amd_info.c.o
+[57/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/amd/src/amd_post_tree.c.o
+[58/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/amd/src/amd_postorder.c.o
+[59/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/amd/src/amd_preprocess.c.o
+[60/95] Building C object CMakeFiles/sf_osqp.dir/deps/osqp/amd/src/amd_valid.c.o
+[61/95] Linking C static library libsf_osqp.a
+[62/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_run.c.o
+[63/95] Building C object CMakeFiles/sheet_assemble.dir/src/tools/sheet_assemble.c.o
+[64/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_clean.c.o
+[65/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_store.c.o
+[66/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_report.c.o
+[67/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_flatten.c.o
+[68/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_relate.c.o
+[69/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_pose.c.o
+[70/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_layer_cut.c.o
+[71/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_conflict.c.o
+[72/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_emit.c.o
+[73/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_verdict.c.o
+[74/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_continuity.c.o
+[75/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_place.c.o
+[76/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_metric.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_metric.c: In function 'AsmMetric_local_face_preserved':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_metric.c:92:40: warning: assignment discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   92 |     AsmChart triangle=*c;triangle.faces=f;triangle.nf=1;
+      |                                        ^
+[77/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_boundary.c.o
+[78/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_field.c.o
+[79/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_contacts.c.o
+[80/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_discover.c.o
+[81/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_audit.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_audit.c: In function 'AsmAudit_selftest':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_audit.c:582:42: warning: '%s' directive output may be truncated writing up to 1199 bytes into a region of size 1024 [-Wformat-truncation=]
+  582 |     snprintf(pile.path,sizeof pile.path,"%s",path); run.arena=arena;run.charts=ch;run.n_charts=2;run.pile=&pile;run.n_cubes=1;
+      |                                          ^~  ~~~~
+In file included from /usr/include/stdio.h:980,
+                 from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/../common/except.h:5,
+                 from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/../common/arena.h:6,
+                 from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_types.h:8,
+                 from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_field.h:3,
+                 from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_audit.h:3,
+                 from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_audit.c:1:
+In function 'snprintf',
+    inlined from 'AsmAudit_selftest' at /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_audit.c:582:5:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: '__builtin_snprintf' output between 1 and 1200 bytes into a destination of size 1024
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+[82/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_axis.c.o
+[83/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_axis_derive.c.o
+[84/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_reading_order.c.o
+[85/95] Building C object CMakeFiles/sheet_assemble.dir/src/whole/atlas_winding_sync.c.o
+[86/95] Building C object CMakeFiles/sheet_assemble.dir/src/common/mesh_pile.c.o
+[87/95] Building C object CMakeFiles/sheet_assemble.dir/src/common/maxflow.c.o
+[88/95] Building C object CMakeFiles/sheet_assemble.dir/src/common/ves_png.c.o
+[89/95] Building C object CMakeFiles/sheet_assemble.dir/src/common/ves_pool.c.o
+[90/95] Building C object CMakeFiles/sheet_assemble.dir/src/common/json_read.c.o
+[91/95] Building C object CMakeFiles/sheet_assemble.dir/src/flatten/convex_qp.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/flatten/convex_qp.c: In function 'cqp_csc':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/flatten/convex_qp.c:28:55: warning: argument 1 range [18446744065119617024, 18446744073709551612] exceeds maximum object size 9223372036854775807 [-Walloc-size-larger-than=]
+   28 |     out->p=calloc((size_t)n+1,sizeof(OSQPInt));out->i=malloc((size_t)(count?count:1)*sizeof(OSQPInt));out->x=malloc((size_t)(count?count:1)*sizeof(OSQPFloat));
+      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/flatten/convex_qp.c:6:
+/usr/include/stdlib.h:672:14: note: in a call to allocation function 'malloc' declared here
+  672 | extern void *malloc (size_t __size) __THROW __attribute_malloc__
+      |              ^~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/flatten/convex_qp.c:28:110: warning: argument 1 range [18446744056529682432, 18446744073709551608] exceeds maximum object size 9223372036854775807 [-Walloc-size-larger-than=]
+   28 |     out->p=calloc((size_t)n+1,sizeof(OSQPInt));out->i=malloc((size_t)(count?count:1)*sizeof(OSQPInt));out->x=malloc((size_t)(count?count:1)*sizeof(OSQPFloat));
+      |                                                                                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/stdlib.h:672:14: note: in a call to allocation function 'malloc' declared here
+  672 | extern void *malloc (size_t __size) __THROW __attribute_malloc__
+      |              ^~~~~~
+[92/95] Building C object CMakeFiles/sheet_assemble.dir/src/flatten/active_set_qp.c.o
+[93/95] Building C object CMakeFiles/sheet_assemble.dir/src/flatten/slim_refine.c.o
+[94/95] Building C object CMakeFiles/sheet_assemble.dir/src/assemble/asm_repair.c.o
+In file included from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_repair.c:625:
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_repair_closure.inc: In function 'apr_closure_plane_control':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_repair_closure.inc:112:5: warning: 'apc_plane' reading 32 bytes from a region of size 4 [-Wstringop-overread]
+  112 |     apc_plane(&p,1,&id,&row,-1);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_repair_closure.inc:112:5: note: referencing argument 3 of type 'const int[8]'
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_repair_closure.inc:112:5: warning: 'apc_plane' reading 64 bytes from a region of size 8 [-Wstringop-overread]
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_repair_closure.inc:112:5: note: referencing argument 4 of type 'const double[8]'
+In file included from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_repair.c:515:
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_repair_constraints.inc:372:13: note: in a call to function 'apc_plane'
+  372 | static void apc_plane(ApcSpace *p,int n,const int ids[APC_PAIR_WIDTH],const double gradient[APC_PAIR_WIDTH],double upper)
+      |             ^~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_repair_closure.inc:114:11: warning: 'apc_plane' reading 32 bytes from a region of size 4 [-Wstringop-overread]
+  114 |     row=1;apc_plane(&p,1,&id,&row,0);
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_repair_closure.inc:114:11: note: referencing argument 3 of type 'const int[8]'
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_repair_closure.inc:114:11: warning: 'apc_plane' reading 64 bytes from a region of size 8 [-Wstringop-overread]
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_repair_closure.inc:114:11: note: referencing argument 4 of type 'const double[8]'
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/assemble/asm_repair_constraints.inc:372:13: note: in a call to function 'apc_plane'
+  372 | static void apc_plane(ApcSpace *p,int n,const int ids[APC_PAIR_WIDTH],const double gradient[APC_PAIR_WIDTH],double upper)
+      |             ^~~~~~~~~
+[95/95] Linking CXX executable sheet_assemble

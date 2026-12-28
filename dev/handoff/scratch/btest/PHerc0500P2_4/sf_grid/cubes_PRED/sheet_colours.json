@@ -1,0 +1,10 @@
+{
+ "policy": "decouple_v1",
+ "stem_policy": "whole",
+ "source": "/tmp/claude-0/s/754604028403/scratchpad/btest/PHerc0500P2_4",
+ "t_med": 4.000,
+ "pitch": 12.00,
+ "n_sheets": 900,
+ "n_colours": 5,
+ "constants": {"DC_MERGE_RATIO": 1.60, "DC_SEG_MIN_VOX": 150, "DC_PORT_MIN_REACH_VOX": 8, "DC_EVIDENCE_REACH_VOX": 64, "DC_VIOLATION_PENALTY": 10.0, "DC_END_PENALTY": 0.50, "DC_STACK_MIN_HITS": 5, "DC_ERASE_UNMATCHED_LANE": 0}
+}

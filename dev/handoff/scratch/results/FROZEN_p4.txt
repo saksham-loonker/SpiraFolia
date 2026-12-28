@@ -1,0 +1,16 @@
+2026-12-25 08:11 UTC. SECOND SCROLL, written before anything was run on it.
+ PHercParis4 (Scroll 1), prediction 20260411134726-surface-20260413222639-surface-m7-L2-th0.2 (9.6 um grid). Region z 8320..9088, y 1216..6144, x 1792..7552: the whole cross-section.
+ Height chosen by the density of the scroll team's hand-placed winding points only (best 768-voxel window of /tmp/claude-0/s/754604028403/scratchpad/p4/zsel.py).
+ Settings = those frozen for PHerc0139: a=1 b=0.05 settle=8000 reach=24 groups 96/48/24/16. Input: prediction + published umbilicus. Nothing else.
+ Reference A: the team's whole-scroll fit 'spiral-output-generation-19' (windings 10..135), ONE offset for all wraps. Points of the fit within 3 voxels of a patch; points where two of its windings come within 5 voxels dropped.
+ Reference B: the team's hand-placed points (relative_windings, same_windings): differences only, no offset.
+ First score is the reported one.
+scoring started Fri Dec 25 09:07:48 UTC 2026
+FIRST SCORE Fri Dec 25 09:08:34 UTC 2026: {"points": 1196953, "near": 0.48351647467694364, "exact": 0.23514874853064405, "within1": 0.4249590418337228, "within2": 0.483342286622783, "mean_abs": 5.126156164861945, "by_slab": [0.231, 0.246, 0.229], "per_sheet": 0.7039248825977295, "largest_sheet": 0.04258897383606541, "largest_sheet_right": 0.9900543382309669, "relative_windings": {"solver": [326, 338, 23, 19], "fit": [312, 354, 11, 3]}, "same_windings": {"solver": [1088, 1088, 47, 17], "fit": [1055, 1097, 30, 8]}}
+REFERENCE C, added Fri Dec 25 09:10:15 UTC 2026 AFTER seeing the first score, because the fit (A) lies near the predicted surface no more often than chance beyond w45 (about 45% within 3 voxels, 6/pitch = 41% for random placement).
+Rules, written before any result of C: all hand-made segments of the public bucket that exist in this scan (11 of 2023 by name 2023*, 5753_*, *_jordi, *_v8, *_v14, *_flatboi: 25 in total), every one with at least 2000 grid nodes in the region.
+Angle unwrapped over the segment's own grid (breadth-first over neighbouring nodes). A point counts if within 3 voxels of a patch. One offset per segment. Reported: share of points with the right winding, solver, and the fit judged the same way (nearest fit point within 20 voxels). Same solver output as the first score, nothing re-run.
+RESULT C (first run, solver without points): exact .788 within one .991; the human-guided fit .833 / .984. See p4_hand.json
+TEST D, written Fri Dec 25 09:12:30 UTC 2026 before running: the team's own point files (relative_windings, same_windings; also inputs of the fit) are added to the solve as relations (new option --points), everything else unchanged; scored with C, once.
+RESULT D: see p4_hand_points.json
+RESULT D (first run, weight 1e5 per point pair): exact .737 within one .979; better inside w45, worse at w46 to w58. Development on this region from here on.

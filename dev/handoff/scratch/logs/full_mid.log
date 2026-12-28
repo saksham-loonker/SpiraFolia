@@ -1,0 +1,23 @@
+[     7s 6.8GB] 2548875 patches 130751778 points
+[    42s 6.8GB]  level 48: 218639 nodes, 1297622 relations
+[    52s 6.8GB]   cut   1 step +1 moved  155028  E 1351882498 -> 1075555750
+[    53s 6.8GB]   cut   2 step +1 moved   55300  E 1075555750 -> 1027836565
+[    55s 6.8GB]   cut   3 step +1 moved   37348  E 1027836565 -> 1003491469
+[    57s 6.8GB]   cut   4 step +1 moved   53019  E 1003491469 -> 996759084
+[    59s 6.8GB]   cut   5 step +1 moved   23479  E 996759084 -> 992314275
+[    61s 6.8GB]   cut   6 step +1 moved   32700  E 992314275 -> 990188367
+[    63s 6.8GB]   cut   7 step +1 moved  216432  E 990188367 -> 989420257
+[    65s 6.8GB]   cut   8 step +1 moved      91  E 989420257 -> 989241679
+[    71s 6.8GB]  level 24: 369635 nodes, 2412139 relations
+[    76s 6.8GB]   cut   1 step +1 moved  338103  E 1030848739 -> 1001166942
+[    81s 6.8GB]   cut   2 step +1 moved   28515  E 1001166942 -> 979705781
+[    86s 6.8GB]   cut   3 step +1 moved      71  E 979705781 -> 979428060
+[    91s 6.8GB]   cut   4 step +1 moved  366740  E 979428060 -> 979404510
+[   177s 6.8GB]   cut   1 step +1 moved  205505  E 979404510 -> 941883688
+[   241s 6.8GB]   cut   2 step +1 moved 2472084  E 941883688 -> 918323267
+[   319s 6.8GB]   cut   3 step +1 moved    7156  E 918323267 -> 916703732
+[   404s 6.8GB]   cut   4 step +1 moved 2527937  E 916703732 -> 916282057
+[   493s 6.8GB]   cut   5 step +1 moved      45  E 916282057 -> 916198795
+[   569s 6.8GB]   cut   6 step +1 moved 2527999  E 916198795 -> 916180557
+[  1364s 6.8GB] solved, optimal True energy 852819067 hand -1
+[  1365s 6.8GB] pitch 14.93302297592163

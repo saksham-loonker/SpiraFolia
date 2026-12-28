@@ -1,0 +1,6 @@
+0 patches 2728063 cont 10819540 bridges 61579 stack 8331531 load 2 total 47 s
+1 patches 2670816 cont 10639938 bridges 58001 stack 8125379 load 3 total 51 s
+5 patches 2454660 cont 9861322 bridges 46614 stack 7315448 load 3 total 46 s
+3 patches 2648508 cont 10559314 bridges 59332 stack 8072748 load 3 total 50 s
+xargs: /tmp/claude-0/s/754604028403/scratchpad/venv/bin/python: terminated by signal 9
+7 patches 2485870 cont 9962858 bridges 50592 stack 7500857 load 3 total 52 s

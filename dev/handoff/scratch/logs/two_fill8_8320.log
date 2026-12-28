@@ -1,0 +1,10 @@
+[  396.7s] slab 1/1: 6993236 patches 2.9 GB
+[  504.8s] slab 1/1: relations 4.3 GB
+[  582.7s] slab 1/1: 127763 fibres, 188805 pieces of those around the scroll 7.5 GB
+[  594.1s] 1 slabs, 888663 groups of patches, 4098747 relations 7.5 GB
+[  595.4s] groups up to 384 voxels: 735566 nodes, 3287448 relations 7.5 GB
+[  689.0s] groups up to 192 voxels: 740050 nodes, 3309597 relations 7.5 GB
+[  833.2s] solved, certified optimal: True 7.5 GB
+{"mode": "fill8", "z": 8320, "on": {"exact": 0.9151, "within": 0.9988, "covered": 0.802, "right_of_all": 0.7338, "per": {"202307025753": 1.0, "202310071619": 0.95, "202310124424": 0.73, "202310313852": 0.98, "202311065351": 0.94, "202312101321": 1.0, "202312210251": 0.87, "202606023_-7": 0.96, "2026060253_0": 0.92, "20260602_v14": 1.0, "202606033_-1": 0.99, "202606033_-2": 1.0, "202606033_-3": 1.0, "202606033_-4": 1.0, "202606033_-6": 0.96, "202606033_-5": 1.0, "20260603copy": 1.0, "20260603tboi": 0.62, "202606041_v8": 1.0, "20260623ordi": 0.98}}, "off": {"exact": 0.6852, "within": 0.9385, "covered": 0.411, "right_of_all": 0.2818, "per": null}}
+/usr/local/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 4 leaked semaphore objects to clean up at shutdown: {'/mp-lpb04tjm', '/mp-k2r7eir7', '/mp-ng1x4x8p', '/mp-pcfutm33'}
+  warnings.warn(

@@ -1,0 +1,12 @@
+PHerc0814_0 traced samples 584900 kept 0.79 sheets 57 stacked pairs 324 oracle                       cov 1.000  ECSA 1.000  mergedComps   0  mergedArea 0.000  prec 1.000 rec 1.000 F1 1.000  E[area] 353089 12s
+PHerc0139_0 traced samples 739705 kept 0.38 sheets 110 stacked pairs 568 oracle                       cov 1.000  ECSA 1.000  mergedComps   0  mergedArea 0.000  prec 1.000 rec 1.000 F1 1.000  E[area] 154633 10s
+PHerc0139_1 traced samples 695196 kept 0.52 sheets 78 stacked pairs 418 oracle                       cov 1.000  ECSA 1.000  mergedComps   0  mergedArea 0.000  prec 1.000 rec 1.000 F1 1.000  E[area] 267469 10s
+PHerc0139_2 traced samples 685626 kept 0.45 sheets 83 stacked pairs 536 oracle                       cov 1.000  ECSA 1.000  mergedComps   0  mergedArea 0.000  prec 1.000 rec 1.000 F1 1.000  E[area] 134649 12s
+PHerc0814_1 traced samples 506659 kept 0.87 sheets 36 stacked pairs 115 oracle                       cov 1.000  ECSA 1.000  mergedComps   0  mergedArea 0.000  prec 1.000 rec 1.000 F1 1.000  E[area] 480401 12s
+PHerc0814_2 traced samples 486552 kept 0.84 sheets 31 stacked pairs 115 oracle                       cov 1.000  ECSA 1.000  mergedComps   0  mergedArea 0.000  prec 1.000 rec 1.000 F1 1.000  E[area] 491591 12s
+PHerc0500P2_0 traced samples 519408 kept 0.31 sheets 78 stacked pairs 156 oracle                       cov 1.000  ECSA 1.000  mergedComps   0  mergedArea 0.000  prec 1.000 rec 1.000 F1 1.000  E[area] 197084 10s
+PHerc0500P2_1 traced samples 431794 kept 0.27 sheets 70 stacked pairs 206 oracle                       cov 1.000  ECSA 1.000  mergedComps   0  mergedArea 0.000  prec 1.000 rec 1.000 F1 1.000  E[area] 138516 10s
+PHerc0500P2_2 traced samples 349594 kept 0.19 sheets 35 stacked pairs 133 oracle                       cov 1.000  ECSA 1.000  mergedComps   0  mergedArea 0.000  prec 1.000 rec 1.000 F1 1.000  E[area] 73296 9s
+PHerc1447_1 traced samples 110702 kept 0.41 sheets 9 stacked pairs 7 oracle                       cov 1.000  ECSA 1.000  mergedComps   0  mergedArea 0.000  prec 1.000 rec 1.000 F1 1.000  E[area] 146350 9s
+PHerc1447_2 traced samples 104048 kept 0.24 sheets 13 stacked pairs 11 oracle                       cov 1.000  ECSA 1.000  mergedComps   0  mergedArea 0.000  prec 1.000 rec 1.000 F1 1.000  E[area] 75788 10s
+PHerc1447_3 traced samples 98073 kept 0.88 sheets 3 stacked pairs 3 oracle                       cov 1.000  ECSA 1.000  mergedComps   0  mergedArea 0.000  prec 1.000 rec 1.000 F1 1.000  E[area] 489891 10s

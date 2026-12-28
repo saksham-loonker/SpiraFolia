@@ -1,0 +1,18 @@
+Mon Dec 28 04:51:32 UTC 2026
+== extract
+[  319.7s] slab 1/3: 6958585 patches
+[  651.9s] slab 2/3: 6903000 patches
+[  958.9s] slab 3/3: 6649942 patches
+peak main 3.1 GB
+Mon Dec 28 05:07:31 UTC 2026
+== 13824
+[   60.1s] 3 slabs, 1770285 nodes
+[  509.0s] labels identical to the written ones
+[  510.3s] residual graph ready
+[  528.5s] 337 pieces hold 558201 of 1770285 nodes
+[  894.2s] piece margins done: median 60169.02, zero for 11 pieces
+[  894.6s] 1085 parts of pieces (one sheet each, at least 150 ridge points) of 4417
+[ 2060.2s] part margins done: median 39.68
+[ 2060.6s] written
+peak 3.1 GB
+Mon Dec 28 05:41:53 UTC 2026

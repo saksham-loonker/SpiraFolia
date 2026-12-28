@@ -1,0 +1,16 @@
+PHerc0139_0 c6b02 nodes 301722 gap edges 7704 optimal True sheets 76 bridged 0.040 {'surfels': 7.6, 'graph': 14.7, 'solve': 50.4, 'field': 7.7, 'mesh': 5.9} total 86.3
+   points                       cov 0.999  ECSA 0.912  mergedComps   4  mergedArea 0.128  prec 0.984 rec 0.987 F1 0.986  E[area] 140993
+   mesh                         cov 0.981  ECSA 0.903  mergedComps   4  mergedArea 0.130  prec 0.985 rec 0.978 F1 0.982  E[area] 139674
+PHerc0139_0 c8b02 nodes 170401 gap edges 3492 optimal True sheets 77 bridged 0.039 {'surfels': 8.3, 'graph': 3.5, 'solve': 20.6, 'field': 9.6, 'mesh': 5.9} total 47.9
+   points                       cov 0.999  ECSA 0.913  mergedComps   3  mergedArea 0.124  prec 0.984 rec 0.989 F1 0.986  E[area] 141251
+   mesh                         cov 0.980  ECSA 0.905  mergedComps   3  mergedArea 0.125  prec 0.985 rec 0.979 F1 0.982  E[area] 139903
+PHerc0139_0 c8b01 nodes 170401 gap edges 3492 optimal True sheets 76 bridged 0.040 {'surfels': 10.3, 'graph': 4.3, 'solve': 22.7, 'field': 9.0, 'mesh': 10.5} total 56.8
+   points                       cov 0.999  ECSA 0.913  mergedComps   3  mergedArea 0.124  prec 0.984 rec 0.989 F1 0.986  E[area] 141251
+   mesh                         cov 0.980  ECSA 0.905  mergedComps   3  mergedArea 0.125  prec 0.985 rec 0.979 F1 0.982  E[area] 139898
+PHerc0814_0 c6b02 nodes 369325 gap edges 8804 optimal True sheets 76 bridged 0.029 {'surfels': 10.8, 'graph': 7.5, 'solve': 64.5, 'field': 9.4, 'mesh': 7.8} total 100.0
+   points                       cov 1.000  ECSA 0.837  mergedComps   2  mergedArea 0.112  prec 0.975 rec 0.916 F1 0.944  E[area] 295656
+   mesh                         cov 0.990  ECSA 0.827  mergedComps   2  mergedArea 0.113  prec 0.976 rec 0.905 F1 0.939  E[area] 292165
+PHerc0814_0 c8b02 nodes 208060 gap edges 3950 optimal True sheets 83 bridged 0.027 {'surfels': 12.0, 'graph': 4.8, 'solve': 32.6, 'field': 8.6, 'mesh': 9.0} total 67.0
+   points                       cov 1.000  ECSA 0.838  mergedComps   2  mergedArea 0.112  prec 0.975 rec 0.917 F1 0.945  E[area] 295940
+   mesh                         cov 0.991  ECSA 0.829  mergedComps   2  mergedArea 0.112  prec 0.976 rec 0.907 F1 0.940  E[area] 292697
+Terminated

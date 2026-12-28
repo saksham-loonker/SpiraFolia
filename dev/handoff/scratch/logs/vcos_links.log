@@ -1,0 +1,144 @@
+[  1%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_ng_fixed32.dir/src/ng/ng_fixed.c.o
+[  1%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_ng_fixed256.dir/src/ng/ng_fixed.c.o
+[  1%] Built target vc_ng_fixed32
+[  2%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_ng_fixed64.dir/src/ng/ng_fixed.c.o
+[  2%] Built target vc_ng_fixed256
+[  2%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_ng_fixed128.dir/src/ng/ng_fixed.c.o
+[  2%] Built target vc_ng_fixed64
+[  4%] Built target vc_reader_sftp
+[  4%] Building CXX object src/CMakeFiles/vc_track_crossings.dir/TrackCrossings.cpp.o
+[  4%] Built target vc_ng_fixed128
+[  4%] Building CXX object src/reader/CMakeFiles/vc_reader_thinning.dir/src/cpp/thinning/trace.cpp.o
+[  5%] Building CXX object src/reader/CMakeFiles/vc_reader_thinning.dir/src/cpp/thinning/history.cpp.o
+[  6%] Linking CXX static library libvc_track_crossings.a
+[  6%] Built target vc_track_crossings
+[  6%] Building CXX object src/reader/CMakeFiles/vc_reader_thinning.dir/src/cpp/thinning/distance.cpp.o
+[  8%] Building C object src/reader/third_party/volcomp/CMakeFiles/vc_reader_volcomp.dir/volcomp_lib.c.o
+[  8%] Building CXX object src/reader/CMakeFiles/vc_reader_thinning.dir/src/cpp/thinning/skeleton.cpp.o
+[  9%] Building CXX object src/reader/CMakeFiles/vc_reader_thinning.dir/src/cpp/distance/manhattan.cpp.o
+[  9%] Building CXX object src/reader/CMakeFiles/vc_reader_thinning.dir/src/cpp/components/label.cpp.o
+[  9%] Linking C static library libvc_reader_volcomp.a
+[  9%] Built target vc_reader_volcomp
+[  9%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/indexed_encode.c.o
+[  9%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/indexed_decode.c.o
+[ 10%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/ng/ng_native_common.c.o
+[ 10%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/ng/ng_native_encode.c.o
+[ 11%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/ng/ng_native_decode.c.o
+[ 12%] Linking CXX static library libvc_reader_thinning.a
+[ 12%] Built target vc_reader_thinning
+[ 18%] Built target vc_reader_catalog
+[ 18%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/ng/ng_presets.c.o
+[ 19%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/ng/ng_frame_encode.c.o
+[ 20%] Built target vc_geometry
+[ 20%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/ng/ng_frame_decode.c.o
+[ 63%] Built target vc_objects
+[ 63%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/ng/ng_thresholds.c.o
+[ 64%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/ng/ng_screen.c.o
+[ 65%] Building CXX object src/CMakeFiles/vc_resident_geometry.dir/spatial/SurfaceIndex.cpp.o
+[ 65%] Building CXX object src/CMakeFiles/vc_resident_geometry.dir/spatial/VertexIndex.cpp.o
+[ 65%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/ng/ng_predict.c.o
+[ 66%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/ng/ng_fit.c.o
+[ 67%] Linking CXX static library libvc_resident_geometry.a
+[ 67%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/ng/ng_fast.c.o
+[ 67%] Built target vc_resident_geometry
+[ 70%] Built target vc_object_formats
+[ 71%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/ng/ng_search.c.o
+[ 71%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/ng/ng_medium.c.o
+[ 71%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/ng/ng_stream.c.o
+[ 72%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/ng/ng_select.c.o
+[ 72%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/ng/ng_split.c.o
+[ 73%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/ng/ng_slow.c.o
+[ 73%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/ng/selector.c.o
+[ 74%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/ng/header.c.o
+[ 74%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/delta_filter.c.o
+[ 74%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/rans.c.o
+[ 75%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/legacy.c.o
+[ 75%] Building C object _deps/vc_delta3d-build/CMakeFiles/vc_delta3d.dir/src/api.c.o
+[ 77%] Linking C static library libvc_delta3d.a
+[ 77%] Built target vc_delta3d
+[ 78%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/cache.cpp.o
+[ 78%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/decoder_context.cpp.o
+[ 78%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/projection/mask.cpp.o
+[ 79%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/projection/transfer.cpp.o
+[ 79%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/sampling/resident.cpp.o
+[ 80%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/display/display.cpp.o
+[ 80%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/display/slab.cpp.o
+[ 81%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/native_reader.cpp.o
+[ 81%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/pathfinding/pathfinding.cpp.o
+[ 81%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/composite/reduce.cpp.o
+[ 82%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/computed.cpp.o
+[ 82%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/grid/grid.cpp.o
+[ 83%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/grid/view.cpp.o
+[ 83%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/sources/aligned_reader.cpp.o
+[ 85%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/sources/caches.cpp.o
+[ 85%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/sources/image_file.cpp.o
+In file included from /usr/include/c++/13/vector:66,
+                 from /usr/include/c++/13/functional:64,
+                 from /tmp/claude-0/s/754604028403/scratchpad/others/villa_src/villa/vc_reader/cmake/../include/vc_reader/source_reader.hpp:6,
+                 from /tmp/claude-0/s/754604028403/scratchpad/others/villa_src/villa/vc_reader/src/cpp/sources/image_file.cpp:2:
+In member function 'constexpr std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = long int; _Alloc = std::allocator<long int>]',
+    inlined from 'int64_t vcr::sources::{anonymous}::product(const std::vector<long int>&, std::size_t, std::size_t)' at /tmp/claude-0/s/754604028403/scratchpad/others/villa_src/villa/vc_reader/src/cpp/sources/image_file.cpp:39:87,
+    inlined from 'vcr::sources::Block vcr::sources::ImageFile::region(int64_t, const std::vector<vcr::sources::PageSlice>&, vcr::sources::DecodedCache&, std::size_t)' at /tmp/claude-0/s/754604028403/scratchpad/others/villa_src/villa/vc_reader/src/cpp/sources/image_file.cpp:930:55:
+/usr/include/c++/13/bits/stl_vector.h:1148:46: warning: iteration 2305843009213693951 invokes undefined behavior [-Waggressive-loop-optimizations]
+ 1148 |         return *(this->_M_impl._M_start + __n);
+      |                                              ^
+In function 'int64_t vcr::sources::{anonymous}::product(const std::vector<long int>&, std::size_t, std::size_t)',
+    inlined from 'vcr::sources::Block vcr::sources::ImageFile::region(int64_t, const std::vector<vcr::sources::PageSlice>&, vcr::sources::DecodedCache&, std::size_t)' at /tmp/claude-0/s/754604028403/scratchpad/others/villa_src/villa/vc_reader/src/cpp/sources/image_file.cpp:930:55:
+/tmp/claude-0/s/754604028403/scratchpad/others/villa_src/villa/vc_reader/src/cpp/sources/image_file.cpp:39:35: note: within this loop
+   39 |     for (std::size_t i = begin; i < std::min(end, values.size()); ++i) out *= values[i];
+      |                                 ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In member function 'constexpr std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = long int; _Alloc = std::allocator<long int>]',
+    inlined from 'int64_t vcr::sources::{anonymous}::product(const std::vector<long int>&, std::size_t, std::size_t)' at /tmp/claude-0/s/754604028403/scratchpad/others/villa_src/villa/vc_reader/src/cpp/sources/image_file.cpp:39:87,
+    inlined from 'std::vector<vcr::sources::{anonymous}::TiffSeries> vcr::sources::{anonymous}::shapedSeries(const std::vector<TiffPage>&)' at /tmp/claude-0/s/754604028403/scratchpad/others/villa_src/villa/vc_reader/src/cpp/sources/image_file.cpp:597:53:
+/usr/include/c++/13/bits/stl_vector.h:1148:46: warning: iteration 2305843009213693951 invokes undefined behavior [-Waggressive-loop-optimizations]
+ 1148 |         return *(this->_M_impl._M_start + __n);
+      |                                              ^
+In function 'int64_t vcr::sources::{anonymous}::product(const std::vector<long int>&, std::size_t, std::size_t)',
+    inlined from 'std::vector<vcr::sources::{anonymous}::TiffSeries> vcr::sources::{anonymous}::shapedSeries(const std::vector<TiffPage>&)' at /tmp/claude-0/s/754604028403/scratchpad/others/villa_src/villa/vc_reader/src/cpp/sources/image_file.cpp:597:53:
+/tmp/claude-0/s/754604028403/scratchpad/others/villa_src/villa/vc_reader/src/cpp/sources/image_file.cpp:39:35: note: within this loop
+   39 |     for (std::size_t i = begin; i < std::min(end, values.size()); ++i) out *= values[i];
+      |                                 ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In member function 'constexpr std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = long int; _Alloc = std::allocator<long int>]',
+    inlined from 'int64_t vcr::sources::{anonymous}::product(const std::vector<long int>&, std::size_t, std::size_t)' at /tmp/claude-0/s/754604028403/scratchpad/others/villa_src/villa/vc_reader/src/cpp/sources/image_file.cpp:39:87,
+    inlined from 'std::vector<vcr::sources::{anonymous}::TiffSeries> vcr::sources::{anonymous}::shapedSeries(const std::vector<TiffPage>&)' at /tmp/claude-0/s/754604028403/scratchpad/others/villa_src/villa/vc_reader/src/cpp/sources/image_file.cpp:596:45:
+/usr/include/c++/13/bits/stl_vector.h:1148:46: warning: iteration 2305843009213693951 invokes undefined behavior [-Waggressive-loop-optimizations]
+ 1148 |         return *(this->_M_impl._M_start + __n);
+      |                                              ^
+In function 'int64_t vcr::sources::{anonymous}::product(const std::vector<long int>&, std::size_t, std::size_t)',
+    inlined from 'std::vector<vcr::sources::{anonymous}::TiffSeries> vcr::sources::{anonymous}::shapedSeries(const std::vector<TiffPage>&)' at /tmp/claude-0/s/754604028403/scratchpad/others/villa_src/villa/vc_reader/src/cpp/sources/image_file.cpp:596:45:
+/tmp/claude-0/s/754604028403/scratchpad/others/villa_src/villa/vc_reader/src/cpp/sources/image_file.cpp:39:35: note: within this loop
+   39 |     for (std::size_t i = begin; i < std::min(end, values.size()); ++i) out *= values[i];
+      |                                 ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 85%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/sources/image_write.cpp.o
+[ 86%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/sources/image_encode.cpp.o
+[ 86%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/sources/resolution.cpp.o
+[ 87%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/sources/source_reader.cpp.o
+[ 87%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/sources/surface_reader.cpp.o
+[ 88%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/tifxyz/tifxyz.cpp.o
+[ 88%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/zarr/meta.cpp.o
+[ 89%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/zarr/access.cpp.o
+[ 89%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/zarr/layers.cpp.o
+[ 89%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/zarr/open.cpp.o
+[ 90%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/zarr/pyramid.cpp.o
+[ 90%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/zarr/source_documents.cpp.o
+[ 91%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/zarr/store.cpp.o
+[ 91%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/zarr/store_metadata.cpp.o
+[ 93%] Building CXX object src/reader/CMakeFiles/vc_reader_native.dir/src/cpp/zarr/writer.cpp.o
+[ 93%] Linking CXX shared library libvc_reader_native.so
+[ 93%] Built target vc_reader_native
+[ 94%] Building CXX object src/CMakeFiles/vc_object_links_objects.dir/linking/LinkCandidates.cpp.o
+[ 94%] Building CXX object src/CMakeFiles/vc_object_links_objects.dir/CtSheetNormal.cpp.o
+[ 94%] Building CXX object src/CMakeFiles/vc_object_links_objects.dir/linking/SurfaceOverlap.cpp.o
+[ 95%] Building CXX object src/CMakeFiles/vc_object_links_objects.dir/linking/FiberSurface.cpp.o
+[ 95%] Building CXX object src/CMakeFiles/vc_object_links_objects.dir/linking/TrackTrack.cpp.o
+[ 95%] Building CXX object src/CMakeFiles/vc_object_links_objects.dir/linking/StoredGeometry.cpp.o
+[ 96%] Building CXX object src/CMakeFiles/vc_object_links_objects.dir/linking/LineSurface.cpp.o
+[ 96%] Building CXX object src/CMakeFiles/vc_object_links_objects.dir/linking/TrackSurface.cpp.o
+[ 97%] Building CXX object src/CMakeFiles/vc_object_links_objects.dir/linking/PointCollectionSurface.cpp.o
+[ 97%] Building CXX object src/CMakeFiles/vc_object_links_objects.dir/linking/LinkObjects.cpp.o
+[ 97%] Built target vc_object_links_objects
+[ 98%] Linking CXX static library libvc_object_links.a
+[ 98%] Built target vc_object_links
+[ 98%] Building CXX object CMakeFiles/vc_object_links_cli.dir/apps/vc_object_links.cpp.o
+[100%] Linking CXX executable bin/vc_object_links
+[100%] Built target vc_object_links_cli

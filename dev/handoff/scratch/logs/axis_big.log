@@ -1,0 +1,10 @@
+[   13.9s] tile 1/4: 73754 patches
+[   26.3s] tile 2/4: 56029 patches
+[   37.4s] tile 3/4: 43622 patches
+[   48.0s] tile 4/4: 59430 patches
+[   79.7s] direction of winding: -1 (energy 2146476 for +1, 1060857 for -1)
+[  119.8s] graph: 232835 patches, 917361 continuity (3244 across gaps), 667388 stacking relations
+[  119.9s] solved: energy 961656, certified optimal True, layer indices -10..25
+[  170.1s] field (129, 513, 513), 4091835 level-set quads
+[  184.4s] 51 sheets, 10529860 vox^2, 0.7% bridged
+51 sheets written to /tmp/claude-0/s/754604028403/scratchpad/axis/big1 in 231 s

@@ -1,0 +1,14 @@
+  0.3  level 48: 40601 nodes, 254747 relations
+  6.8   cut   1 step +1 moved    4874  E 11840160 -> 11134948
+  6.9   cut   2 step +1 moved   29687  E 11134948 -> 10846286
+  7.0   cut   3 step +1 moved   40413  E 10846286 -> 10827976
+  7.1   cut   4 step +1 moved      42  E 10827976 -> 10827522
+  7.7  level 24: 39797 nodes, 261710 relations
+  7.9   cut   1 step +1 moved     478  E 11373629 -> 11031212
+  8.1   cut   2 step +1 moved   39455  E 11031212 -> 10789478
+  8.3   cut   3 step +1 moved   39785  E 10789478 -> 10788931
+ 14.7   cut   1 step +1 moved   72042  E 10788931 -> 10185372
+ 20.0   cut   2 step +1 moved  353318  E 10185372 -> 9959853
+ 26.2   cut   3 step +1 moved    6117  E 9959853 -> 9912749
+ 32.3   cut   4 step +1 moved  369299  E 9912749 -> 9912445
+ 44.3 done optimal True E 9912445 range -20 35

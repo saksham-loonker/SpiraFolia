@@ -1,0 +1,8 @@
+all a=1.0 b=0.02 settle=8000 exact 0.964 within1 1.000 inner 0.951 outer 0.978 between 23 by_slab {9: 0.964} per_sheet 0.975 largest_sheet_share 0.294 largest_sheet_right 0.986
+all a=1.0 b=0.1 settle=8000 exact 0.962 within1 1.000 inner 0.946 outer 0.978 between 23 by_slab {9: 0.962} per_sheet 0.974 largest_sheet_share 0.269 largest_sheet_right 0.987
+all a=1.0 b=0.2 settle=8000 exact 0.960 within1 1.000 inner 0.943 outer 0.977 between 23 by_slab {9: 0.96} per_sheet 0.973 largest_sheet_share 0.269 largest_sheet_right 0.987
+all a=1.0 b=0.4 settle=8000 exact 0.896 within1 1.000 inner 0.936 outer 0.855 between 23 by_slab {9: 0.896} per_sheet 0.961 largest_sheet_share 0.269 largest_sheet_right 0.987
+all a=1.0 b=0.05 settle=2000 exact 0.965 within1 1.000 inner 0.951 outer 0.979 between 23 by_slab {9: 0.965} per_sheet 0.975 largest_sheet_share 0.294 largest_sheet_right 0.986
+all a=1.0 b=0.05 settle=30000 exact 0.965 within1 1.000 inner 0.950 outer 0.979 between 23 by_slab {9: 0.965} per_sheet 0.975 largest_sheet_share 0.294 largest_sheet_right 0.986
+all a=0.5 b=0.05 settle=8000 exact 0.965 within1 1.000 inner 0.950 outer 0.979 between 23 by_slab {9: 0.965} per_sheet 0.975 largest_sheet_share 0.294 largest_sheet_right 0.986
+all a=2.0 b=0.05 settle=8000 exact 0.964 within1 1.000 inner 0.949 outer 0.980 between 23 by_slab {9: 0.964} per_sheet 0.975 largest_sheet_share 0.293 largest_sheet_right 0.986

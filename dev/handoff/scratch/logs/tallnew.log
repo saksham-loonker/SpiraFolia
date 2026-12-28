@@ -1,0 +1,18 @@
+[   70.0s] slab 10/19: relations 6.7 GB
+[  137.4s] slab 11/19: relations 7.0 GB
+[  212.1s] slab 12/19: relations 7.2 GB
+[  286.6s] slab 13/19: relations 7.4 GB
+[  359.5s] slab 14/19: relations 7.4 GB
+[  433.1s] slab 15/19: relations 7.4 GB
+[  510.8s] slab 16/19: relations 7.4 GB
+[  582.1s] slab 17/19: relations 7.4 GB
+[  655.5s] slab 18/19: relations 7.7 GB
+[  713.4s] slab 19/19: relations 7.7 GB
+[  802.5s] 19 slabs, 2384931 groups of patches, 14901213 relations 7.7 GB
+[  806.5s] groups up to 384 voxels: 1642094 nodes, 9301176 relations 7.7 GB
+[ 1003.6s] groups up to 192 voxels: 1676745 nodes, 9553551 relations 7.7 GB
+[ 1399.3s] solved, certified optimal: True 7.7 GB
+
+real	23m32.421s
+user	22m39.271s
+sys	2m4.371s

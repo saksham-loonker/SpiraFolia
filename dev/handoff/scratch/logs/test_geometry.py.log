@@ -1,0 +1,15 @@
+        a, w, r = spiral(hole=12); m = run(a); i, d = wraps(m, r); n = a.shape[0] / 2
+        s = (np.abs(m.V[:, 0] - n) < 9) & (np.abs(m.V[:, 2] - n) < 9) & (i == int(np.median(w)))
+>       assert s.sum() > 50 and np.percentile(d[s], 95) < 1.5 and not m.sup[s].any()
+E       assert (np.int64(78) > 50 and np.float64(0.48325767517089824) < 1.5 and not np.True_)
+E        +  where np.int64(78) = <built-in method sum of numpy.ndarray object at 0x7f88aa582d90>()
+E        +    where <built-in method sum of numpy.ndarray object at 0x7f88aa582d90> = array([False, False, False, ..., False, False, False], shape=(49499,)).sum
+E        +  and   np.float64(0.48325767517089824) = <function percentile at 0x7f88d455a430>(array([0.36779022, 0.4238205 , 0.46121979, 0.47989655, 0.47989655,\n       0.46121979, 0.4238205 , 0.36779022, 0.402008...8497925,\n       0.34778595, 0.29198456, 0.37213898, 0.44652557, 0.50230408,\n       0.50230408, 0.44652557, 0.37213898]), 95)
+E        +    where <function percentile at 0x7f88d455a430> = np.percentile
+E        +  and   np.True_ = <built-in method any of numpy.ndarray object at 0x7f88aa582df0>()
+E        +    where <built-in method any of numpy.ndarray object at 0x7f88aa582df0> = array([False, False, False, False, False, False, False, False, False,\n       False, False, False, False, False, False,...       False, False, False, False, False, False, False, False, False,\n        True, False, False, False, False,  True]).any
+
+tests/test_geometry.py:42: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_geometry.py::test_hole_is_filled_at_the_right_depth - asser...
+1 failed, 6 passed in 63.46s (0:01:03)

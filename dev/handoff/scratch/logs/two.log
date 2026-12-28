@@ -1,0 +1,13 @@
+PHerc0814_0 one pass cut 1483 violated 250  cov 1.000  ECSA 0.837  mergedComps   2  mergedArea 0.112  prec 0.975 rec 0.916 F1 0.945  E[area] 295676 0s
+PHerc0814_0 S0=2000 cut 1328 violated 591  cov 1.000  ECSA 0.838  mergedComps   2  mergedArea 0.112  prec 0.975 rec 0.917 F1 0.945  E[area] 295907 34s
+PHerc0814_0 S0=8000 cut 1290 violated 799  cov 1.000  ECSA 0.838  mergedComps   2  mergedArea 0.112  prec 0.975 rec 0.917 F1 0.945  E[area] 296043 36s
+PHerc0139_2 one pass cut 1300 violated 59  cov 1.000  ECSA 0.773  mergedComps   7  mergedArea 0.219  prec 0.984 rec 0.973 F1 0.979  E[area] 104094 0s
+PHerc0139_2 S0=2000 cut 1268 violated 125  cov 1.000  ECSA 0.773  mergedComps   7  mergedArea 0.219  prec 0.984 rec 0.973 F1 0.979  E[area] 104094 13s
+PHerc0139_2 S0=8000 cut 1246 violated 222  cov 1.000  ECSA 0.873  mergedComps   6  mergedArea 0.166  prec 0.986 rec 0.974 F1 0.980  E[area] 117516 12s
+PHerc1447_1 one pass cut 1768 violated 1201  cov 1.000  ECSA 0.995  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.995 F1 0.998  E[area] 145636 0s
+PHerc1447_1 S0=2000 cut 1599 violated 1556  cov 1.000  ECSA 0.995  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.995 F1 0.998  E[area] 145636 17s
+PHerc1447_1 S0=8000 cut 1532 violated 1780  cov 1.000  ECSA 0.995  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.995 F1 0.998  E[area] 145636 17s
+PHerc0500P2_1 one pass cut 2193 violated 361  cov 1.000  ECSA 0.409  mergedComps   3  mergedArea 0.411  prec 0.954 rec 0.990 F1 0.972  E[area] 56589 0s
+PHerc0500P2_1 S0=2000 cut 2032 violated 821  cov 1.000  ECSA 0.409  mergedComps   3  mergedArea 0.411  prec 0.954 rec 0.990 F1 0.972  E[area] 56585 15s
+PHerc0500P2_1 S0=8000 cut 1927 violated 1269  cov 1.000  ECSA 0.388  mergedComps   3  mergedArea 0.411  prec 0.953 rec 0.969 F1 0.961  E[area] 53743 19s
+PHerc0139_0 one pass cut 2439 violated 356  cov 0.999  ECSA 0.914  mergedComps   3  mergedArea 0.124  prec 0.984 rec 0.989 F1 0.987  E[area] 141328 0s

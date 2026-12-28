@@ -1,0 +1,161 @@
+[   51.3s] slab 4/19: relations 7.0 GB
+[  103.7s] slab 5/19: relations 7.0 GB
+[  150.8s] slab 6/19: relations 7.0 GB
+[  199.1s] slab 7/19: relations 7.0 GB
+[  246.9s] slab 8/19: relations 7.0 GB
+[  297.7s] slab 9/19: relations 7.0 GB
+[  347.3s] slab 10/19: relations 7.0 GB
+[  399.3s] slab 11/19: relations 7.0 GB
+[  451.9s] slab 12/19: relations 7.2 GB
+[  507.0s] slab 13/19: relations 7.4 GB
+[  560.6s] slab 14/19: relations 7.4 GB
+[  613.4s] slab 15/19: relations 7.4 GB
+[  667.6s] slab 16/19: relations 7.4 GB
+[  722.5s] slab 17/19: relations 7.4 GB
+[  780.6s] slab 18/19: relations 7.7 GB
+[  829.3s] slab 19/19: relations 7.7 GB
+[  944.7s] slab 1/19: 39311644 quads, 4398972 vertices kept 7.7 GB
+[ 1058.3s] slab 2/19: 38219506 quads, 4349757 vertices kept 7.7 GB
+[ 1184.7s] slab 3/19: 37991208 quads, 4319583 vertices kept 7.7 GB
+[ 1305.7s] slab 4/19: 35061756 quads, 3994525 vertices kept 7.7 GB
+[ 1417.8s] slab 5/19: 34705169 quads, 3948966 vertices kept 7.7 GB
+[ 1534.9s] slab 6/19: 33453727 quads, 3815700 vertices kept 7.7 GB
+[ 1656.4s] slab 7/19: 33687827 quads, 3837058 vertices kept 7.7 GB
+[ 1780.9s] slab 8/19: 32367150 quads, 3689977 vertices kept 7.7 GB
+[ 1887.9s] slab 9/19: 31139389 quads, 3548399 vertices kept 7.7 GB
+[ 1992.1s] slab 10/19: 29751388 quads, 3392679 vertices kept 7.7 GB
+[ 2090.0s] slab 11/19: 29602522 quads, 3372494 vertices kept 7.7 GB
+[ 2194.6s] slab 12/19: 31355740 quads, 3570361 vertices kept 7.7 GB
+[ 2294.3s] slab 13/19: 34261015 quads, 3897861 vertices kept 7.7 GB
+[ 2396.9s] slab 14/19: 36380169 quads, 4137794 vertices kept 7.7 GB
+[ 2505.1s] slab 15/19: 38005742 quads, 4324455 vertices kept 7.7 GB
+[ 2612.4s] slab 16/19: 36633836 quads, 4175952 vertices kept 7.7 GB
+[ 2723.8s] slab 17/19: 36639183 quads, 4176274 vertices kept 7.7 GB
+[ 2827.1s] slab 18/19: 36290383 quads, 4135281 vertices kept 7.7 GB
+[ 2921.3s] slab 19/19: 39803727 quads, 4525348 vertices kept 7.7 GB
+turn 0 2 pieces
+turn 1 3 pieces
+turn 2 3 pieces
+turn 3 1 pieces
+turn 4 2 pieces
+turn 5 1 pieces
+turn 6 1 pieces
+turn 7 1 pieces
+turn 8 1 pieces
+turn 9 2 pieces
+turn 10 1 pieces
+turn 11 1 pieces
+turn 12 5 pieces
+turn 13 2 pieces
+turn 14 7 pieces
+turn 15 2 pieces
+turn 16 2 pieces
+turn 17 1 pieces
+turn 18 1 pieces
+turn 19 1 pieces
+turn 20 1 pieces
+turn 21 1 pieces
+turn 22 1 pieces
+turn 23 1 pieces
+turn 24 2 pieces
+turn 25 2 pieces
+turn 26 2 pieces
+turn 27 3 pieces
+turn 28 1 pieces
+turn 29 1 pieces
+turn 30 2 pieces
+turn 31 2 pieces
+turn 32 1 pieces
+turn 33 1 pieces
+turn 34 2 pieces
+turn 35 2 pieces
+turn 36 13 pieces
+turn 37 4 pieces
+turn 38 3 pieces
+turn 39 1 pieces
+turn 40 2 pieces
+turn 41 1 pieces
+turn 42 1 pieces
+turn 43 1 pieces
+turn 44 1 pieces
+turn 45 1 pieces
+turn 46 2 pieces
+turn 47 2 pieces
+turn 48 1 pieces
+turn 49 1 pieces
+turn 50 1 pieces
+turn 51 2 pieces
+turn 52 2 pieces
+turn 53 4 pieces
+turn 54 4 pieces
+turn 55 1 pieces
+turn 56 5 pieces
+turn 57 4 pieces
+turn 58 2 pieces
+turn 59 5 pieces
+turn 60 9 pieces
+turn 61 13 pieces
+turn 62 3 pieces
+turn 63 1 pieces
+turn 64 2 pieces
+turn 65 3 pieces
+turn 66 4 pieces
+turn 67 7 pieces
+turn 68 2 pieces
+turn 69 3 pieces
+turn 70 3 pieces
+turn 71 6 pieces
+turn 72 6 pieces
+turn 73 9 pieces
+turn 74 5 pieces
+turn 75 11 pieces
+turn 76 10 pieces
+turn 77 10 pieces
+turn 78 12 pieces
+turn 79 10 pieces
+turn 80 8 pieces
+turn 81 11 pieces
+turn 82 11 pieces
+turn 83 15 pieces
+turn 84 8 pieces
+turn 85 9 pieces
+turn 86 9 pieces
+turn 87 8 pieces
+turn 88 9 pieces
+turn 89 9 pieces
+turn 90 10 pieces
+turn 91 8 pieces
+turn 92 7 pieces
+turn 93 7 pieces
+turn 94 5 pieces
+turn 95 4 pieces
+turn 96 4 pieces
+turn 97 2 pieces
+turn 98 3 pieces
+turn 99 3 pieces
+turn 100 3 pieces
+turn 101 2 pieces
+turn 102 1 pieces
+turn 103 1 pieces
+turn 104 1 pieces
+turn 105 2 pieces
+turn 106 1 pieces
+turn 107 1 pieces
+turn 108 3 pieces
+turn 109 2 pieces
+turn 110 3 pieces
+turn 111 3 pieces
+turn 112 2 pieces
+turn 113 2 pieces
+turn 114 1 pieces
+turn 115 2 pieces
+turn 116 2 pieces
+turn 117 4 pieces
+turn 118 5 pieces
+turn 119 1 pieces
+450 surfaces 4087.02313375473 s
+peak GB, main / largest worker: 7.70072 7.70072
+
+real	68m7.480s
+user	120m34.034s
+sys	8m4.435s

@@ -1,0 +1,101 @@
+Sun Dec 27 15:42:06 UTC 2026
+[  210.8s] 3 slabs, 1689234 nodes
+[  741.4s] labels identical to the written ones
+[  743.0s] residual graph ready
+[  762.7s] 370 pieces hold 541747 of 1689234 nodes
+[ 1400.0s] piece margins done: median 43416.11, zero for 5 pieces
+[ 1400.4s] 1253 parts of pieces (one sheet each, at least 150 ridge points) of 5604
+[ 3116.3s] part margins done: median 27.16
+[ 3116.8s] written
+peak 5.4 GB
+{
+ "points": 431861,
+ "all": {
+  "points": 431861,
+  "weight": 1.0,
+  "right": 0.9737651918137519
+ },
+ "largest": {
+  "points": 430048,
+  "weight": 0.9857277030461268,
+  "right": 0.9744646371852597
+ },
+ "smaller": {
+  "points": 1813,
+  "weight": 0.01427229695387323,
+  "right": 0.9254574329651971
+ },
+ "by_vertex_confidence": {
+  "points": 431861,
+  "auc": 0.48541693439914746,
+  "deciles": [
+   0.9273927392739274,
+   0.9993501972615456,
+   0.9945998244942961,
+   0.9960200952567365,
+   0.9785198941607639,
+   0.989128354323776,
+   0.9987374140962122,
+   0.9675280323296716,
+   0.9973642331410384,
+   0.9559422903516682
+  ],
+  "edges": [
+   0.2872999906539917,
+   73822.375,
+   87736.84375,
+   89135.09375,
+   92278.09375,
+   94907.8828125,
+   113741.09375,
+   130055.3984375,
+   151994.421875,
+   156435.734375,
+   195102.21875
+  ]
+ },
+ "by_piece_confidence": {
+  "points": 431861,
+  "auc": 0.48221094792971786,
+  "deciles": [
+   0.9275449824900375,
+   0.9993501972615456,
+   0.9945971499966232,
+   0.9960229495370974,
+   0.9785198941607639,
+   0.9891557524151361,
+   0.9987374140962122,
+   0.9670778392173544,
+   0.9973642331410384,
+   0.955952617060022
+  ],
+  "edges": [
+   6653.8557,
+   73822.37435,
+   87736.84695,
+   89135.0828,
+   92278.09445,
+   94907.8308,
+   113741.17355,
+   130647.5485,
+   151994.4155,
+   156435.7293,
+   195112.4711
+  ]
+ }
+}
+Sun Dec 27 16:34:38 UTC 2026
+[   75.7s] 3 slabs, 2796626 nodes
+[ 1367.9s] labels identical to the written ones
+[ 1371.0s] residual graph ready
+[ 1391.2s] 352 pieces hold 771025 of 2796626 nodes
+/home/user/vesuviusmesh/foliation/confidence.py:147: RuntimeWarning: All-NaN slice encountered
+  say(f'piece margins done: median {np.nanmedian(pm):.2f}, zero for {int((pm == 0).sum())} pieces')
+[ 1391.2s] piece margins done: median nan, zero for 0 pieces
+[ 1392.0s] 1697 parts of pieces (one sheet each, at least 150 ridge points) of 13901
+/home/user/vesuviusmesh/foliation/confidence.py:162: RuntimeWarning: All-NaN slice encountered
+  say(f'part margins done: median {np.nanmedian(sm) if len(big) else float("nan"):.2f}')
+[ 1392.0s] part margins done: median nan
+[ 1392.5s] written
+peak 4.5 GB
+Sun Dec 27 16:57:51 UTC 2026

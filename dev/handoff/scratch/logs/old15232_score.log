@@ -1,0 +1,27 @@
+2569628 reference points, 1.9% contradict each other
+{"near_prediction": 0.47737415688185214, "points": 1217424, "exact": 0.25939278345095873, "within_one": 0.4919674657309204, "exact_by_slab": [0.256, 0.262, 0.261], "largest_sheet": 0.1767083612611547, "largest_sheet_right": 0.9987077520929303}
+share of the fit within 3 voxels of the prediction, by wrap {10: 0.49, 15: 0.65, 20: 0.97, 25: 0.97, 30: 0.97, 35: 0.96, 40: 0.93, 45: 0.84, 50: 0.85, 55: 0.78, 60: 0.85, 65: 0.66, 70: 0.49, 75: 0.43, 80: 0.46, 85: 0.51, 90: 0.55, 95: 0.52, 100: 0.46, 105: 0.38, 110: 0.39, 115: 0.4, 120: 0.3, 125: 0.25, 130: 0.11, 135: 0.05}
+{"solver": {"relative_windings": {"right": 0.9513677811550152, "steps": 329, "points_without_surface": 14}, "same_windings": {"right": 0.0, "steps": 0, "points_without_surface": 0}}, "fit": {"relative_windings": {"right": 0.8421052631578947, "steps": 342, "points_without_surface": 1}, "same_windings": {"right": 0.0, "steps": 0, "points_without_surface": 0}}}
+20230702185753                              3.04 winds  solver 1.000 1.000  fit 0.998 1.000
+20230929220926                              2.92 winds  solver 0.548 0.987  fit 0.917 0.998
+20231005123336                              4.01 winds  solver 0.913 0.999  fit 0.935 1.000
+20231007101619                              4.84 winds  solver 0.949 1.000  fit 0.927 0.999
+20231012184424                              4.03 winds  solver 0.999 1.000  fit 0.978 1.000
+20231016151002                              4.77 winds  solver 1.000 1.000  fit 0.995 1.000
+20231022170901                              7.95 winds  solver 0.998 1.000  fit 0.979 1.000
+20231210121321                              1.95 winds  solver 1.000 1.000  fit 0.960 1.000
+20260602204401-5753_-7                      1.05 winds  solver 0.395 0.576  fit 0.400 1.000
+20260602225659-5753_0                       1.15 winds  solver 1.000 1.000  fit 0.999 1.000
+20260602230115-20230702185753_v14           2.20 winds  solver 0.994 1.000  fit 0.994 1.000
+20260603005223-5753_-1                      1.13 winds  solver 0.985 1.000  fit 0.983 0.999
+20260603024952-5753_-2                      1.15 winds  solver 1.000 1.000  fit 0.993 1.000
+20260603042357-5753_-3                      1.15 winds  solver 1.000 1.000  fit 0.997 1.000
+20260603145540-5753_-4                      1.14 winds  solver 1.000 1.000  fit 0.998 1.000
+20260603185441-5753_-6                      1.11 winds  solver 0.847 0.997  fit 0.845 1.000
+20260603190005-5753_-5                      1.11 winds  solver 0.996 1.000  fit 0.993 1.000
+20260603193311-5753_-1_copy                 1.13 winds  solver 0.986 1.000  fit 0.982 1.000
+20260603222816-20231005123336_v2_flatboi    2.26 winds  solver 0.629 0.982  fit 0.638 0.989
+20260604223808-20231210121321_v8            2.37 winds  solver 0.527 0.986  fit 0.524 0.986
+20260623141135-w046-052_jordi               7.00 winds  solver 0.972 1.000  fit 0.922 1.000
+20260623141649-w053-058_jordi               6.00 winds  solver 0.936 0.999  fit 0.890 0.999
+{'points': 1812230, 'solver': {'exact': 0.9271212815150395, 'within_one': 0.9966599162357979}, 'fit': {'exact': 0.9287303550124675, 'within_one': 0.9991321227889403}}

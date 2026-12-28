@@ -1,0 +1,2 @@
+g48 a=1.0 b=0.05 settle=8000 exact 0.891 within1 0.989 inner 0.906 outer 0.875 between 23 by_slab {15: 0.891} per_sheet 0.919 largest_sheet_share 0.096 largest_sheet_right 0.996
+g48 a=1.0 b=0.1 settle=8000 exact 0.725 within1 0.991 inner 0.846 outer 0.603 between 23 by_slab {15: 0.725} per_sheet 0.891 largest_sheet_share 0.096 largest_sheet_right 0.996

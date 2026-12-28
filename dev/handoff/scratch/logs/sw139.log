@@ -1,0 +1,6 @@
+PHerc0139_0 a1 b0.05 th4 viol 0.0018 cov 0.999  ECSA 0.879  mergedComps   7  mergedArea 0.203  prec 0.976 rec 0.974 F1 0.975  E[area] 135898 opt True 56s
+PHerc0139_0 a3 b0.05 th0 viol 0.0006 cov 0.999  ECSA 0.830  mergedComps   6  mergedArea 0.171  prec 0.977 rec 0.941 F1 0.959  E[area] 128384 opt True 66s
+PHerc0139_0 a3 b0.05 th4 viol 0.0004 cov 0.999  ECSA 0.830  mergedComps   6  mergedArea 0.171  prec 0.977 rec 0.940 F1 0.958  E[area] 128339 opt True 85s
+PHerc0139_0 a1 b0.02 th0 viol 0.0010 cov 0.999  ECSA 0.911  mergedComps   5  mergedArea 0.139  prec 0.984 rec 0.987 F1 0.985  E[area] 140868 opt True 80s
+PHerc0139_0 a3 b0.02 th4 viol 0.0003 cov 0.999  ECSA 0.911  mergedComps   4  mergedArea 0.128  prec 0.985 rec 0.987 F1 0.986  E[area] 140942 opt True 83s
+PHerc0139_0 a8 b0.05 th4 viol 0.0002 cov 0.999  ECSA 0.830  mergedComps   6  mergedArea 0.172  prec 0.977 rec 0.942 F1 0.959  E[area] 128393 opt True 67s

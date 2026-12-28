@@ -1,0 +1,4 @@
+[   84.3s] 19 slabs, 2385661 groups of patches, 14910742 relations 2.2 GB
+[   88.6s] groups up to 384 voxels: 1642873 nodes, 9310401 relations 3.3 GB
+[  299.2s] groups up to 192 voxels: 1677513 nodes, 9562751 relations 3.8 GB
+[  684.6s] solved, certified optimal: True 5.1 GB

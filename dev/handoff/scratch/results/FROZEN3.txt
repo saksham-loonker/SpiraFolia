@@ -1,0 +1,13 @@
+d41d8cd98f00b204e9800998ecf8427e  foliation/__init__.py
+2a65a8e0026edc50ef07d2e862d8d720  foliation/cli.py
+944653f638348d31d546d3e59c1abc11  foliation/field.py
+aa0f7693ac67ecd1201f260db42c9261  foliation/graph.py
+1a2ab72d15ba5bf6d7f4cab3d36e2cef  foliation/io.py
+7a867d381c5d4b6f661cd42f0cf37176  foliation/mesh.py
+b4aecb4a5b678bb8a888578ba5234343  foliation/mincut.py
+0edf72a94463ed0eaeeec19548a3bd95  foliation/pipeline.py
+9ee95e011cb3a720777ef7b2496ef085  foliation/render.py
+f20a4dc8dbf141a4ec5083d7e9a177b7  foliation/solve.py
+8933f9091ffb3fbfe2e0199424777600  foliation/surfels.py
+Thu Dec 24 17:48:44 UTC 2026
+a=1 b=0.001 cell=8 fill=24 wmin=0.05 settle=8000; validation: 0139_3 0139_4 0139_5 0139_6 0500P2_3 0500P2_4 0814_3 0814_4 0814_5 0814_6 1447_4; excluded before scoring, <15% of traces reliable: 1447_6 (9%) 0500P2_5 (12%)

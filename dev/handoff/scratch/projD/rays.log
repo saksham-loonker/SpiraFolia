@@ -1,0 +1,10 @@
+== 8320
+  samples 20387553, crossings 8037071, flagged crossings 1128127 (7.17% of samples)
+  flagged      reference points     2359, wrong     182 (7.72%)
+  not flagged  reference points   429502, wrong    7988 (1.86%)
+  peak GB 1.998324
+== 9984
+  samples 21024628, crossings 7987325, flagged crossings 1874559 (13.47% of samples)
+  flagged      reference points    18652, wrong     757 (4.06%)
+  not flagged  reference points   316179, wrong   15803 (5.00%)
+  peak GB 2.123616

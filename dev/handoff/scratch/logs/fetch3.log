@@ -1,0 +1,15 @@
+PHerc0139 5 [5888, 2560, 2560] PRED chunks 36 missing 0 mean 40.9 uniq [  0 255] fg 0.16
+PHerc0139 5 [5888, 2560, 2560] RAW chunks 64 missing 0 mean 76.68 uniq  fg 1.0
+PHerc0139_5 traced samples 596751 kept 0.45 sheets 94 stacked pairs 469 oracle                       cov 1.000  ECSA 1.000  mergedComps   0  mergedArea 0.000  prec 1.000 rec 1.000 F1 1.000  E[area] 156550 12s
+PHerc0500P2 5 [4352, 1792, 2816] PRED chunks 48 missing 0 mean 26.77 uniq [  0 255] fg 0.105
+PHerc0500P2 5 [4352, 1792, 2816] RAW chunks 64 missing 4 mean 47.14 uniq  fg 0.654
+PHerc0500P2_5 traced samples 234742 kept 0.12 sheets 14 stacked pairs 26 oracle                       cov 1.000  ECSA 1.000  mergedComps   0  mergedArea 0.000  prec 1.000 rec 1.000 F1 1.000  E[area] 66948 10s
+PHerc0814 5 [3328, 3840, 2560] PRED chunks 27 missing 0 mean 54.67 uniq [  0 255] fg 0.214
+PHerc0814 5 [3328, 3840, 2560] RAW chunks 64 missing 0 mean 102.4 uniq  fg 1.0
+PHerc0814_5 traced samples 303370 kept 0.79 sheets 26 stacked pairs 74 oracle                       cov 1.000  ECSA 1.000  mergedComps   0  mergedArea 0.000  prec 1.000 rec 1.000 F1 1.000  E[area] 311205 12s
+PHerc0139 6 [7424, 2560, 2560] PRED chunks 36 missing 0 mean 42.43 uniq [  0 255] fg 0.166
+PHerc0139 6 [7424, 2560, 2560] RAW chunks 64 missing 0 mean 78.42 uniq  fg 1.0
+PHerc0139_6 traced samples 574245 kept 0.45 sheets 77 stacked pairs 352 oracle                       cov 1.000  ECSA 1.000  mergedComps   0  mergedArea 0.000  prec 1.000 rec 1.000 F1 1.000  E[area] 264815 13s
+PHerc0814 6 [1536, 2560, 1536] PRED chunks 27 missing 0 mean 60.6 uniq [  0 255] fg 0.238
+PHerc0814 6 [1536, 2560, 1536] RAW chunks 64 missing 0 mean 108.05 uniq  fg 0.99
+PHerc0814_6 traced samples 211538 kept 0.60 sheets 42 stacked pairs 84 oracle                       cov 1.000  ECSA 1.000  mergedComps   0  mergedArea 0.000  prec 1.000 rec 1.000 F1 1.000  E[area] 173865 11s

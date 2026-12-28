@@ -1,0 +1,6 @@
+Sun Dec 27 19:39:21 UTC 2026
+  samples 21024628, crossings 7987325, flagged crossings 1874559 (13.47% of samples)
+z 9984: 310745 of 2451966 grid points dropped (12.67%)
+base         on_papyrus: right 90.3, within one 99.2, covered 73.2, right of all 66.1; elsewhere: right 59.0, within one 93.6, covered 45.2, right of all 26.7; same wrap, 30 to 100: 98.4; same wrap, 100 to 300: 96.7; same wrap, 300 to 1000: 95.0; next wrap, below 100: 97.4; two or three wraps, below 150: 93.4;
+rays         on_papyrus: right 90.1, within one 99.0, covered 64.5, right of all 58.1; elsewhere: right 58.8, within one 93.9, covered 37.4, right of all 22.0; same wrap, 30 to 100: 98.6; same wrap, 100 to 300: 96.9; same wrap, 300 to 1000: 95.2; next wrap, below 100: 97.6; two or three wraps, below 150: 92.9;
+Sun Dec 27 19:40:59 UTC 2026

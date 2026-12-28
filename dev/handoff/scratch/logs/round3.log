@@ -1,0 +1,69 @@
+PHerc0139_3 v3 nodes 170734 optimal True sheets 49 bridged 0.017 {'surfels': 8.9, 'graph': 3.9, 'solve': 28.0, 'field': 7.8, 'mesh': 6.4} total 55.0
+   points                       cov 0.999  ECSA 0.699  mergedComps  10  mergedArea 0.310  prec 0.926 rec 0.969 F1 0.947  E[area] 114126
+   mesh                         cov 0.993  ECSA 0.694  mergedComps  10  mergedArea 0.310  prec 0.928 rec 0.962 F1 0.945  E[area] 113230
+PHerc0139_5 v3 nodes 155803 optimal True sheets 50 bridged 0.016 {'surfels': 7.0, 'graph': 3.3, 'solve': 35.8, 'field': 10.0, 'mesh': 7.8} total 63.9
+   points                       cov 0.999  ECSA 0.622  mergedComps   6  mergedArea 0.297  prec 0.960 rec 0.988 F1 0.974  E[area] 97369
+   mesh                         cov 0.992  ECSA 0.616  mergedComps   6  mergedArea 0.298  prec 0.961 rec 0.979 F1 0.970  E[area] 96385
+PHerc0814_5 v3 nodes 180771 optimal True sheets 80 bridged 0.040 {'surfels': 7.7, 'graph': 4.0, 'solve': 102.0, 'field': 7.2, 'mesh': 7.5} total 128.4
+   points                       cov 1.000  ECSA 0.887  mergedComps   1  mergedArea 0.071  prec 0.966 rec 0.912 F1 0.938  E[area] 276181
+   mesh                         cov 0.995  ECSA 0.868  mergedComps   1  mergedArea 0.071  prec 0.967 rec 0.893 F1 0.928  E[area] 270249
+PHerc0139_6 v3 nodes 170269 optimal True sheets 46 bridged 0.018 {'surfels': 7.2, 'graph': 4.3, 'solve': 43.3, 'field': 8.4, 'mesh': 6.8} total 70.0
+   points                       cov 1.000  ECSA 0.721  mergedComps   4  mergedArea 0.215  prec 0.946 rec 0.935 F1 0.941  E[area] 191028
+   mesh                         cov 0.993  ECSA 0.714  mergedComps   4  mergedArea 0.215  prec 0.947 rec 0.927 F1 0.937  E[area] 189065
+PHerc0814_6 v3 nodes 205845 optimal True sheets 110 bridged 0.116 {'surfels': 7.8, 'graph': 4.7, 'solve': 110.2, 'field': 7.4, 'mesh': 9.2} total 139.3
+   points                       cov 0.999  ECSA 0.798  mergedComps   1  mergedArea 0.035  prec 0.995 rec 0.802 F1 0.888  E[area] 138808
+   mesh                         cov 0.983  ECSA 0.780  mergedComps   1  mergedArea 0.035  prec 0.995 rec 0.784 F1 0.877  E[area] 135701
+PHerc0139_4 v3 nodes 191231 optimal True sheets 56 bridged 0.011 {'surfels': 7.1, 'graph': 4.7, 'solve': 33.9, 'field': 10.7, 'mesh': 6.5} total 62.9
+   points                       cov 1.000  ECSA 0.886  mergedComps   6  mergedArea 0.141  prec 0.967 rec 0.961 F1 0.964  E[area] 192391
+   mesh                         cov 0.996  ECSA 0.881  mergedComps   6  mergedArea 0.141  prec 0.967 rec 0.955 F1 0.961  E[area] 191395
+PHerc0500P2_3 v3 nodes 157525 optimal True sheets 62 bridged 0.041 {'surfels': 4.9, 'graph': 3.3, 'solve': 44.9, 'field': 4.3, 'mesh': 7.4} total 64.8
+   points                       cov 1.000  ECSA 0.735  mergedComps   2  mergedArea 0.236  prec 0.954 rec 0.987 F1 0.970  E[area] 129572
+   mesh                         cov 0.994  ECSA 0.732  mergedComps   2  mergedArea 0.236  prec 0.956 rec 0.982 F1 0.969  E[area] 129040
+PHerc0500P2_4 v3 nodes 146866 optimal True sheets 68 bridged 0.030 {'surfels': 5.7, 'graph': 3.4, 'solve': 33.1, 'field': 4.5, 'mesh': 5.3} total 52.0
+   points                       cov 1.000  ECSA 0.878  mergedComps   2  mergedArea 0.182  prec 0.991 rec 0.986 F1 0.989  E[area] 151112
+   mesh                         cov 0.994  ECSA 0.870  mergedComps   2  mergedArea 0.182  prec 0.992 rec 0.978 F1 0.985  E[area] 149755
+PHerc0814_3 v3 nodes 163920 optimal True sheets 82 bridged 0.063 {'surfels': 6.4, 'graph': 3.8, 'solve': 172.3, 'field': 10.5, 'mesh': 7.8} total 200.8
+   points                       cov 0.999  ECSA 0.821  mergedComps   2  mergedArea 0.104  prec 0.993 rec 0.898 F1 0.943  E[area] 264284
+   mesh                         cov 0.991  ECSA 0.815  mergedComps   2  mergedArea 0.104  prec 0.995 rec 0.892 F1 0.940  E[area] 262229
+PHerc0814_4 v3 nodes 182437 optimal True sheets 71 bridged 0.051 {'surfels': 7.4, 'graph': 4.4, 'solve': 79.8, 'field': 10.9, 'mesh': 8.7} total 111.2
+   points                       cov 0.999  ECSA 0.774  mergedComps   3  mergedArea 0.099  prec 0.987 rec 0.788 F1 0.876  E[area] 253876
+   mesh                         cov 0.986  ECSA 0.760  mergedComps   3  mergedArea 0.096  prec 0.989 rec 0.773 F1 0.868  E[area] 249204
+PHerc1447_4 v3 nodes 178771 optimal True sheets 48 bridged 0.008 {'surfels': 7.0, 'graph': 4.0, 'solve': 29.2, 'field': 4.8, 'mesh': 6.6} total 51.6
+   points                       cov 1.000  ECSA 0.992  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.992 F1 0.996  E[area] 318826
+   mesh                         cov 0.996  ECSA 0.986  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.986 F1 0.993  E[area] 317003
+PHerc0139_0 v3 nodes 170401 optimal True sheets 74 bridged 0.036 {'surfels': 9.6, 'graph': 4.4, 'solve': 53.7, 'field': 13.9, 'mesh': 7.9} total 89.5
+   points                       cov 0.999  ECSA 0.913  mergedComps   3  mergedArea 0.124  prec 0.985 rec 0.988 F1 0.986  E[area] 141172
+   mesh                         cov 0.991  ECSA 0.909  mergedComps   3  mergedArea 0.125  prec 0.985 rec 0.984 F1 0.985  E[area] 140591
+PHerc0814_0 v3 nodes 208060 optimal True sheets 78 bridged 0.024 {'surfels': 7.9, 'graph': 5.2, 'solve': 63.7, 'field': 11.5, 'mesh': 9.7} total 98.0
+   points                       cov 1.000  ECSA 0.838  mergedComps   2  mergedArea 0.112  prec 0.975 rec 0.917 F1 0.945  E[area] 296043
+   mesh                         cov 0.995  ECSA 0.833  mergedComps   2  mergedArea 0.112  prec 0.976 rec 0.912 F1 0.943  E[area] 294196
+PHerc0139_1 v3 nodes 168491 optimal True sheets 64 bridged 0.027 {'surfels': 8.7, 'graph': 4.1, 'solve': 43.0, 'field': 10.7, 'mesh': 7.4} total 73.9
+   points                       cov 1.000  ECSA 0.518  mergedComps   8  mergedArea 0.391  prec 0.968 rec 0.968 F1 0.968  E[area] 138519
+   mesh                         cov 0.992  ECSA 0.512  mergedComps   8  mergedArea 0.392  prec 0.969 rec 0.958 F1 0.964  E[area] 136913
+PHerc0139_2 v3 nodes 174743 optimal True sheets 57 bridged 0.021 {'surfels': 6.9, 'graph': 3.6, 'solve': 32.9, 'field': 9.2, 'mesh': 6.3} total 58.9
+   points                       cov 1.000  ECSA 0.873  mergedComps   6  mergedArea 0.166  prec 0.986 rec 0.974 F1 0.980  E[area] 117516
+   mesh                         cov 0.994  ECSA 0.920  mergedComps   5  mergedArea 0.111  prec 0.987 rec 0.965 F1 0.976  E[area] 123936
+PHerc0814_1 v3 nodes 191343 optimal True sheets 70 bridged 0.026 {'surfels': 8.3, 'graph': 5.3, 'solve': 53.1, 'field': 10.2, 'mesh': 8.0} total 84.9
+   points                       cov 1.000  ECSA 0.930  mergedComps   4  mergedArea 0.122  prec 0.992 rec 0.983 F1 0.988  E[area] 446939
+   mesh                         cov 0.997  ECSA 0.929  mergedComps   4  mergedArea 0.122  prec 0.993 rec 0.982 F1 0.988  E[area] 446289
+PHerc0814_2 v3 nodes 166626 optimal True sheets 49 bridged 0.021 {'surfels': 6.9, 'graph': 4.1, 'solve': 50.0, 'field': 10.8, 'mesh': 7.5} total 79.3
+   points                       cov 1.000  ECSA 0.820  mergedComps   5  mergedArea 0.240  prec 0.974 rec 0.984 F1 0.979  E[area] 403170
+   mesh                         cov 0.995  ECSA 0.817  mergedComps   5  mergedArea 0.240  prec 0.974 rec 0.980 F1 0.977  E[area] 401410
+PHerc0500P2_0 v3 nodes 160787 optimal True sheets 52 bridged 0.027 {'surfels': 6.8, 'graph': 3.8, 'solve': 35.9, 'field': 11.0, 'mesh': 6.6} total 64.1
+   points                       cov 0.999  ECSA 0.952  mergedComps   1  mergedArea 0.065  prec 0.994 rec 0.992 F1 0.993  E[area] 187584
+   mesh                         cov 0.987  ECSA 0.941  mergedComps   1  mergedArea 0.066  prec 0.994 rec 0.981 F1 0.988  E[area] 185478
+PHerc0500P2_1 v3 nodes 138783 optimal True sheets 68 bridged 0.047 {'surfels': 7.5, 'graph': 3.1, 'solve': 50.9, 'field': 10.5, 'mesh': 6.7} total 78.7
+   points                       cov 1.000  ECSA 0.388  mergedComps   3  mergedArea 0.411  prec 0.953 rec 0.969 F1 0.961  E[area] 53743
+   mesh                         cov 0.992  ECSA 0.384  mergedComps   3  mergedArea 0.413  prec 0.954 rec 0.962 F1 0.958  E[area] 53156
+PHerc0500P2_2 v3 nodes 95305 optimal True sheets 60 bridged 0.063 {'surfels': 5.8, 'graph': 2.2, 'solve': 84.4, 'field': 3.6, 'mesh': 4.9} total 100.9
+   points                       cov 1.000  ECSA 0.995  mergedComps   0  mergedArea 0.000  prec 0.990 rec 0.995 F1 0.993  E[area] 72946
+   mesh                         cov 0.993  ECSA 0.990  mergedComps   0  mergedArea 0.000  prec 0.993 rec 0.990 F1 0.992  E[area] 72594
+PHerc1447_1 v3 nodes 173196 optimal True sheets 81 bridged 0.045 {'surfels': 5.6, 'graph': 3.3, 'solve': 35.2, 'field': 4.7, 'mesh': 6.9} total 55.7
+   points                       cov 1.000  ECSA 0.995  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.995 F1 0.998  E[area] 145636
+   mesh                         cov 0.993  ECSA 0.986  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.986 F1 0.993  E[area] 144291
+PHerc1447_2 v3 nodes 182625 optimal True sheets 93 bridged 0.058 {'surfels': 6.0, 'graph': 4.0, 'solve': 49.3, 'field': 4.8, 'mesh': 7.7} total 71.8
+   points                       cov 1.000  ECSA 0.987  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.987 F1 0.994  E[area] 74823
+   mesh                         cov 0.988  ECSA 0.978  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.978 F1 0.989  E[area] 74108
+PHerc1447_3 v3 nodes 193166 optimal True sheets 51 bridged 0.009 {'surfels': 6.3, 'graph': 3.9, 'solve': 28.4, 'field': 5.0, 'mesh': 6.7} total 50.3
+   points                       cov 1.000  ECSA 0.999  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.999 F1 1.000  E[area] 489436
+   mesh                         cov 0.997  ECSA 0.993  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.993 F1 0.996  E[area] 486410

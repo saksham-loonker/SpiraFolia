@@ -1,0 +1,13 @@
+['/tmp/claude-0/s/754604028403/scratchpad/v050/foliation'] ((8320, 1216, 1792), (768, 4928, 5760)) {'second': ('https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/representations/predictions/surfaces/20260411134726-surface-20260413141734-surface-recto-2um-ps256-L0-th0.45.zarr', '2')}
+[  156.7s] slab 3/3: relations 5.9 GB
+[  230.9s] slab 1/3: 127763 fibres, 188805 pieces of those around the scroll 9.0 GB
+[  308.1s] slab 2/3: 133377 fibres, 192060 pieces of those around the scroll 9.2 GB
+[  386.5s] slab 3/3: 135621 fibres, 203914 pieces of those around the scroll 9.2 GB
+[  440.7s] 3 slabs, 2659160 groups of patches, 12849662 relations 9.2 GB
+[  445.0s] groups up to 384 voxels: 2193891 nodes, 10267916 relations 9.2 GB
+[  950.1s] groups up to 192 voxels: 2203921 nodes, 10316069 relations 9.2 GB
+[ 1575.8s] solved, certified optimal: True 9.2 GB
+
+real	26m25.579s
+user	26m58.015s
+sys	1m57.951s

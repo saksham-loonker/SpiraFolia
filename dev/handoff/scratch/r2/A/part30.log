@@ -1,0 +1,44 @@
+2026-12-28T03:11:07Z run extract 25 (free 11151M)
+[  111.3s] slab 26/30: 3287093 patches 1.54 GB
+RESULT extract 25 s=111.3 peak_GB=1.542 worker_peak_GB=2.772
+2026-12-28T03:12:59Z run relate 24 30 /tmp/claude-0/s/754604028403/scratchpad/r2/A/s30 (free 10933M)
+RESULT relate 24 30 s=77.7 peak_GB=8.953 worker_peak_GB=0.000
+2026-12-28T03:14:17Z run strip 23 (free 10773M)
+RESULT strip 23 s=1.8 peak_GB=0.246 worker_peak_GB=0.000
+2026-12-28T03:14:19Z run extract 26 (free 10969M)
+[  110.5s] slab 27/30: 3241330 patches 1.50 GB
+RESULT extract 26 s=110.5 peak_GB=1.501 worker_peak_GB=2.703
+2026-12-28T03:16:10Z run relate 25 30 /tmp/claude-0/s/754604028403/scratchpad/r2/A/s30 (free 10754M)
+RESULT relate 25 30 s=79.8 peak_GB=8.877 worker_peak_GB=0.000
+2026-12-28T03:17:30Z run strip 24 (free 10595M)
+RESULT strip 24 s=1.5 peak_GB=0.239 worker_peak_GB=0.000
+2026-12-28T03:17:32Z run extract 27 (free 10774M)
+[  110.9s] slab 28/30: 3130791 patches 1.47 GB
+RESULT extract 27 s=110.9 peak_GB=1.471 worker_peak_GB=2.727
+2026-12-28T03:19:23Z run relate 26 30 /tmp/claude-0/s/754604028403/scratchpad/r2/A/s30 (free 10567M)
+RESULT relate 26 30 s=72.9 peak_GB=8.730 worker_peak_GB=0.000
+2026-12-28T03:20:37Z run strip 25 (free 10411M)
+RESULT strip 25 s=1.5 peak_GB=0.238 worker_peak_GB=0.000
+2026-12-28T03:20:39Z run extract 28 (free 10588M)
+[  108.3s] slab 29/30: 3078486 patches 1.46 GB
+RESULT extract 28 s=108.3 peak_GB=1.458 worker_peak_GB=2.723
+2026-12-28T03:22:27Z run relate 27 30 /tmp/claude-0/s/754604028403/scratchpad/r2/A/s30 (free 10385M)
+RESULT relate 27 30 s=69.9 peak_GB=8.409 worker_peak_GB=0.000
+2026-12-28T03:23:38Z run strip 26 (free 10234M)
+RESULT strip 26 s=1.5 peak_GB=0.237 worker_peak_GB=0.000
+2026-12-28T03:23:40Z run extract 29 (free 10409M)
+[  102.4s] slab 30/30: 3227081 patches 1.50 GB
+RESULT extract 29 s=102.4 peak_GB=1.503 worker_peak_GB=2.551
+2026-12-28T03:25:23Z run relate 28 30 /tmp/claude-0/s/754604028403/scratchpad/r2/A/s30 (free 10197M)
+RESULT relate 28 30 s=69.1 peak_GB=8.323 worker_peak_GB=0.000
+2026-12-28T03:26:32Z run strip 27 (free 10049M)
+RESULT strip 27 s=1.5 peak_GB=0.235 worker_peak_GB=0.000
+RESULT relate 29 30 s=59.8 peak_GB=7.135 worker_peak_GB=0.000
+2026-12-28T03:27:34Z free 10065M
+2026-12-28T03:27:34Z solve frozen 30
+RESULT code=/home/user/vesuviusmesh slabs=30 solve_s=2757.4 peak_GB=11.687
+2026-12-28T04:13:33Z free 10065M
+2026-12-28T04:13:33Z solve new 30
+RESULT code=/tmp/claude-0/s/754604028403/scratchpad/wt/A slabs=30 solve_s=2276.9 peak_GB=4.633
+IDENTICAL 30: 240 arrays
+2026-12-28T04:51:32Z part 30 done

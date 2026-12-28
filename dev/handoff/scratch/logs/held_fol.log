@@ -1,0 +1,30 @@
+PHerc0139_1 frozen nodes 168491 gap edges 3441 optimal True sheets 69 bridged 0.032 {'surfels': 12.7, 'graph': 5.8, 'solve': 38.0, 'field': 16.8, 'mesh': 10.5} total 83.8
+   points                       cov 1.000  ECSA 0.518  mergedComps  10  mergedArea 0.407  prec 0.943 rec 0.910 F1 0.926  E[area] 138602
+   mesh                         cov 0.991  ECSA 0.512  mergedComps  10  mergedArea 0.408  prec 0.945 rec 0.901 F1 0.922  E[area] 136972
+PHerc0814_1 frozen nodes 191343 gap edges 3165 optimal True sheets 79 bridged 0.029 {'surfels': 9.1, 'graph': 4.5, 'solve': 25.8, 'field': 14.1, 'mesh': 9.8} total 63.3
+   points                       cov 1.000  ECSA 0.901  mergedComps   4  mergedArea 0.123  prec 0.991 rec 0.954 F1 0.972  E[area] 432953
+   mesh                         cov 0.995  ECSA 0.898  mergedComps   4  mergedArea 0.122  prec 0.993 rec 0.951 F1 0.971  E[area] 431370
+PHerc0500P2_0 frozen nodes 160787 gap edges 4182 optimal True sheets 60 bridged 0.029 {'surfels': 8.1, 'graph': 3.7, 'solve': 32.9, 'field': 21.7, 'mesh': 11.3} total 77.7
+   points                       cov 0.999  ECSA 0.902  mergedComps   2  mergedArea 0.130  prec 0.992 rec 0.991 F1 0.992  E[area] 177728
+   mesh                         cov 0.988  ECSA 0.895  mergedComps   2  mergedArea 0.130  prec 0.993 rec 0.983 F1 0.988  E[area] 176339
+PHerc1447_1 frozen nodes 173196 gap edges 4111 optimal True sheets 88 bridged 0.048 {'surfels': 11.7, 'graph': 7.0, 'solve': 52.5, 'field': 15.5, 'mesh': 8.1} total 94.8
+   points                       cov 1.000  ECSA 0.837  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.837 F1 0.911  E[area] 122430
+   mesh                         cov 0.990  ECSA 0.825  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.825 F1 0.904  E[area] 120733
+PHerc0139_2 frozen nodes 174743 gap edges 3328 optimal True sheets 57 bridged 0.023 {'surfels': 17.4, 'graph': 5.4, 'solve': 26.9, 'field': 9.5, 'mesh': 6.0} total 65.2
+   points                       cov 1.000  ECSA 0.713  mergedComps   8  mergedArea 0.279  prec 0.937 rec 0.949 F1 0.943  E[area] 96014
+   mesh                         cov 0.993  ECSA 0.706  mergedComps   8  mergedArea 0.279  prec 0.937 rec 0.939 F1 0.938  E[area] 95059
+PHerc0814_2 frozen nodes 166626 gap edges 3610 optimal True sheets 52 bridged 0.024 {'surfels': 7.9, 'graph': 3.3, 'solve': 14.1, 'field': 8.4, 'mesh': 6.1} total 39.8
+   points                       cov 1.000  ECSA 0.820  mergedComps   5  mergedArea 0.240  prec 0.972 rec 0.983 F1 0.978  E[area] 403152
+   mesh                         cov 0.994  ECSA 0.816  mergedComps   5  mergedArea 0.240  prec 0.973 rec 0.977 F1 0.975  E[area] 401348
+PHerc0500P2_1 frozen nodes 138783 gap edges 3412 optimal True sheets 94 bridged 0.051 {'surfels': 7.9, 'graph': 2.7, 'solve': 36.5, 'field': 17.0, 'mesh': 5.3} total 69.4
+   points                       cov 1.000  ECSA 0.409  mergedComps   3  mergedArea 0.411  prec 0.954 rec 0.990 F1 0.972  E[area] 56590
+   mesh                         cov 0.992  ECSA 0.404  mergedComps   3  mergedArea 0.413  prec 0.955 rec 0.984 F1 0.969  E[area] 55963
+PHerc1447_2 frozen nodes 182625 gap edges 5036 optimal True sheets 117 bridged 0.068 {'surfels': 6.8, 'graph': 4.1, 'solve': 31.8, 'field': 10.1, 'mesh': 10.0} total 62.8
+   points                       cov 1.000  ECSA 0.987  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.987 F1 0.994  E[area] 74830
+   mesh                         cov 0.990  ECSA 0.980  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.980 F1 0.990  E[area] 74292
+PHerc0500P2_2 frozen nodes 95305 gap edges 2785 optimal True sheets 94 bridged 0.071 {'surfels': 12.1, 'graph': 2.8, 'solve': 48.7, 'field': 17.1, 'mesh': 8.1} total 88.8
+   points                       cov 1.000  ECSA 0.995  mergedComps   0  mergedArea 0.000  prec 0.990 rec 0.995 F1 0.992  E[area] 72934
+   mesh                         cov 0.995  ECSA 0.990  mergedComps   0  mergedArea 0.000  prec 0.993 rec 0.990 F1 0.992  E[area] 72587
+PHerc1447_3 frozen nodes 193166 gap edges 2313 optimal True sheets 50 bridged 0.009 {'surfels': 11.8, 'graph': 4.2, 'solve': 20.4, 'field': 19.0, 'mesh': 15.1} total 70.5
+   points                       cov 1.000  ECSA 0.999  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.999 F1 1.000  E[area] 489436
+   mesh                         cov 0.997  ECSA 0.993  mergedComps   0  mergedArea 0.000  prec 1.000 rec 0.993 F1 0.996  E[area] 486410

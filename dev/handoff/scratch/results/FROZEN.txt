@@ -1,0 +1,8 @@
+8933f9091ffb3fbfe2e0199424777600  foliation/surfels.py
+059090ff4472821c342a4a27abeb0e78  foliation/graph.py
+24d512dc9b4a51087fc85d551a4f483f  foliation/solve.py
+b4aecb4a5b678bb8a888578ba5234343  foliation/mincut.py
+66043e09680f9e9b43d34e9c46e54e70  foliation/field.py
+2c71d700fedb745b510d21752da79293  foliation/mesh.py
+Thu Dec 24 17:01:38 UTC 2026
+a=1 b=0.02 cell=8 fill=24 wmin=0.05

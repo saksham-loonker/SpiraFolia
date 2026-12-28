@@ -1,0 +1,7 @@
+/tmp/claude-0/s/754604028403/scratchpad/p4/old15232: 80% of the segment points lie on papyrus
+  solver on_papyrus exact 94.3% within_one 99.8% scored 82.6%
+  solver elsewhere  exact 72.3% within_one 98.4% scored 39.4%
+  solver pairs      same wrap, 30 to 100: 99.2%; same wrap, 100 to 300: 97.5%; same wrap, 300 to 1000: 97.4%; next wrap, below 100: 96.7%; two or three wraps, below 150: 93.4%;
+  fit    on_papyrus exact 93.1% within_one 100.0% scored 100.0%
+  fit    elsewhere  exact 71.7% within_one 99.1% scored 98.0%
+  fit    pairs      same wrap, 30 to 100: 94.1%; same wrap, 100 to 300: 93.7%; same wrap, 300 to 1000: 94.0%; next wrap, below 100: 92.5%; two or three wraps, below 150: 91.3%;

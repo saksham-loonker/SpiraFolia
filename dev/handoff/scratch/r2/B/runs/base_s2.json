@@ -1,0 +1,1 @@
+{"z_begin": 8704, "z_end": 9088, "input_use_gradient_magnitude": false, "optimizer_num_training_steps": 6000, "optimizer_learning_rate": 0.00015, "loss_start_patch_dt": 5000, "optimizer_random_seed": 2}

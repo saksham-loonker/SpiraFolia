@@ -1,0 +1,10 @@
+['/tmp/claude-0/s/754604028403/scratchpad/vE/foliation'] ((9984, 1216, 1792), (768, 5248, 5888)) {}
+[   41.0s] 3 slabs, 2796626 groups of patches, 14292718 relations 3.0 GB
+[   45.3s] groups up to 384 voxels: 2383426 nodes, 11818646 relations 3.0 GB
+[  563.3s] groups up to 192 voxels: 2389348 nodes, 11838478 relations 4.9 GB
+[ 1386.2s] detached layers: {'sheets': 171527, 'small': 4705, 'between_two_walls': 354, 'strips': 174, 'points_in_strips': 221095, 'points': 911408278}, 2687640 of 2796626 nodes changed their number 13.6 GB
+[ 1386.2s] solved, certified optimal: True 13.6 GB
+
+real	23m13.842s
+user	29m9.611s
+sys	1m22.645s

@@ -1,0 +1,5 @@
+near 0.05 far 0.05 (25s) exact 0.964 within1 1.000 inner 0.950 outer 0.978 between 23 by_slab {9: 0.964} per_sheet 0.975 largest_sheet_share 0.294 largest_sheet_right 0.986
+near 0.1 far 0.05 (12s) exact 0.964 within1 1.000 inner 0.950 outer 0.979 between 23 by_slab {9: 0.964} per_sheet 0.975 largest_sheet_share 0.294 largest_sheet_right 0.986
+near 0.2 far 0.05 (16s) exact 0.964 within1 1.000 inner 0.948 outer 0.980 between 23 by_slab {9: 0.964} per_sheet 0.975 largest_sheet_share 0.269 largest_sheet_right 0.987
+near 0.1 far 0.03 (21s) exact 0.965 within1 1.000 inner 0.950 outer 0.979 between 23 by_slab {9: 0.965} per_sheet 0.975 largest_sheet_share 0.294 largest_sheet_right 0.986
+near 0.05 far 0.02 (12s) exact 0.964 within1 1.000 inner 0.950 outer 0.979 between 23 by_slab {9: 0.964} per_sheet 0.975 largest_sheet_share 0.294 largest_sheet_right 0.986

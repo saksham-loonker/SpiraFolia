@@ -1,0 +1,764 @@
+[1/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/union_find.c.o
+[2/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/arena.c.o
+[3/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/except.c.o
+In file included from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/common/except.c:1:
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/common/except.c: In function 'except_nested_control':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/common/except.h:57:18: warning: declaration of 'Except_flag' shadows a previous local [-Wshadow]
+   57 |     volatile int Except_flag; \
+      |                  ^~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/common/except.c:36:13: note: in expansion of macro 'TRY'
+   36 |             TRY { RAISE(Timeout); }
+      |             ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/common/except.h:57:18: note: shadowed declaration is here
+   57 |     volatile int Except_flag; \
+      |                  ^~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/common/except.c:35:9: note: in expansion of macro 'TRY'
+   35 |         TRY {
+      |         ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/common/except.h:58:18: warning: declaration of 'Except_frame' shadows a previous local [-Wshadow]
+   58 |     Except_Frame Except_frame; \
+      |                  ^~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/common/except.c:36:13: note: in expansion of macro 'TRY'
+   36 |             TRY { RAISE(Timeout); }
+      |             ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/common/except.h:58:18: note: shadowed declaration is here
+   58 |     Except_Frame Except_frame; \
+      |                  ^~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/common/except.c:35:9: note: in expansion of macro 'TRY'
+   35 |         TRY {
+      |         ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/common/except.c: In function 'Except_selftest':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/common/except.c:49:9: warning: variable 'count' might be clobbered by 'longjmp' or 'vfork' [-Wclobbered]
+   49 |     int count = 1;
+      |         ^~~~~
+[4/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/csr.c.o
+[5/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/bfs.c.o
+[6/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/pca.c.o
+[7/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/cc_color.c.o
+[8/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/halo_loader.c.o
+[9/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/kdtree.c.o
+[10/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/mls_project.c.o
+[11/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/closest_tri.c.o
+[12/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/vert_weld.c.o
+[13/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/mesh_manifold.c.o
+[14/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/obj_io.c.o
+[15/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/dump_obj.c.o
+[16/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/raw_snapback.c.o
+[17/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/mesh_trim.c.o
+[18/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/ves_platform.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/common/ves_platform.c: In function 'ves_scratch_selftest':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/common/ves_platform.c:814:30: warning: '/sentinel.txt' directive output may be truncated writing 13 bytes into a region of size between 1 and 600 [-Wformat-truncation=]
+  814 |     snprintf(p, sizeof p, "%s/sentinel.txt", link);
+      |                              ^~~~~~~~~~~~~
+In file included from /usr/include/stdio.h:980,
+                 from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/common/ves_platform.h:21,
+                 from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/common/ves_platform.c:10:
+In function 'snprintf',
+    inlined from 'ves_scratch_selftest' at /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/common/ves_platform.c:814:5:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: '__builtin___snprintf_chk' output between 14 and 613 bytes into a destination of size 600
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+[19/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/eig3.c.o
+[20/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/run_ctx.c.o
+[21/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/dev_metric.c.o
+[22/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/raw_sample.c.o
+[23/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/mesh_normals.c.o
+[24/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/snap_cg.c.o
+[25/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/pitch_table.c.o
+[26/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/extract/pred_recto.c.o
+[27/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/mesh_bin.c.o
+[28/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/common/tiff_io.c.o
+[29/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/extract/mesh_resplit.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c: In function 'MeshResplit_run':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:725:9: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+  725 |         for (size_t _i = 0; _i < cnt; _i++) na[_i].self = &na[_i]; acc = na;    \
+      |         ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:730:33: note: in expansion of macro 'ENSURE_CAP'
+  730 |     #define EMIT(MSH, CLD) do { ENSURE_CAP();                                   \
+      |                                 ^~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:759:13: note: in expansion of macro 'EMIT'
+  759 |             EMIT(*cm, cl ? *cl : zerocl);          /* pass through with its cloud */
+      |             ^~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:725:68: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+  725 |         for (size_t _i = 0; _i < cnt; _i++) na[_i].self = &na[_i]; acc = na;    \
+      |                                                                    ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:730:33: note: in expansion of macro 'ENSURE_CAP'
+  730 |     #define EMIT(MSH, CLD) do { ENSURE_CAP();                                   \
+      |                                 ^~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:759:13: note: in expansion of macro 'EMIT'
+  759 |             EMIT(*cm, cl ? *cl : zerocl);          /* pass through with its cloud */
+      |             ^~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:733:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  733 |         if (accc) accc[cnt] = (CLD); cnt++; } while (0)
+      |         ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:759:13: note: in expansion of macro 'EMIT'
+  759 |             EMIT(*cm, cl ? *cl : zerocl);          /* pass through with its cloud */
+      |             ^~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:733:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  733 |         if (accc) accc[cnt] = (CLD); cnt++; } while (0)
+      |                                      ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:759:13: note: in expansion of macro 'EMIT'
+  759 |             EMIT(*cm, cl ? *cl : zerocl);          /* pass through with its cloud */
+      |             ^~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:725:9: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+  725 |         for (size_t _i = 0; _i < cnt; _i++) na[_i].self = &na[_i]; acc = na;    \
+      |         ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:730:33: note: in expansion of macro 'ENSURE_CAP'
+  730 |     #define EMIT(MSH, CLD) do { ENSURE_CAP();                                   \
+      |                                 ^~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:772:24: note: in expansion of macro 'EMIT'
+  772 |         if (np == 0) { EMIT(*cm, cl ? *cl : zerocl); continue; }
+      |                        ^~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:725:68: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+  725 |         for (size_t _i = 0; _i < cnt; _i++) na[_i].self = &na[_i]; acc = na;    \
+      |                                                                    ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:730:33: note: in expansion of macro 'ENSURE_CAP'
+  730 |     #define EMIT(MSH, CLD) do { ENSURE_CAP();                                   \
+      |                                 ^~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:772:24: note: in expansion of macro 'EMIT'
+  772 |         if (np == 0) { EMIT(*cm, cl ? *cl : zerocl); continue; }
+      |                        ^~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:733:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  733 |         if (accc) accc[cnt] = (CLD); cnt++; } while (0)
+      |         ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:772:24: note: in expansion of macro 'EMIT'
+  772 |         if (np == 0) { EMIT(*cm, cl ? *cl : zerocl); continue; }
+      |                        ^~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:733:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  733 |         if (accc) accc[cnt] = (CLD); cnt++; } while (0)
+      |                                      ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:772:24: note: in expansion of macro 'EMIT'
+  772 |         if (np == 0) { EMIT(*cm, cl ? *cl : zerocl); continue; }
+      |                        ^~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:725:9: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+  725 |         for (size_t _i = 0; _i < cnt; _i++) na[_i].self = &na[_i]; acc = na;    \
+      |         ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:730:33: note: in expansion of macro 'ENSURE_CAP'
+  730 |     #define EMIT(MSH, CLD) do { ENSURE_CAP();                                   \
+      |                                 ^~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:780:13: note: in expansion of macro 'EMIT'
+  780 |             EMIT(po[k], (poc ? poc[k] : zerocl));
+      |             ^~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:725:68: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+  725 |         for (size_t _i = 0; _i < cnt; _i++) na[_i].self = &na[_i]; acc = na;    \
+      |                                                                    ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:730:33: note: in expansion of macro 'ENSURE_CAP'
+  730 |     #define EMIT(MSH, CLD) do { ENSURE_CAP();                                   \
+      |                                 ^~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:780:13: note: in expansion of macro 'EMIT'
+  780 |             EMIT(po[k], (poc ? poc[k] : zerocl));
+      |             ^~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:733:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  733 |         if (accc) accc[cnt] = (CLD); cnt++; } while (0)
+      |         ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:780:13: note: in expansion of macro 'EMIT'
+  780 |             EMIT(po[k], (poc ? poc[k] : zerocl));
+      |             ^~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:733:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  733 |         if (accc) accc[cnt] = (CLD); cnt++; } while (0)
+      |                                      ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_resplit.c:780:13: note: in expansion of macro 'EMIT'
+  780 |             EMIT(po[k], (poc ? poc[k] : zerocl));
+      |             ^~~~
+[30/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/extract/pred_reject.c.o
+[31/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/split/oracle.c.o
+[32/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/split/bridge_cut.c.o
+[33/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/extract/mesh_extract.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c: In function 'MeshExtract_run':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c:774:32: warning: comparison of integer expressions of different signedness: 'long unsigned int' and 'int' [-Wsign-compare]
+  774 |                     (size_t)p2 != D) {
+      |                                ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c:775:37: warning: format '%zu' expects argument of type 'size_t', but argument 5 has type 'int' [-Wformat=]
+  775 |                     fprintf(stderr, "MeshExtract: CT-weighted LOP armed but the "
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  776 |                             "raw halo volume is unavailable (%s, p=%d vs %zu); "
+  777 |                             "unweighted\n", raw_dir, p2, D);
+      |                                                          ~
+      |                                                          |
+      |                                                          int
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c:776:76: note: format string is defined here
+  776 |                             "raw halo volume is unavailable (%s, p=%d vs %zu); "
+      |                                                                          ~~^
+      |                                                                            |
+      |                                                                            long unsigned int
+      |                                                                          %u
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c:1048:48: warning: comparison of integer expressions of different signedness: 'long unsigned int' and 'int' [-Wsign-compare]
+ 1048 |                                     (size_t)vz < D && (size_t)vy < H &&
+      |                                                ^
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c:1048:66: warning: comparison of integer expressions of different signedness: 'long unsigned int' and 'int' [-Wsign-compare]
+ 1048 |                                     (size_t)vz < D && (size_t)vy < H &&
+      |                                                                  ^
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c:1049:48: warning: comparison of integer expressions of different signedness: 'long unsigned int' and 'int' [-Wsign-compare]
+ 1049 |                                     (size_t)vx < W) {
+      |                                                ^
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c:1307:28: warning: '_post_lop_comp' directive output may be truncated writing 14 bytes into a region of size between 0 and 1023 [-Wformat-truncation=]
+ 1307 |                      "%s/%s_post_lop_comp%03zu.obj",
+      |                            ^~~~~~~~~~~~~~
+In file included from /usr/include/stdio.h:980,
+                 from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/../common/ves_platform.h:21,
+                 from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c:1:
+In function 'snprintf',
+    inlined from 'MeshExtract_run' at /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c:1306:13:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: '__builtin___snprintf_chk' output 23 or more bytes (assuming 1046) into a destination of size 1024
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c: In function 'MeshExtract_run':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c:1324:28: warning: '_post_lop_points_comp' directive output may be truncated writing 21 bytes into a region of size between 0 and 1023 [-Wformat-truncation=]
+ 1324 |                      "%s/%s_post_lop_points_comp%03zu.obj",
+      |                            ^~~~~~~~~~~~~~~~~~~~~
+In function 'snprintf',
+    inlined from 'MeshExtract_run' at /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c:1323:13:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: '__builtin___snprintf_chk' output 30 or more bytes (assuming 1053) into a destination of size 1024
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c: In function 'MeshExtract_run':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c:1392:32: warning: '_post_weld_comp' directive output may be truncated writing 15 bytes into a region of size between 0 and 1023 [-Wformat-truncation=]
+ 1392 |                          "%s/%s_post_weld_comp%03zu.obj",
+      |                                ^~~~~~~~~~~~~~~
+In function 'snprintf',
+    inlined from 'MeshExtract_run' at /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c:1391:17:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: '__builtin___snprintf_chk' output 24 or more bytes (assuming 1047) into a destination of size 1024
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c: In function 'MeshExtract_run':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c:1448:36: warning: '_post_lop_trimmed_comp' directive output may be truncated writing 22 bytes into a region of size between 0 and 1023 [-Wformat-truncation=]
+ 1448 |                              "%s/%s_post_lop_trimmed_comp%03zu.obj",
+      |                                    ^~~~~~~~~~~~~~~~~~~~~~
+In function 'snprintf',
+    inlined from 'MeshExtract_run' at /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c:1447:21:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: '__builtin___snprintf_chk' output 31 or more bytes (assuming 1054) into a destination of size 1024
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c: In function 'MeshExtract_run':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c:1688:48: warning: '_pre_simplify_comp' directive output may be truncated writing 18 bytes into a region of size between 0 and 1023 [-Wformat-truncation=]
+ 1688 |             snprintf(path, sizeof(path), "%s/%s_pre_simplify_comp%03zu.obj",
+      |                                                ^~~~~~~~~~~~~~~~~~
+In function 'snprintf',
+    inlined from 'MeshExtract_run' at /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/extract/mesh_extract.c:1688:13:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: '__builtin___snprintf_chk' output 27 or more bytes (assuming 1050) into a destination of size 1024
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+[34/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/split/dev_cut.c.o
+[35/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/split/depth_peel.c.o
+[36/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/split/overlap_quality.c.o
+[37/114] Building C object CMakeFiles/sf_triangle.dir/deps/src/triangle/triangle.c.o
+[38/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/patch_repair.c.o
+[39/114] Linking C static library libsf_triangle.a
+[40/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/orient_mesh.c.o
+[41/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/cvt_remesh.c.o
+[42/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/split/overlap_merge.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_merge.c:1555:12: warning: 'parameterize_repair_disk' defined but not used [-Wunused-function]
+ 1555 | static int parameterize_repair_disk(Arena_T arena,
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_merge.c:1366:12: warning: 'domain_contains' defined but not used [-Wunused-function]
+ 1366 | static int domain_contains(const OMDomain *domain, const double p[2])
+      |            ^~~~~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_merge.c:1115:12: warning: 'find_physical_contact_seed' defined but not used [-Wunused-function]
+ 1115 | static int find_physical_contact_seed(Arena_T arena,
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_merge.c:1052:12: warning: 'triangles_overlap_strict' defined but not used [-Wunused-function]
+ 1052 | static int triangles_overlap_strict(const double *uv,
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_merge.c:1039:12: warning: 'om_faces_share_vertex' defined but not used [-Wunused-function]
+ 1039 | static int om_faces_share_vertex(const int32_t *faces,
+      |            ^~~~~~~~~~~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_merge.c:906:12: warning: 'fit_mask_plane' defined but not used [-Wunused-function]
+  906 | static int fit_mask_plane(Arena_T arena,
+      |            ^~~~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_merge.c:706:12: warning: 'connect_repair_disks' defined but not used [-Wunused-function]
+  706 | static int connect_repair_disks(Arena_T arena,
+      |            ^~~~~~~~~~~~~~~~~~~~
+[43/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/normal_orient.c.o
+[44/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/component_cull.c.o
+[45/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/dev_gate.c.o
+[46/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/manifold_guard.c.o
+[47/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/rvd_clip.c.o
+[48/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/chart_lineage.c.o
+[49/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/split/overlap_sep.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_sep.c: In function 'detect_overlaps':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_sep.c:497:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  497 |             if (x < fminx) fminx = x; if (x > fmaxx) fmaxx = x;
+      |             ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_sep.c:497:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  497 |             if (x < fminx) fminx = x; if (x > fmaxx) fmaxx = x;
+      |                                       ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_sep.c:498:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  498 |             if (y < fminy) fminy = y; if (y > fmaxy) fmaxy = y;
+      |             ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_sep.c:498:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  498 |             if (y < fminy) fminy = y; if (y > fmaxy) fmaxy = y;
+      |                                       ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_sep.c:504:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  504 |         if (ix0 < 0) ix0 = 0; if (ix1 >= nx) ix1 = nx - 1;
+      |         ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_sep.c:504:31: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  504 |         if (ix0 < 0) ix0 = 0; if (ix1 >= nx) ix1 = nx - 1;
+      |                               ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_sep.c:505:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  505 |         if (iy0 < 0) iy0 = 0; if (iy1 >= ny) iy1 = ny - 1;
+      |         ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_sep.c:505:31: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  505 |         if (iy0 < 0) iy0 = 0; if (iy1 >= ny) iy1 = ny - 1;
+      |                               ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_sep.c:531:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  531 |             if (x < fminx) fminx = x; if (x > fmaxx) fmaxx = x;
+      |             ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_sep.c:531:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  531 |             if (x < fminx) fminx = x; if (x > fmaxx) fmaxx = x;
+      |                                       ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_sep.c:532:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  532 |             if (y < fminy) fminy = y; if (y > fmaxy) fmaxy = y;
+      |             ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_sep.c:532:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  532 |             if (y < fminy) fminy = y; if (y > fmaxy) fmaxy = y;
+      |                                       ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_sep.c:538:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  538 |         if (ix0 < 0) ix0 = 0; if (ix1 >= nx) ix1 = nx - 1;
+      |         ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_sep.c:538:31: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  538 |         if (ix0 < 0) ix0 = 0; if (ix1 >= nx) ix1 = nx - 1;
+      |                               ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_sep.c:539:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  539 |         if (iy0 < 0) iy0 = 0; if (iy1 >= ny) iy1 = ny - 1;
+      |         ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_sep.c:539:31: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  539 |         if (iy0 < 0) iy0 = 0; if (iy1 >= ny) iy1 = ny - 1;
+      |                               ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_sep.c: At top level:
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/split/overlap_sep.c:973:12: warning: 'merge_raw_volume_fit' defined but not used [-Wunused-function]
+  973 | static int merge_raw_volume_fit(Arena_T arena,
+      |            ^~~~~~~~~~~~~~~~~~~~
+[50/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/ball_pivot.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/ball_pivot.c: In function 'grid_build':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/ball_pivot.c:402:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  402 |         if (V[i].z<zmin)zmin=V[i].z; if (V[i].z>zmax)zmax=V[i].z;
+      |         ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/ball_pivot.c:402:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  402 |         if (V[i].z<zmin)zmin=V[i].z; if (V[i].z>zmax)zmax=V[i].z;
+      |                                      ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/ball_pivot.c:403:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  403 |         if (V[i].y<ymin)ymin=V[i].y; if (V[i].y>ymax)ymax=V[i].y;
+      |         ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/ball_pivot.c:403:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  403 |         if (V[i].y<ymin)ymin=V[i].y; if (V[i].y>ymax)ymax=V[i].y;
+      |                                      ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/ball_pivot.c:404:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  404 |         if (V[i].x<xmin)xmin=V[i].x; if (V[i].x>xmax)xmax=V[i].x;
+      |         ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/ball_pivot.c:404:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  404 |         if (V[i].x<xmin)xmin=V[i].x; if (V[i].x>xmax)xmax=V[i].x;
+      |                                      ^~
+[51/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/seam_planes.c.o
+[52/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/seam_refine.c.o
+[53/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/pinhole_fill.c.o
+[54/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/seam_weld.c.o
+[55/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/seam_hole_fill.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/seam_hole_fill.c: In function 'SeamHoleFill_process':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/seam_hole_fill.c:259:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  259 |             if (b0!=a0 || b1!=a1) break; j++;
+      |             ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/seam_hole_fill.c:259:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  259 |             if (b0!=a0 || b1!=a1) break; j++;
+      |                                          ^
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/seam_hole_fill.c:342:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  342 |             if (c < mn[a]) mn[a] = c; if (c > mx[a]) mx[a] = c;
+      |             ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/seam_hole_fill.c:342:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  342 |             if (c < mn[a]) mn[a] = c; if (c > mx[a]) mx[a] = c;
+      |                                       ^~
+[56/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/sheet_reweld.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/sheet_reweld.c:342:45: warning: "/*" within comment [-Wcomment]
+  342 |  * else flat y=0, normal +y. Returns via *nv/*nf (advanced). */
+      |                                              
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/sheet_reweld.c: In function 'SheetReweld_selftest':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/sheet_reweld.c:387:15: warning: variable 'V' set but not used [-Wunused-but-set-variable]
+  387 |         float V[9*3]; int32_t F[3*3];
+      |               ^
+[57/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/seam_band_cvt.c.o
+[58/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/fold_cleanup.c.o
+[59/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/chart_bridge_forest.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/chart_bridge_forest.c: In function 'cbf_filter_round':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/chart_bridge_forest.c:1391:25: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1391 |                         if(x<lo[d])lo[d]=x;if(x>hi[d])hi[d]=x;
+      |                         ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/chart_bridge_forest.c:1391:44: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1391 |                         if(x<lo[d])lo[d]=x;if(x>hi[d])hi[d]=x;
+      |                                            ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/chart_bridge_forest.c:1446:25: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1446 |                         if(x<lo[d])lo[d]=x;if(x>hi[d])hi[d]=x;
+      |                         ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/chart_bridge_forest.c:1446:44: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1446 |                         if(x<lo[d])lo[d]=x;if(x>hi[d])hi[d]=x;
+      |                                            ^~
+[60/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/chart_zipper.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/chart_zipper.c: In function 'cz_generate_direction':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/chart_zipper.c:694:17: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  694 |                 if(i<dmin[tc])dmin[tc]=i;if(i>dmax[tc])dmax[tc]=i;
+      |                 ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/chart_zipper.c:694:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  694 |                 if(i<dmin[tc])dmin[tc]=i;if(i>dmax[tc])dmax[tc]=i;
+      |                                          ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/chart_zipper.c: In function 'cz_process_transactions':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/chart_zipper.c:1195:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1195 |     if(out_faces)*out_faces=NULL;if(out_nf)*out_nf=0;if(out_n_bridge)*out_n_bridge=0;
+      |     ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/chart_zipper.c:1195:34: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1195 |     if(out_faces)*out_faces=NULL;if(out_nf)*out_nf=0;if(out_n_bridge)*out_n_bridge=0;
+      |                                  ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/chart_zipper.c:1267:17: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1267 |                 if(q<mn[d])mn[d]=q;if(q>mx[d])mx[d]=q;
+      |                 ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/chart_zipper.c:1267:36: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1267 |                 if(q<mn[d])mn[d]=q;if(q>mx[d])mx[d]=q;
+      |                                    ^~
+[61/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/orient_weld.c.o
+[62/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/stream_weld_format.c.o
+[63/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/topology/mesh_topo.c.o
+[64/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/weld_cleanup.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/weld_cleanup.c: In function 'angle_at':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/weld_cleanup.c:190:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  190 |     if (cs>1.0f) cs=1.0f; if (cs<-1.0f) cs=-1.0f;
+      |     ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/weld_cleanup.c:190:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  190 |     if (cs>1.0f) cs=1.0f; if (cs<-1.0f) cs=-1.0f;
+      |                           ^~
+[65/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/intersection_cleanup.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/intersection_cleanup.c: In function 'IntersectionCleanup_cross_budget':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/intersection_cleanup.c:582:5: warning: missing initializer for field 'candidate_a' of 'ClearancePair' [-Wmissing-field-initializers]
+  582 |     ClearancePair p={{av,bv},{af,bf},{ab,bb},0,0,NULL};
+      |     ^~~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/intersection_cleanup.c:480:14: note: 'candidate_a' declared here
+  480 |     int32_t *candidate_a,*candidate_b;
+      |              ^~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/intersection_cleanup.c: In function 'IntersectionCleanup_partition_budget':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/intersection_cleanup.c:608:5: warning: missing initializer for field 'candidate_a' of 'ClearancePair' [-Wmissing-field-initializers]
+  608 |     ClearancePair p={{verts,verts},{faces,faces},{budget,budget},0,0,owner};
+      |     ^~~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/intersection_cleanup.c:480:14: note: 'candidate_a' declared here
+  480 |     int32_t *candidate_a,*candidate_b;
+      |              ^~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/intersection_cleanup.c: In function 'IntersectionCleanup_selftest':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/intersection_cleanup.c:1913:17: warning: missing initializer for field 'candidate_a' of 'ClearancePair' [-Wmissing-field-initializers]
+ 1913 |                 {expected,same ? expected : expected+N},8,0,same ? owner : NULL};
+      |                 ^
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/intersection_cleanup.c:480:14: note: 'candidate_a' declared here
+  480 |     int32_t *candidate_a,*candidate_b;
+      |              ^~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/intersection_cleanup.c:1918:21: warning: missing initializer for field 'candidate_a' of 'ClearancePair' [-Wmissing-field-initializers]
+ 1918 |                     {actual,same ? actual : actual+N},8,0,same ? owner : NULL};
+      |                     ^
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/remesh/intersection_cleanup.c:480:14: note: 'candidate_a' declared here
+  480 |     int32_t *candidate_a,*candidate_b;
+      |              ^~~~~~~~~~~
+[66/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/remesh/boundary_arc_weld.c.o
+[67/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/flatten/snap_darkcut.c.o
+[68/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/flatten/snap_solve.c.o
+[69/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/topology/developability.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/developability.c: In function 'corner_angle3':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/developability.c:25:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+   25 |     if (q < -1.0) q = -1.0; if (q > 1.0) q = 1.0;
+      |     ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/developability.c:25:29: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+   25 |     if (q < -1.0) q = -1.0; if (q > 1.0) q = 1.0;
+      |                             ^~
+[70/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/flatten/surface_snap.c.o
+[71/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/flatten/snap_quilt.c.o
+[72/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/flatten/disk_topology_repair.c.o
+[73/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/whole/axis_warp.c.o
+[74/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/flatten/recto_refine.c.o
+[75/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/flatten/ribbon_grid_io.c.o
+[76/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/flatten/topology_invariants.c.o
+[77/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/whole/shaft_warp.c.o
+[78/114] Building CXX object CMakeFiles/scrollfiesta_core.dir/src/common/gco_wrap.cpp.o
+[79/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/topology/seam_cut.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c: In function 'corner_angle':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c:97:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+   97 |     if (c>1.0)c=1.0; if(c<-1.0)c=-1.0;
+      |     ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c:97:22: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+   97 |     if (c>1.0)c=1.0; if(c<-1.0)c=-1.0;
+      |                      ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c: In function 'distortion_ri':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c:224:13: warning: this 'while' clause does not guard... [-Wmisleading-indentation]
+  224 |             while(par[x]!=x)x=par[x]; while(par[y]!=y)y=par[y];
+      |             ^~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c:224:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'while'
+  224 |             while(par[x]!=x)x=par[x]; while(par[y]!=y)y=par[y];
+      |                                       ^~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c: In function 'heap_pop':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c:296:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  296 |         if(l<h->n&&h->a[l].d<h->a[s].d)s=l; if(r<h->n&&h->a[r].d<h->a[s].d)s=r;
+      |         ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c:296:45: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  296 |         if(l<h->n&&h->a[l].d<h->a[s].d)s=l; if(r<h->n&&h->a[r].d<h->a[s].d)s=r;
+      |                                             ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c:297:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  297 |         if(s==i)break; HItem t=h->a[s];h->a[s]=h->a[i];h->a[i]=t; i=s; }
+      |         ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c:297:24: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  297 |         if(s==i)break; HItem t=h->a[s];h->a[s]=h->a[i];h->a[i]=t; i=s; }
+      |                        ^~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c: At top level:
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c:1175:7: warning: "/*" within comment [-Wcomment]
+ 1175 |  * *pv/*pnv/*pf/*pnf describe the genus-0 (multi-boundary) mesh, and *paccum
+      |        
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c:1175:12: warning: "/*" within comment [-Wcomment]
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c:1175:16: warning: "/*" within comment [-Wcomment]
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c: In function 'genus_reduce':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c:1206:24: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1206 |                        if (reclaim) Arena_restore(arena,it); break; }
+      |                        ^~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c:1206:62: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1206 |                        if (reclaim) Arena_restore(arena,it); break; }
+      |                                                              ^~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c: At top level:
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/topology/seam_cut.c:610:16: warning: 'overfull_fan_ray' defined but not used [-Wunused-function]
+  610 | static int32_t overfull_fan_ray(Arena_T arena, const Conn *c,
+      |                ^~~~~~~~~~~~~~~~
+[80/114] Building CXX object CMakeFiles/scrollfiesta_core.dir/deps/src/attene-predicates/uinteger.cpp.o
+[81/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/pipeline/pipeline_cube.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c: In function 'pipeline_process_cube':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:899:13: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+  899 |             for (size_t _i = 0; _i < cnt; _i++) na[_i].self = &na[_i]; acc = na; \
+      |             ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:904:40: note: in expansion of macro 'DP_ENSURE'
+  904 |         #define DP_EMIT(MSH, CLD) do { DP_ENSURE();                             \
+      |                                        ^~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:928:21: note: in expansion of macro 'DP_EMIT'
+  928 |                     DP_EMIT(pieces[k], zerocl);
+      |                     ^~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:899:72: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+  899 |             for (size_t _i = 0; _i < cnt; _i++) na[_i].self = &na[_i]; acc = na; \
+      |                                                                        ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:904:40: note: in expansion of macro 'DP_ENSURE'
+  904 |         #define DP_EMIT(MSH, CLD) do { DP_ENSURE();                             \
+      |                                        ^~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:928:21: note: in expansion of macro 'DP_EMIT'
+  928 |                     DP_EMIT(pieces[k], zerocl);
+      |                     ^~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:899:13: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+  899 |             for (size_t _i = 0; _i < cnt; _i++) na[_i].self = &na[_i]; acc = na; \
+      |             ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:904:40: note: in expansion of macro 'DP_ENSURE'
+  904 |         #define DP_EMIT(MSH, CLD) do { DP_ENSURE();                             \
+      |                                        ^~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:934:17: note: in expansion of macro 'DP_EMIT'
+  934 |                 DP_EMIT(*cm, cl ? *cl : zerocl);
+      |                 ^~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:899:72: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+  899 |             for (size_t _i = 0; _i < cnt; _i++) na[_i].self = &na[_i]; acc = na; \
+      |                                                                        ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:904:40: note: in expansion of macro 'DP_ENSURE'
+  904 |         #define DP_EMIT(MSH, CLD) do { DP_ENSURE();                             \
+      |                                        ^~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:934:17: note: in expansion of macro 'DP_EMIT'
+  934 |                 DP_EMIT(*cm, cl ? *cl : zerocl);
+      |                 ^~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:1000:13: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+ 1000 |             for (size_t _i = 0; _i < cnt; _i++) na[_i].self = &na[_i]; acc = na; \
+      |             ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:1005:40: note: in expansion of macro 'DC_ENSURE'
+ 1005 |         #define DC_EMIT(MSH, CLD) do { DC_ENSURE();                             \
+      |                                        ^~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:1055:29: note: in expansion of macro 'DC_EMIT'
+ 1055 |                             DC_EMIT(rmesh[k], rcl ? rcl[k] : zerocl);
+      |                             ^~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:1000:72: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+ 1000 |             for (size_t _i = 0; _i < cnt; _i++) na[_i].self = &na[_i]; acc = na; \
+      |                                                                        ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:1005:40: note: in expansion of macro 'DC_ENSURE'
+ 1005 |         #define DC_EMIT(MSH, CLD) do { DC_ENSURE();                             \
+      |                                        ^~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:1055:29: note: in expansion of macro 'DC_EMIT'
+ 1055 |                             DC_EMIT(rmesh[k], rcl ? rcl[k] : zerocl);
+      |                             ^~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:1000:13: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+ 1000 |             for (size_t _i = 0; _i < cnt; _i++) na[_i].self = &na[_i]; acc = na; \
+      |             ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:1005:40: note: in expansion of macro 'DC_ENSURE'
+ 1005 |         #define DC_EMIT(MSH, CLD) do { DC_ENSURE();                             \
+      |                                        ^~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:1069:17: note: in expansion of macro 'DC_EMIT'
+ 1069 |                 DC_EMIT(*cm, cl ? *cl : zerocl);
+      |                 ^~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:1000:72: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+ 1000 |             for (size_t _i = 0; _i < cnt; _i++) na[_i].self = &na[_i]; acc = na; \
+      |                                                                        ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:1005:40: note: in expansion of macro 'DC_ENSURE'
+ 1005 |         #define DC_EMIT(MSH, CLD) do { DC_ENSURE();                             \
+      |                                        ^~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/pipeline/pipeline_cube.c:1069:17: note: in expansion of macro 'DC_EMIT'
+ 1069 |                 DC_EMIT(*cm, cl ? *cl : zerocl);
+      |                 ^~~~~~~
+[82/114] Building CXX object CMakeFiles/scrollfiesta_core.dir/deps/src/attene-predicates/ieee_binary.cpp.o
+[83/114] Building CXX object CMakeFiles/scrollfiesta_core.dir/docs/research/gco-v3.0/LinkedBlockList.cpp.o
+[84/114] Building C object CMakeFiles/cube_mesh.dir/src/main.c.o
+[85/114] Building CXX object CMakeFiles/scrollfiesta_core.dir/src/holefill/clipper2_wrap.cpp.o
+[86/114] Building C object CMakeFiles/scrollfiesta_core.dir/src/holefill/hole_fill.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/holefill/hole_fill.c:621:12: warning: 'is_interior_hole' defined but not used [-Wunused-function]
+  621 | static int is_interior_hole(const int32_t *loop_verts, size_t n_loop_verts,
+      |            ^~~~~~~~~~~~~~~~
+[87/114] Building C object CMakeFiles/sheet_decouple.dir/src/tools/sheet_decouple.c.o
+[88/114] Building C object CMakeFiles/grid_pipeline.dir/src/tools/grid_pipeline.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/tools/grid_pipeline.c: In function 'main':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/tools/grid_pipeline.c:1114:24: warning: '.log' directive output may be truncated writing 4 bytes into a region of size between 0 and 1023 [-Wformat-truncation=]
+ 1114 |                  "%s/%s.log", log_dir, jobs[i].cube_id);
+      |                        ^~~~
+In file included from /usr/include/stdio.h:980,
+                 from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/tools/../common/ves_platform.h:21,
+                 from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/tools/grid_pipeline.c:31:
+In function 'snprintf',
+    inlined from 'main' at /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/tools/grid_pipeline.c:1113:9:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: '__builtin___snprintf_chk' output 6 or more bytes (assuming 1029) into a destination of size 1024
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/tools/grid_pipeline.c: In function 'main':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/tools/grid_pipeline.c:1348:23: warning: '/' directive output may be truncated writing 1 byte into a region of size between 0 and 1023 [-Wformat-truncation=]
+ 1348 |                 "%s/%s/%s_step12_final/%s_step12_final_all.vmesh",
+      |                       ^
+In function 'snprintf',
+    inlined from 'main' at /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/tools/grid_pipeline.c:1347:13:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: '__builtin___snprintf_chk' output 40 or more bytes (assuming 1063) into a destination of size 1024
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/tools/grid_pipeline.c: In function 'main':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/tools/grid_pipeline.c:1351:23: warning: '/' directive output may be truncated writing 1 byte into a region of size between 0 and 1023 [-Wformat-truncation=]
+ 1351 |                 "%s/%s/%s_step12_final/%s_step12_final_all.vmesh",
+      |                       ^
+In function 'snprintf',
+    inlined from 'main' at /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/tools/grid_pipeline.c:1350:13:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: '__builtin___snprintf_chk' output 40 or more bytes (assuming 1063) into a destination of size 1024
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/tools/grid_pipeline.c: In function 'main':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/tools/grid_pipeline.c:498:24: warning: '__builtin___snprintf_chk' output may be truncated before the last format character [-Wformat-truncation=]
+  498 |                  "%s/%s", pred_dir, de->d_name);
+      |                        ^
+In function 'snprintf',
+    inlined from 'scan_cubes' at /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/tools/grid_pipeline.c:497:9,
+    inlined from 'main' at /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/tools/grid_pipeline.c:1016:9:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: '__builtin___snprintf_chk' output 2 or more bytes (assuming 1025) into a destination of size 1024
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+[89/114] Building CXX object CMakeFiles/scrollfiesta_core.dir/src/common/attene_predicates_wrap.cpp.o
+[90/114] Building C object CMakeFiles/sheet_decouple.dir/src/decouple/dc_fields.c.o
+[91/114] Building C object CMakeFiles/sheet_decouple.dir/src/decouple/dc_window.c.o
+[92/114] Building CXX object CMakeFiles/scrollfiesta_core.dir/docs/research/gco-v3.0/GCoptimization.cpp.o
+[93/114] Building C object CMakeFiles/sheet_decouple.dir/src/decouple/dc_match.c.o
+In function 'local_score',
+    inlined from 'DcMatch_run' at /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/decouple/dc_match.c:145:36:
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/decouple/dc_match.c:80:108: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+   80 |         for (int i = 0; i < n_dec; i++) if (dec[i] == m->pair[k][0] || dec[i] == m->pair[k][1]) matched[i] = 1;
+      |                                                                                                 ~~~~~~~~~~~^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/decouple/dc_match.c: In function 'DcMatch_run':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/decouple/dc_match.c:78:12: note: at offset 7 into destination object 'matched' of size 7
+   78 |     int8_t matched[DC_REGION_MAX_PORTS + 1]; memset(matched, 0, sizeof matched);     /* by place among the decidable ports */
+      |            ^~~~~~~
+[94/114] Building C object CMakeFiles/sheet_decouple.dir/src/decouple/dc_stack.c.o
+[95/114] Building C object CMakeFiles/sheet_decouple.dir/src/decouple/dc_solve.c.o
+In file included from /usr/include/string.h:548,
+                 from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/decouple/dc_solve.c:8:
+In function 'memcpy',
+    inlined from 'DcSolve_run' at /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/decouple/dc_solve.c:273:50:
+/usr/include/x86_64-linux-gnu/bits/string_fortified.h:29:10: warning: '__builtin___memcpy_chk' specified bound between 18446744065119617024 and 18446744073709551612 exceeds maximum object size 9223372036854775807 [-Wstringop-overflow=]
+   29 |   return __builtin___memcpy_chk (__dest, __src, __len,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   30 |                                  __glibc_objsize0 (__dest));
+      |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~
+[96/114] Building C object CMakeFiles/sheet_decouple.dir/src/decouple/dc_ledger.c.o
+[97/114] Building C object CMakeFiles/sheet_decouple.dir/src/decouple/dc_layers.c.o
+[98/114] Building C object CMakeFiles/sheet_decouple.dir/src/decouple/dc_paint.c.o
+[99/114] Building C object CMakeFiles/sheet_decouple.dir/src/common/edt3d.c.o
+[100/114] Building C object CMakeFiles/sheet_decouple.dir/src/decouple/dc_tiles.c.o
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/decouple/dc_tiles.c: In function 'DcTiles_run.constprop':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/decouple/dc_tiles.c:209:53: warning: '%zu' directive output may be truncated writing between 1 and 20 bytes into a region of size between 1 and 83 [-Wformat-truncation=]
+  209 |         snprintf(tag, sizeof tag, " tile %s (%zu of %zu)", name, k + 1, nt);
+      |                                                     ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/decouple/dc_tiles.c:209:35: note: directive argument in the range [1, 18446744073709551615]
+  209 |         snprintf(tag, sizeof tag, " tile %s (%zu of %zu)", name, k + 1, nt);
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/stdio.h:980,
+                 from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/decouple/../common/except.h:5,
+                 from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/decouple/../common/arena.h:6,
+                 from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/decouple/dc_window.h:15,
+                 from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/decouple/dc_tiles.h:26,
+                 from /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/decouple/dc_tiles.c:2:
+In function 'snprintf',
+    inlined from 'DcTiles_run.constprop' at /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/decouple/dc_tiles.c:209:9:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: '__builtin___snprintf_chk' output between 16 and 117 bytes into a destination of size 96
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/decouple/dc_tiles.c: In function 'DcTiles_run':
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/decouple/dc_tiles.c:209:53: warning: '%zu' directive output may be truncated writing between 1 and 20 bytes into a region of size between 1 and 83 [-Wformat-truncation=]
+  209 |         snprintf(tag, sizeof tag, " tile %s (%zu of %zu)", name, k + 1, nt);
+      |                                                     ^~~
+/tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/decouple/dc_tiles.c:209:35: note: directive argument in the range [1, 18446744073709551615]
+  209 |         snprintf(tag, sizeof tag, " tile %s (%zu of %zu)", name, k + 1, nt);
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~
+In function 'snprintf',
+    inlined from 'DcTiles_run' at /tmp/claude-0/s/754604028403/scratchpad/ext/scrollfiesta_public/src/decouple/dc_tiles.c:209:9:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: '__builtin___snprintf_chk' output between 16 and 117 bytes into a destination of size 96
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+[101/114] Building CXX object CMakeFiles/scrollfiesta_core.dir/src/split/multicut_wrap.cpp.o
+[102/114] Building C object CMakeFiles/grid_weld.dir/src/tools/grid_weld.c.o
+[103/114] Building C object CMakeFiles/sheet_decouple.dir/src/decouple/dc_tangle.c.o
+[104/114] Building C object CMakeFiles/sheet_decouple.dir/src/decouple/dc_stitch.c.o
+[105/114] Building CXX object clipper2/CMakeFiles/Clipper2.dir/Clipper2Lib/src/clipper.offset.cpp.o
+[106/114] Building CXX object clipper2/CMakeFiles/Clipper2.dir/Clipper2Lib/src/clipper.rectclip.cpp.o
+[107/114] Building CXX object clipper2/CMakeFiles/Clipper2.dir/Clipper2Lib/src/clipper.triangulation.cpp.o
+[108/114] Building CXX object clipper2/CMakeFiles/Clipper2.dir/Clipper2Lib/src/clipper.engine.cpp.o
+[109/114] Linking CXX static library clipper2/libClipper2.a
+[110/114] Linking CXX static library libscrollfiesta_core.a
+[111/114] Linking CXX executable sheet_decouple
+[112/114] Linking CXX executable grid_pipeline
+[113/114] Linking CXX executable grid_weld
+[114/114] Linking CXX executable cube_mesh

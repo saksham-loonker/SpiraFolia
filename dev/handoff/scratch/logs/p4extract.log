@@ -1,0 +1,5 @@
+[  381.2s] slab 1/3: 6156883 patches 2.7 GB
+[  755.1s] slab 2/3: 6144822 patches 2.8 GB
+[ 1122.0s] slab 3/3: 6276162 patches 2.8 GB
+/usr/local/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 3 leaked semaphore objects to clean up at shutdown: {'/mp-aj49ito6', '/mp-8jl2idp0', '/mp-8i1xpehh'}
+  warnings.warn(

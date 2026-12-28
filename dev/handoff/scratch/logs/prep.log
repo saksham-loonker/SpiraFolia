@@ -1,0 +1,40 @@
+(128, 2464, 2880) 29 s
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/754604028403/scratchpad/work/getfib.py", line 7, in <module>
+    print(P.shape,'%.0f s'%(time.time()-t)); m=P>0; print('presence>0 %.3f >64 %.3f >128 %.3f'%(m.mean(),(P>64).mean(),(P>128).mean()),np.percentile(P[m][::1000],[5,25,50,75,95])); q=P>128; print('nx',np.percentile(X[q][::1000],[0,5,50,95,100]),'ny',np.percentile(Y[q][::1000],[0,5,50,95,100]))
+                                                    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+8576 191066
+fibre points 1.05e+07, on a patch 0.62; vertical share 0.49
+fibre points with truth 6.19e+05
+horizontal   0.2 mm apart:   240009 pairs, fibre right 0.990, solver right 0.987; solver leaves the fibre 0.011, then the fibre is right 0.621, solver right 0.334
+horizontal   0.6 mm apart:   178976 pairs, fibre right 0.979, solver right 0.971; solver leaves the fibre 0.029, then the fibre is right 0.610, solver right 0.330
+horizontal   1.9 mm apart:   119550 pairs, fibre right 0.957, solver right 0.924; solver leaves the fibre 0.074, then the fibre is right 0.702, solver right 0.253
+horizontal   5.8 mm apart:    67564 pairs, fibre right 0.934, solver right 0.831; solver leaves the fibre 0.168, then the fibre is right 0.786, solver right 0.175
+horizontal  19.2 mm apart:    19651 pairs, fibre right 0.854, solver right 0.572; solver leaves the fibre 0.444, then the fibre is right 0.801, solver right 0.165
+vertical     0.2 mm apart:   150580 pairs, fibre right 0.981, solver right 0.987; solver leaves the fibre 0.018, then the fibre is right 0.308, solver right 0.642
+vertical     0.6 mm apart:    86072 pairs, fibre right 0.947, solver right 0.970; solver leaves the fibre 0.047, then the fibre is right 0.226, solver right 0.710
+vertical     1.9 mm apart:    24075 pairs, fibre right 0.913, solver right 0.948; solver leaves the fibre 0.085, then the fibre is right 0.246, solver right 0.657
+vertical     5.8 mm apart:     1118 pairs, fibre right 0.827, solver right 0.800; solver leaves the fibre 0.237, then the fibre is right 0.487, solver right 0.370
+vertical    19.2 mm apart:      645 pairs, fibre right 0.555, solver right 0.710; solver leaves the fibre 0.352, then the fibre is right 0.207, solver right 0.648
+353272 groups 24 s
+(128, 2464, 2880) 23 s
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/754604028403/scratchpad/work/getfib.py", line 7, in <module>
+    print(P.shape,'%.0f s'%(time.time()-t)); m=P>0; print('presence>0 %.3f >64 %.3f >128 %.3f'%(m.mean(),(P>64).mean(),(P>128).mean()),np.percentile(P[m][::1000],[5,25,50,75,95])); q=P>128; print('nx',np.percentile(X[q][::1000],[0,5,50,95,100]),'ny',np.percentile(Y[q][::1000],[0,5,50,95,100]))
+                                                    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+8832 196570
+fibre points 1.07e+07, on a patch 0.61; vertical share 0.47
+fibre points with truth 5.86e+05
+horizontal   0.2 mm apart:   217503 pairs, fibre right 0.991, solver right 0.990; solver leaves the fibre 0.012, then the fibre is right 0.517, solver right 0.427
+horizontal   0.6 mm apart:   161840 pairs, fibre right 0.982, solver right 0.973; solver leaves the fibre 0.028, then the fibre is right 0.630, solver right 0.324
+horizontal   1.9 mm apart:   112396 pairs, fibre right 0.963, solver right 0.927; solver leaves the fibre 0.068, then the fibre is right 0.746, solver right 0.214
+horizontal   5.8 mm apart:    63511 pairs, fibre right 0.939, solver right 0.815; solver leaves the fibre 0.178, then the fibre is right 0.835, solver right 0.136
+horizontal  19.2 mm apart:    18172 pairs, fibre right 0.881, solver right 0.565; solver leaves the fibre 0.417, then the fibre is right 0.864, solver right 0.107
+vertical     0.2 mm apart:   149727 pairs, fibre right 0.980, solver right 0.989; solver leaves the fibre 0.019, then the fibre is right 0.234, solver right 0.705
+vertical     0.6 mm apart:    83208 pairs, fibre right 0.941, solver right 0.970; solver leaves the fibre 0.050, then the fibre is right 0.190, solver right 0.749
+vertical     1.9 mm apart:    22630 pairs, fibre right 0.922, solver right 0.950; solver leaves the fibre 0.080, then the fibre is right 0.280, solver right 0.634
+vertical     5.8 mm apart:     2183 pairs, fibre right 0.969, solver right 0.857; solver leaves the fibre 0.132, then the fibre is right 0.924, solver right 0.076
+vertical    19.2 mm apart:      544 pairs, fibre right 0.932, solver right 0.619; solver leaves the fibre 0.397, then the fibre is right 0.894, solver right 0.106
+414486 groups 22 s

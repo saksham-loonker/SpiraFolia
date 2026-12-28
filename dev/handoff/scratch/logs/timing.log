@@ -1,0 +1,7 @@
+PHerc0139_3 untangler rc=0 s=25
+PHerc0139_3 timing nodes 170734 optimal True sheets 49 bridged 0.017 {'surfels': 5.5, 'graph': 3.7, 'solve': 29.0, 'field': 4.1, 'mesh': 6.6, 'flatten': 19.1} total 68.0
+PHerc0814_5 untangler rc=0 s=42
+PHerc0814_5 timing nodes 180771 optimal True sheets 80 bridged 0.040 {'surfels': 6.2, 'graph': 3.4, 'solve': 78.6, 'field': 4.7, 'mesh': 5.4, 'flatten': 19.1} total 117.4
+PHerc1447_4 untangler rc=0 s=19
+PHerc1447_4 timing nodes 178771 optimal True sheets 48 bridged 0.008 {'surfels': 5.2, 'graph': 3.1, 'solve': 27.4, 'field': 4.1, 'mesh': 6.7, 'flatten': 20.2} total 66.7
+done
