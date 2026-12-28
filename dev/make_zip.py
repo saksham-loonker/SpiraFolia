@@ -2,7 +2,7 @@
 
 python dev/make_zip.py NAME SURFACES RELATIVE_WINDINGS README_TXT OUT_DIR
 
-Every file of SURFACES goes in, except part.tif (an internal index of foliation-confidence).
+Every file of SURFACES goes in, except part.tif and confidence_parts.npz (internal files of foliation-confidence).
 Prints the sha256 of the zip.
 """
 import hashlib
@@ -20,7 +20,7 @@ def main(name, surfaces, rel, readme, out):
         for root, dirs, files in os.walk(surfaces):
             dirs.sort()
             for f in sorted(files):
-                if f == 'part.tif':
+                if f in ('part.tif', 'confidence_parts.npz'):
                     continue
                 full = os.path.join(root, f)
                 z.write(full, f'{name}/surfaces/' + os.path.relpath(full, surfaces))

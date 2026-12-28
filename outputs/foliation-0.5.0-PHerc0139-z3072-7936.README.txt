@@ -13,11 +13,16 @@ surfaces/wNNN_R/      piece R of turn NNN, largest first, as tifxyz: x.tif, y.ti
                       prediction above, -1 where there is no surface), meta.json (format tifxyz, scale 0.05 = one node
                       every 20 voxels, uuid, bbox, and under "foliation": turn, height range, area, bridged share,
                       flattening distortion), support.tif (255 where the prediction supports the surface, 0 where a
-                      hole was bridged).
-surfaces/turns.json   the same numbers for every piece.
+                      hole was bridged), confidence.tif (float32, -1 where there is no surface: the exact slip
+                      margin under the vertex per ridge point of the set it moves, from foliation-confidence; higher
+                      means a wrong wrap number would cost more energy; a margin, not a probability).
+surfaces/turns.json   the same numbers for every piece, and per piece "margin" (least extra energy if the piece moved
+                      by one wrap, exact), "confidence" (margin per ridge point) and "unverified" (not the largest
+                      piece of its turn).
 relative_windings.json  constraints for the team's spiral fit (vc_pointcollections JSON version 1), made from these
                       surfaces by foliation-pcl: points where the surfaces cross rays from the axis, with their winding
-                      as wind_a. Relative: one number for the whole region is free.
+                      as wind_a, and per point "confidence" (as confidence.tif), per collection its smallest
+                      (metadata.confidence). Relative: one number for the whole region is free.
 
 Turn numbers
 Numbers count from the innermost turn of this region, not from the scroll's own first wrap. The axis is
@@ -30,7 +35,10 @@ one offset per group of wraps for the whole height: 74.8% of the points covered 
 covered points on a surface with the right turn number, 99.3% at most one off. The same rule gives sheetwalk's published
 surfaces 67.7% and 88.8%, and turncount, run unmodified on this region, 65.8% and 61.6%.
 The constraints: of 54,280 neighbouring pairs near the traces, 91.6% have the right wrap difference, 99.35% at most one off.
-Smaller pieces of a turn are not always on the same wrap as the largest piece.
+Smaller pieces of a turn are not always on the same wrap as the largest piece. They are marked "unverified" in turns.json.
+Confidence (README result 6): on the hand-made segments of Scroll 1 at z 8320 and z 9984, points with higher
+confidence were more often right (area under the curve 0.73 and 0.67 per vertex); its clearest use is to flag the
+weakest tenth. Not tested at any other height or on PHerc0139.
 
 Checked with the team's tools
 All 450 surfaces load in vc_reader (villa) with the same points as the raw files. vc_object_ingest took the surfaces and
@@ -41,5 +49,8 @@ Made with (equivalent commands; the run itself reused the patches of the 0.5.0 r
 foliation-scroll (prediction above) --origin 3072 2048 1280 --size 4864 2816 3712 --umbilicus bench/PHerc0139_axis_9um.json
 then foliation-pcl surfaces pcl --umbilicus bench/PHerc0139_axis_9um.json --hand -1
 On 4 CPU cores: 68 minutes to write the surfaces from the solved numbers, peak 7.7 GB.
+Then foliation-confidence WORK surfaces --umbilicus AXIS (WORK: the solve's folder; it solves again, checks that the
+wrap numbers are identical to the written ones, and adds the confidence), and foliation-pcl again: its points and
+windings are unchanged, only the confidence was added.
 
 Licence: MIT, as the code. The prediction is Vesuvius Challenge open data.
