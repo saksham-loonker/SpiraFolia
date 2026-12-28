@@ -194,19 +194,19 @@ The differences are 0.1 to 0.3 points, mostly in favour of leaving it off. The o
 
 *Scroll 1, z 8320 to 9088 (0.4.0): turns 28 to 37 as `foliation-scroll` wrote them. Grey is the scan; black is the scroll team's published 3D ink prediction (`ink3d-20260428123845-v3-78k-fullsup`), strongest value within 8 voxels of the surface. The ink detection is theirs, and the figure proposes no reading and claims no new text.*
 
-### 6. Confidence and the smaller pieces of a turn (development heights only)
+### 6. Confidence and the smaller pieces of a turn (chosen at the development heights, tested once at z 15232)
 
 **Smaller pieces.** Each turn is written as its largest piece (`wNNN_0`) and sometimes smaller ones. The largest pieces hold 73.9% and 76.2% of the area at z 8320 and 9984. Re-scored with the largest piece of each turn alone, right of covered points goes from 97.38% to 97.45% (z 8320) and from 90.31% to 90.49% (z 9984), but right of all points falls from 78.53% to 77.47% and from 66.10% to 65.71%. The points on smaller pieces are right at 92.5% and 68.1%, against 97.4% and 90.5% on the largest pieces (`bench/pieces.py`). Dropping them would lose more right points than wrong ones, so they stay, marked `unverified` in `turns.json`. No rule that drops or renumbers them was found that helps both heights.
 
 **Confidence.** `foliation-confidence` turns the exact slip margin of method A into a number for every piece and every vertex without changing any wrap number. It solves the region again, checks that the labels are identical to the written ones, and runs one minimum cut per piece and per part of a piece (the patches of a piece on one sheet, at least 150 ridge points). It writes `confidence.tif` per piece, `confidence` and `margin` per piece in `turns.json`, and point weights in `relative_windings.json`. At the two development heights it took 52 minutes and 2 hours, at a peak of 5.4 and 6.4 GB.
 
-| test against the hand-made segments | z 8320 | z 9984 |
-|---|---|---|
-| raw margin, area under the curve per vertex / per piece | 0.485 / 0.482 | 0.464 / 0.421 |
-| margin per ridge point (density), per vertex / per piece | **0.732 / 0.729** | **0.666 / 0.684** |
-| points right in the lowest tenth by density / all points | 92.7% / 97.4% | 79.0% / 90.3% |
+| test against the hand-made segments | z 8320 | z 9984 | z 15232 (unseen, once) |
+|---|---|---|---|
+| raw margin, area under the curve per vertex / per piece | 0.485 / 0.482 | 0.464 / 0.421 | not scored |
+| margin per ridge point (density), per vertex / per piece | **0.732 / 0.729** | **0.666 / 0.684** | **0.859 / 0.861** |
+| points right in the lowest tenth by density / all points | 92.7% / 97.4% | 79.0% / 90.3% | 78.1% / 95.1% |
 
-The raw margin did not tell right points from wrong ones at either height. It grows with the size of a piece, and the large pieces are not the more accurate ones. Dividing by size was first seen at z 9984 (0.72 per piece by area). It was then written down as the one candidate, with the rule that it is kept only if it beats 0.5 at both heights, before z 8320 was run. It passed, so the density is the published confidence. It is a proved margin of the energy, not a probability of being right, and it is not monotone: its clearest use is to flag the weakest tenth. Earlier, method A found that the margin separates right from wrong neighbouring pairs better than five disturbed solves (below). That holds for pairs; for whole pieces and vertices only the density does. Not tested at an unseen height.
+The raw margin did not tell right points from wrong ones at either height. It grows with the size of a piece, and the large pieces are not the more accurate ones. Dividing by size was first seen at z 9984 (0.72 per piece by area). It was then written down as the one candidate, with the rule that it is kept only if it beats 0.5 at both heights, before z 8320 was run. It passed, so the density is the published confidence. It is a proved margin of the energy, not a probability of being right, and it is not monotone: its clearest use is to flag the weakest tenth. Earlier, method A found that the margin separates right from wrong neighbouring pairs better than five disturbed solves (below). That holds for pairs; for whole pieces and vertices only the density does. After the downloads were given the density, a test at z 15232 was written down first and then run once. That height was never used to choose anything. The density held there, with an area under the curve of 0.86 per vertex and per piece; the run changed nothing. z 13824 is still to be scored the same way. PHerc0139 is not tested, because `bench/pieces.py` reads only the Scroll 1 references. At z 15232 the smaller pieces were right more often than the largest (97.6% against 95.1% of their points), the opposite of the development heights. They stay marked unverified, as the rule was set at the development heights.
 
 ### 7. Where sheetwalk is right and foliation wrong (development heights only)
 
