@@ -200,3 +200,16 @@ ingest with the team's vc_object_ingest (villa vc_object_store, built here, Open
   - foliation-0.5.0-PHercParis4-z15232-16000: 339 pieces, 339 confidence TIFFs, 38544/38609 points linked, 23202192 bytes, SHA-256 `d1c435dd9c1fbb4aa635fbf7992b174687c9c9eb77f0895d2005134b026226b0`.
   - foliation-0.5.0-PHercParis4-z8320-9088: 370 pieces, 370 confidence TIFFs, 39795/39878 points linked, 25170559 bytes, SHA-256 `54abd546c56c699512353e6ff26e310c9e636c704284eda062df3a7173776545`.
   - foliation-0.5.0-PHercParis4-z9984-10752: 352 pieces, 352 confidence TIFFs, 36320/36441 points linked, 26834767 bytes, SHA-256 `8396792c23dde7ce6949837527be0969146c22e836a5f5357a594cfea2e55301`.
+
+== 2026-12-28 22:43 IST (Asia/Kolkata): Project A gate check at the method freeze ==
+
+Development heights, frozen versus compact (receipts work-cont/A-{8320,9984}-{frozen,compact}.json; identical layer hashes across all 3 x 8 = 24 layer arrays; both solved, certified optimal):
+  z 8320: frozen 799.6 s, peak resident 3,963,478,016 bytes; compact 726.3 s, peak resident 2,875,506,688 bytes; identical: true, arrays 24.
+  z 9984: frozen 2300.1 s, peak resident 4,610,764,800 bytes; compact 1670.8 s, peak resident 3,050,328,064 bytes; identical: true, arrays 24.
+These are independently measured peak-resident figures. They are distinct from the archived solver-only growth (5.37 / 9.35 / 11.69 GB at 19 / 25 / 30 slabs) and its extrapolation to 20-48 GB of solver memory and about 75 GB of disk for the roughly 82-slab whole scroll. No settings were selected from those figures.
+
+PHerc0139 19-slab extraction (work-cont/A-real.log): stopped at slab 11 of 19. There is no solve line and no frozen/compact receipt for z 139, so the label-identity check was not established and the whole-scroll solve was not run.
+
+Gate at the method cutoff (2026-12-29 in Asia/Kolkata): the PHerc0139 identity check did not pass before the freeze, so the compact solver remains unmerged and was never used; no wrap number changed and version 0.5.0 stands.
+
+Unseen evaluations, fixed and single-run, are unchanged: the z 13824 pre-registered confidence score remains unrun (local first slab 6,958,636 patches versus 6,958,585 in the archived extraction; original raw label arrays unavailable, so the required label-identity check could not be established). z 15232 stands at AUC 0.859 per vertex and 0.861 per piece. Losses kept: sheetwalk ahead at both unseen Scroll 1 heights; pherc139-unrolled slightly ahead on PHerc0139.

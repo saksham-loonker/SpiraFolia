@@ -1,0 +1,76 @@
+Title
+SpiraFolia (foliation 0.5.0) | Certified wrap numbering and winding constraints for papyrus surfaces
+
+Code
+https://github.com/saksham-loonker/SpiraFolia (MIT licence; the program is still called foliation)
+Download: 0.5.0 surfaces of PHerc0139, z 3072 to 7936, the test box spanning 46 mm of the scan's 196 mm height (https://github.com/saksham-loonker/SpiraFolia/blob/main/outputs/foliation-0.5.0-PHerc0139-z3072-7936.zip; 450 pieces of 120 turns, 2,173 cm², with the spiral-fit constraints made from them)
+Download: 0.5.0 surfaces of Scroll 1 at four heights, the whole cross-section each (https://github.com/saksham-loonker/SpiraFolia/tree/main/outputs): z 15232 and z 13824 (unseen) and z 9984 and z 8320 (development); 1,398 pieces, 3,613 cm², each set with its constraints and the scores of its region
+
+Related work, read before this text was written
+Most of what foliation does is not new. Fourteen projects were read on 27 December 2026, after 0.5.0 was frozen; the README has a table with each one's real overlap and its own headline numbers with file and line. In short:
+- Exact minimum-cut wrap numbering: lattice-unroll (first, 11 November), windvote, sheetwalk and HerculeX's level mode, which also certifies its optimum. turncount uses minimum cuts but stops early.
+- One joint solve: windvote (a whole scroll), sheetwalk and pherc139-unrolled.
+- Per-turn tifxyz, constraints for the spiral fit and loading in the team's tools: turncount, sheetwalk, windvote, vesuvius-wraps, windcon, curlwind, onesheet and spiral-fit-repair. turncount and sheetwalk ran reduced spiral fits on CPUs. winding-ruler reports that three automatic generators made the fit worse.
+- A lead over the generation 19 fit on hand-placed points: windvote reports 97.4% against 94.2% on 5,960 pairs, and sheetwalk reports one too.
+- Fusing several programs' counts: jury. Ink on other programs' windings: scrollread.
+- The repeated sheet at w045 and w046 of PHerc0139 was reported first in villa issues #1547, #3060 and #3076.
+- Not found in what was read: every 8-voxel patch of the prediction as an unknown of one exact solve; fibre pieces as integer nodes of the same problem; the size-aware second solve; and the exact slip margin as a confidence (one minimum cut in the residual graph, proved from L♮-convexity and checked by brute force). The others' confidences come from disturbed re-solves.
+I read lattice-unroll, turncount, sheetwalk and windvote after most of foliation was written and the others after the freeze; none of their code was copied.
+
+Result 1: ahead of the team's human-guided fit on the hand-placed winding points, at all four heights of Scroll 1
+Share of the team's hand-placed steps where the solved windings agree ("n wraps apart" / "same wrap"; steps in brackets):
+z 15232 (unseen): foliation 95.1% (329) / none placed; fit 84.2% (342)
+z 13824 (unseen): foliation 100% (100) / 100% (218); fit 95.0% (101) / 84.9% (218)
+z 9984 (development): foliation 91.2% (160) / 99.0% (1486); fit 80.1% (171) / 89.5% (1536)
+z 8320 (development): foliation 96.4% (338) / 100% (1088); fit 88.1% (354) / 96.2% (1097)
+"Fit" is generation 19 of the team's whole-scroll spiral fit, scored the same way. A step counts only where both points have a surface nearby: foliation has none at 1 to 19 of the "n wraps apart" points per height and at up to 65 "same wrap" points (z 9984), the fit at 0 to 3 and up to 15. Unseen heights were written down, with their scoring rule, before anything was run there, and each was scored once.
+The fit's published notes (FIT_NOTES.md, lines 15-17 and 98-99) list relative_windings.json and same_windings.json among its inputs. The benchmark reads files of those names from the spiral dataset revision dated 19 October, after the fit of 26 September, so I cannot confirm that they are the same files. foliation uses none of them.
+On the hand-made segments: at z 13824 foliation 88.7% exact and 99.3% within one, the fit 83.0% and 99.1%. At z 15232 the fit is marginally ahead, 92.9% against 92.7% exact. One segment is wrong for about half its points at both unseen heights, where the fit is right.
+
+Result 2: PHerc0139, head to head with three other programs
+Region z 3072 to 7936 (46 mm of 196 mm), in a 2816 by 3712 voxel cross-sectional box. Reference: 1 million points of the team's traces (w023 to w059 without w041 to w046). The rule is the same for every program (bench/surfaces.py): a point is covered if a written surface passes within 3 voxels, and right if the nearest surface has the right turn number. Each program gets one offset per group of wraps for the whole height.
+pherc139-unrolled (published turns, scored on 27 December after the freeze): 77.6% covered, 91.9% of covered points right, 99.3% at most one off, 71.3% of all points right.
+foliation 0.5.0: 74.8% covered, 91.5% right, 99.3% at most one off, 68.4% of all points right.
+sheetwalk (published surfaces): 67.7% covered, 88.8% right, 99.1% at most one off, 60.1% of all points right.
+turncount (unmodified, run by me on this region): 65.8% covered, 61.6% right, 98.9% at most one off, 40.5% of all points right. Its published surfaces: 65.2% and 59.1%.
+pherc139-unrolled is slightly ahead, numbers the whole scroll and set none of its parameters on these traces (it chose its settings with the team's hand-traced fibres). Its turns were read with its own winding number, a quarter turn from foliation's; a test fails with any other start. spiral-fit-repair's and jury's PHerc0139 surfaces were not scored.
+
+Result 3: real use, the outputs load in the team's own tools
+All five rebuilt archives were checked with the team's villa tools built from source. Four include confidence TIFFs and weighted constraints. The z 13824 archive preserves its original surfaces and winding export. The repository gives the validation counts and complete checksums.
+Surfaces: the team's C++ tifxyz reader (vc_reader) read all 1,848 surfaces of the downloads back point for point, none different. I did not open them in the VC3D window itself.
+Constraints for the spiral fit: foliation-pcl turns written surfaces into a vc_pointcollections file (relative_windings.json), the same kind as the team's hand-made one. The team's vc_object_ingest took the surfaces and collections with 0 problems, and the store's own detector linked 165,253 of 165,433 points (PHerc0139), 41,628 of 41,683 (Scroll 1 z 13824) and 38,544 of 38,609 (z 15232) to the surfaces.
+Neighbouring points of a collection have the right wrap difference in 91.6% of 54,280 pairs (PHerc0139 traces), 97.0% (z 13824, 4,686 pairs) and 99.0% (z 15232, 6,104 pairs), and 93.1% and 97.2% at the development heights.
+In the pre-registered CPU comparison on Scroll 1 z 8704 to 9088 (one seed, 6,000 steps per fit), adding foliation's constraints raised exact agreement on the hand-made segments from 57.62% to 63.25% on the 870,810 points both unspliced fits covered. On the 536,587 common points over 3 voxels from any verified patch, it rose from 51.34% to 57.11%. Relative steps rose from 69.71% to 75.00% (208 steps). Same-wrap steps fell from 93.86% to 91.56% (391 steps), and each fit's segment coverage fell from 97.29% to 96.10%. Splicing gave the same pattern. The unspliced score reproduced byte for byte. The repository gives the full scores and compares the different setups of turncount, vesuvius-wraps, windcon, curlwind and winding-ruler.
+
+Result 4: Scroll 1 against the published surfaces of turncount and sheetwalk
+Same rule as result 2, points of the hand-made segments on clear papyrus, one offset per segment. Share of covered points right / share of all points right:
+z 15232 (unseen): foliation 95.1% / 75.1%, sheetwalk 97.9% / 77.9%, turncount 94.3% / 68.8%.
+z 13824 (unseen): foliation 93.6% / 72.8%, sheetwalk 96.5% / 74.6%, turncount 93.9% / 67.5%.
+z 9984 (development): foliation 90.3% / 66.1%, sheetwalk 89.4% / 66.5%, turncount 72.4% / 43.2%.
+z 8320 (development): foliation 97.4% / 78.5%, sheetwalk 96.3% / 77.8%, turncount 88.4% / 64.0%.
+At both unseen heights of Scroll 1, sheetwalk's surfaces are better than foliation's.
+At the two development heights, where settings may be chosen, sheetwalk is not ahead (foliation 97.4% and 90.3% of covered points right, sheetwalk 96.3% and 89.4%). A point-by-point map there: foliation wrong and sheetwalk right at 2,218 and 3,510 clear-papyrus points, the reverse at 2,035 and 4,123; both wrong at 5,446 and 10,943, mostly with the same number from both. foliation's own errors are one-turn slips over part of a large piece near bridged cells, where sheetwalk errs about as often. One fix (drop cells whose turn number does not rise along the ray from the axis) was tried and rejected: at z 9984 covered points right fell from 90.3% to 90.1% and coverage from 73.2% to 64.5%. Why sheetwalk is ahead at the unseen heights remains unexplained.
+
+Result 5: confidence and smaller pieces
+Smaller pieces: each turn's largest piece holds 74% to 76% of the area at the development heights. Points on smaller pieces are right at 92.5% and 68.1%, against 97.4% and 90.5% on the largest. Dropping them would lose more right points than wrong ones, so they are kept and marked unverified in turns.json.
+Confidence: foliation-confidence turns method A's exact slip margin into a value per piece and per vertex (confidence.tif, turns.json, weights in relative_windings.json) without changing any wrap number; it re-solves and checks that the labels are identical. The raw margin did not predict accuracy at either development height (area under the curve 0.485 and 0.464 per vertex). The margin per ridge point was written down as the one candidate before the second height was run, and passed at both: 0.732 and 0.666 per vertex, 0.729 and 0.684 per piece. Its clearest use is to flag the weakest tenth (79.0% right against 90.3% overall at z 9984). It is a proved energy margin, not a probability. Tested once at the unseen height z 15232 with a rule written down beforehand: 0.859 per vertex, 0.861 per piece; the weakest tenth was right at 78.1% against 95.1% overall. The pre-registered z 13824 confidence score remains unrun. The local rebuild produced a different first-slab patch count, and the original work arrays were unavailable for the required label-identity check. Not tested on PHerc0139.
+
+Result 6: the team's ink prediction on the unseen-height surfaces
+Without a GPU, the team's published 3D ink prediction (at 9.6 µm, the frame of the surfaces) was sampled onto 19 turn pieces at z 13824 and z 15232. Inner turns 20, 30 and 40 (z 13824) and 30 (z 15232) show clearly letter-like Greek capitals, not mirrored. Turns 50 to 125 are unsure. The outer turns 136, 138 and 140 and turn 94 show nothing legible. This is not new text: the model was trained on this scroll. Nothing was chosen from the pictures, there is no control rendering, and letters say nothing about wrap numbers.
+
+What it does
+foliation takes a surface prediction (surface-m7) and the scroll axis and writes one connected, flattened surface per turn, as tifxyz. It addresses "Meshes: adding connectivity": false joins between wraps, holes and sheet switches. Every 8-voxel patch of the prediction gets an integer wrap number, and all numbers of a region are solved together by minimum cuts to a certified global optimum. Papyrus fibres from the team's fibre prediction join as extra nodes. It runs on 4 CPU cores with 16 GB of memory, without a GPU or training.
+
+What changed from 0.4.0
+One change to the numbering: the side of a patch facing outward is taken from the axis wherever the normal points clearly towards or away from it (windvote, turncount and HerculeX also sign normals from the axis). z 9984 went from 61.0% to 78.0% exact; z 8320, z 15232 and PHerc0139 are unchanged. New, changing no number: foliation-pcl (constraints) and foliation-confidence.
+
+Methods tried and dropped
+Eight further methods were tested at the development heights only, each on its own branch against the same baseline. None raised the score; the README lists each with its numbers.
+
+Limits
+Accuracy depends on the region (78% to 93% exact on the segments of Scroll 1). Numbers can slip by one in damaged stretches. Bridged parts are interpolation and are marked. 46 mm is the tallest region run.
+The whole-scroll PHerc0139 solve is unfinished. The archived solver-only log reports 0.5.0 peak memory of 5.37, 9.35 and 11.69 GB at 19, 25 and 30 slabs. For about 82 slabs, the log extrapolates 20 to 48 GB of solver memory for the 0.5.0 test box and about 75 GB of disk at test-1 density. The compact solver remains unmerged because its label identity checks were not independently verified.
+sheetwalk does better on Scroll 1 at the unseen heights, and pherc139-unrolled slightly better on PHerc0139.
+
+Reproducing
+The repository has the commands, every benchmark script (including the ones that score the surfaces of all four programs and the spiral-fit constraints), the score files, the tests, the protocol log with every result, good or bad, and the reports of the dropped methods on their branches.
