@@ -28,11 +28,24 @@ The ZIP files and their matching README files use the program name and version, 
 |---|---|---|---|---|
 | PHerc0139, z 3072 to 7936 (test 1, 46 mm) | 120 | 450 | 2,173 cm² | [67 MB](outputs/foliation-0.5.0-PHerc0139-z3072-7936.zip), [README](outputs/foliation-0.5.0-PHerc0139-z3072-7936.README.txt) |
 | Scroll 1, z 15232 to 16000 (unseen) | 151 | 339 | 818 cm² | [23 MB](outputs/foliation-0.5.0-PHercParis4-z15232-16000.zip), [README](outputs/foliation-0.5.0-PHercParis4-z15232-16000.README.txt) |
-| Scroll 1, z 13824 to 14592 (unseen; turn 94 above) | 148 | 337 | 952 cm² | [27 MB](outputs/foliation-0.5.0-PHercParis4-z13824-14592.zip), [README](outputs/foliation-0.5.0-PHercParis4-z13824-14592.README.txt) |
+| Scroll 1, z 13824 to 14592 (unseen; turn 94 above) | 148 | 337 | 952 cm² | [26 MB](outputs/foliation-0.5.0-PHercParis4-z13824-14592.zip), [README](outputs/foliation-0.5.0-PHercParis4-z13824-14592.README.txt) |
 | Scroll 1, z 9984 to 10752 (development) | 138 | 352 | 950 cm² | [27 MB](outputs/foliation-0.5.0-PHercParis4-z9984-10752.zip), [README](outputs/foliation-0.5.0-PHercParis4-z9984-10752.README.txt) |
 | Scroll 1, z 8320 to 9088 (development) | 144 | 370 | 893 cm² | [25 MB](outputs/foliation-0.5.0-PHercParis4-z8320-9088.zip), [README](outputs/foliation-0.5.0-PHercParis4-z8320-9088.README.txt) |
 
-All 1,848 surfaces load in the team's vc_reader with the same points as the raw files, and the team's vc_object_ingest takes each set with its constraints with 0 problems (Real use). The Scroll 1 sets are the ones scored in result 3. The current ZIPs contain the original exports. [Exact archive sizes and SHA-256 checksums](outputs/README.md#current-archive-checksums).
+All 1,848 surfaces load in the team's vc_reader with the same points as the raw files, and the team's vc_object_ingest takes each set with its constraints with 0 problems (Real use). The Scroll 1 sets are the ones scored in result 3. The five rebuilt ZIPs passed the native villa reader, ingest and point-link checks. Four include confidence and weighted constraints. The z 13824 archive retains the original geometry and winding export, with the smaller pieces flagged in `turns.json`. [Validation counts](outputs/README.md#validation-with-villa).
+
+<details>
+<summary>Exact archive sizes and SHA-256 checksums</summary>
+
+| Archive region | Bytes | SHA-256 |
+|---|---:|---|
+| PHerc0139-z3072-7936 | 67,253,494 | `fcc3aeb2b748e931d33a6c1b108b874ea838c47831181c029c85b71f428e5a0c` |
+| PHercParis4-z13824-14592 | 26,487,434 | `0950820fa6c79577ac41b47b68480c7bda1e722e305c53254d607ece988bcc7d` |
+| PHercParis4-z15232-16000 | 23,202,192 | `d1c435dd9c1fbb4aa635fbf7992b174687c9c9eb77f0895d2005134b026226b0` |
+| PHercParis4-z8320-9088 | 25,170,559 | `54abd546c56c699512353e6ff26e310c9e636c704284eda062df3a7173776545` |
+| PHercParis4-z9984-10752 | 26,834,767 | `8396792c23dde7ce6949837527be0969146c22e836a5f5357a594cfea2e55301` |
+
+</details>
 
 ## Results
 
@@ -372,7 +385,7 @@ grid, support, distortion = mesh.surface(sheets, 0)
 - **Accuracy depends on the region.** On Scroll 1, between 78% (z 9984) and 92% (z 8320) of the points of the hand-made segments get exactly the right number.
 - **Numbers can slip in damaged stretches**, and everything beyond a slip is off by one. At most one off is 96 to 99.3% on Scroll 1 and 99.2% on PHerc0139.
 - **Holes.** Bridged parts are interpolation; `support.tif` marks them. In 512³ windows, 54% of 5,244 sampled places where a traced sheet crosses a hole in the prediction were bridged by the right sheet within 3 voxels.
-- The whole-scroll PHerc0139 solve is unfinished. The tallest released region is 46 mm of 196 mm. The archived solver-only log reports 0.5.0 peak memory of 5.37, 9.35 and 11.69 GB at 19, 25 and 30 slabs. For about 82 slabs, that log extrapolates 20 to 48 GB of solver memory for the 0.5.0 test box and about 75 GB of disk at test-1 density. These are extrapolations. The compact solver remains unmerged because its label identity checks were not independently verified. [Archived memory log](https://github.com/saksham-loonker/SpiraFolia/blob/projA/dev/log_projA.md)
+- The whole-scroll PHerc0139 solve is unfinished. The tallest released region spans 46 mm of the scan's 196 mm height. The released 19-slab pipeline peaked at 7.7 GB, including work outside the joint solve. The archived Project A log gives the solver-only growth across three sizes and extrapolates memory and disk to the approximately 82-slab whole scroll. Independent verification of the compact solver is in progress. [Archived memory log](https://github.com/saksham-loonker/SpiraFolia/blob/projA/dev/log_projA.md).
 - It can only connect what the prediction shows; it does not look at the CT itself.
 - **Smaller pieces of a turn are unverified.** On the hand-made segments at z 8320 and 9984 they are right at 92.5% and 68.1% of their points, against 97.4% and 90.5% for the largest piece of each turn; `turns.json` marks them `unverified`.
 - **The confidence (`foliation-confidence`) is a proved margin of the energy, not a probability of being right.** The raw margin did not tell right points from wrong ones at the development heights; its density per ridge point does: area under the curve 0.67 to 0.73 at the development heights and 0.86 at z 15232, a height never used to choose anything (result 6).
@@ -490,4 +503,4 @@ Predictions, CT, traces, hand-made segments and points: [Vesuvius Challenge](htt
 
 ## Continuation status
 
-The four confidence archives on the handoff branch passed ZIP integrity checks. The published archives are the earlier release. Four candidate archives have been rebuilt. The z 13824 confidence rebuild stopped at the label-identity gate. The villa checks are in progress. After access was restored, the complete Windows suite passed with 107 tests passed and one skipped. Local fibre paths now resolve with the native path rules, and confidence cuts run serially on systems without fork. Version 0.5.0 stands.
+All five rebuilt ZIPs passed the villa tool checks. The z 13824 score remains unrun after the extraction mismatch. The full Windows first-party suite passed with 111 tests and one skip after the Project B merge. Version 0.5.0 stands.

@@ -8,12 +8,24 @@ To reproduce a run, follow the [installation instructions](../README.md#installa
 
 ## Current archive checksums
 
-The five ZIPs below contain the original surface and winding exports. The separate README files also describe the confidence format planned for the rebuilt archives. The current ZIPs have no confidence TIFFs.
+Four archives contain confidence TIFFs and weighted winding constraints. The z 13824 archive contains the original geometry and winding export, with smaller pieces flagged in turns.json. Its preregistered confidence score remains unrun.
 
 | Archive | Bytes | SHA-256 |
 |---|---:|---|
-| [foliation-0.5.0-PHerc0139-z3072-7936.zip](foliation-0.5.0-PHerc0139-z3072-7936.zip) | 66,570,597 | `80e20871ed66c392ba52d26b1e65e6a99e789c17b13ea06163c5cdf649d19447` |
-| [foliation-0.5.0-PHercParis4-z13824-14592.zip](foliation-0.5.0-PHercParis4-z13824-14592.zip) | 26,645,942 | `f8f7306cd883b5f0fb9872629960a8b2d57e0bb1ee261b75c15b9254ce79dda3` |
-| [foliation-0.5.0-PHercParis4-z15232-16000.zip](foliation-0.5.0-PHercParis4-z15232-16000.zip) | 22,998,420 | `bf911c0517c254ab3149f59d6233460d4a72a2adb429c285e4c798a02557851e` |
-| [foliation-0.5.0-PHercParis4-z8320-9088.zip](foliation-0.5.0-PHercParis4-z8320-9088.zip) | 24,936,278 | `cf04c58aea6201c5b539f0c808b2286efda9da8573a6fb4e6c6ff44ea802cb2d` |
-| [foliation-0.5.0-PHercParis4-z9984-10752.zip](foliation-0.5.0-PHercParis4-z9984-10752.zip) | 26,526,720 | `a145affd227848cf09d52903d71720d08d266831f33d1491554a419604ccea6d` |
+| [foliation-0.5.0-PHerc0139-z3072-7936.zip](foliation-0.5.0-PHerc0139-z3072-7936.zip) | 67,253,494 | `fcc3aeb2b748e931d33a6c1b108b874ea838c47831181c029c85b71f428e5a0c` |
+| [foliation-0.5.0-PHercParis4-z13824-14592.zip](foliation-0.5.0-PHercParis4-z13824-14592.zip) | 26,487,434 | `0950820fa6c79577ac41b47b68480c7bda1e722e305c53254d607ece988bcc7d` |
+| [foliation-0.5.0-PHercParis4-z15232-16000.zip](foliation-0.5.0-PHercParis4-z15232-16000.zip) | 23,202,192 | `d1c435dd9c1fbb4aa635fbf7992b174687c9c9eb77f0895d2005134b026226b0` |
+| [foliation-0.5.0-PHercParis4-z8320-9088.zip](foliation-0.5.0-PHercParis4-z8320-9088.zip) | 25,170,559 | `54abd546c56c699512353e6ff26e310c9e636c704284eda062df3a7173776545` |
+| [foliation-0.5.0-PHercParis4-z9984-10752.zip](foliation-0.5.0-PHercParis4-z9984-10752.zip) | 26,834,767 | `8396792c23dde7ce6949837527be0969146c22e836a5f5357a594cfea2e55301` |
+
+## Validation with villa
+
+The native vc_reader reader from villa 9adb258 agreed with the raw TIFF coordinates and validity masks on all 1,848 pieces. vc_object_ingest reported zero problems for both inputs in every archive. The linking detector creates at most one edge per point.
+
+| Archive region | Pieces | Confidence TIFFs | Linked points | Total points |
+|---|---:|---:|---:|---:|
+| PHerc0139-z3072-7936 | 450 | 450 | 165,253 | 165,433 |
+| PHercParis4-z13824-14592 | 337 | 0 | 41,628 | 41,683 |
+| PHercParis4-z15232-16000 | 339 | 339 | 38,544 | 38,609 |
+| PHercParis4-z8320-9088 | 370 | 370 | 39,795 | 39,878 |
+| PHercParis4-z9984-10752 | 352 | 352 | 36,320 | 36,441 |
