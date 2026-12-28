@@ -375,7 +375,7 @@ grid, support, distortion = mesh.surface(sheets, 0)
 - **Not a full scroll yet.** 46 mm of PHerc0139 is the tallest region run so far. The whole scroll is about 196 mm (82 slabs of 256 slices). I expect its joint solve not to fit in 16 GB of memory, since 19 slabs already peak at 7.7 GB, but I have not tried it.
 - It can only connect what the prediction shows; it does not look at the CT itself.
 - **Smaller pieces of a turn are unverified.** On the hand-made segments at z 8320 and 9984 they are right at 92.5% and 68.1% of their points, against 97.4% and 90.5% for the largest piece of each turn; `turns.json` marks them `unverified`.
-- **The confidence (`foliation-confidence`) is a proved margin of the energy, not a probability of being right.** The raw margin did not tell right points from wrong ones at the development heights; its density per ridge point does, modestly (result 6).
+- **The confidence (`foliation-confidence`) is a proved margin of the energy, not a probability of being right.** The raw margin did not tell right points from wrong ones at the development heights; its density per ridge point does: area under the curve 0.67 to 0.73 at the development heights and 0.86 at z 15232, a height never used to choose anything (result 6).
 
 ## Reproduce
 
