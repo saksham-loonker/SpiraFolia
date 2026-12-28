@@ -136,3 +136,21 @@ slices (turncount's point; `config.py:509`, `:634`); points closer than 16 voxel
 (`config.py:556`, `spiral_helpers.py`), and our neighbouring wraps are often about that close. The team's own generation 19 used 6, 387
 and 5 instead (`FIT_NOTES.md`). And winding-ruler's and windcon's findings say that next to verified patches, more constraints add
 little or hurt: the fair test is the one with patches in, which is what section 4 runs.
+
+
+## 4. Pre-registered CPU fit comparison
+
+Both fits used Scroll 1 z [8704, 9088), seed 1, 6,000 steps and the same verified patches. The two stores differ by the foliation point collections. Relative-winding and unattached-radius weights were fixed at 5 and 2 before scoring. The reference point collections were held out of both inputs. The archived fit manifests agree on the 1,909 candidate patches, whose geometry was retrieved from the published S3 revision. The fit materialized 1,587 patches in the window. The unspliced comparison is primary.
+
+| Score | Unspliced base | Unspliced + constraints | Spliced base | Spliced + constraints |
+|---|---:|---:|---:|---:|
+| Hand-made segments, exact on common coverage | 57.62% | 63.25% | 58.29% | 64.00% |
+| Hand-made segments, within one on common coverage | 90.19% | 93.94% | 90.22% | 93.97% |
+| Hand-made segments, exact on common coverage over 3 voxels from patches | 51.34% | 57.11% | 51.63% | 57.54% |
+| Hand-made segments, each fit's own coverage | 97.29% | 96.10% | 97.29% | 96.11% |
+| Hand-placed relative steps, common coverage (208 steps) | 69.71% | 75.00% | 73.56% | 75.48% |
+| Hand-placed same-wrap steps, common coverage (391 unspliced, 393 spliced) | 93.86% | 91.56% | 94.15% | 92.37% |
+
+The unspliced common segment comparison has 870,810 points, including 536,587 over 3 voxels from verified patches. With splicing, the counts are 870,876 and 536,346. Exact agreement improves on the common segment points, including away from the patches. Relative-step accuracy also rises. Same-wrap accuracy and overall segment coverage fall. The unspliced rerun reproduced the score JSON byte for byte. The fit comparison is from one seed and one short development-region window. [Unspliced scores](../bench/spiralfit_z8704_unspliced.json) and [spliced scores](../bench/spiralfit_z8704_spliced.json).
+
+Turncount and vesuvius-wraps reported better relative pair scores with their own evidence. Windcon reported gains in some input configurations and losses in others. Curlwind's dense gradient-magnitude baseline had the lowest mean winding error in its 30,000-step test. Winding-ruler reported losses from three automatic generators. The settings, regions and measures in section 3 differ from this test, so the reported numbers do not establish a ranking across methods.

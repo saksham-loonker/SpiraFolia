@@ -42,7 +42,11 @@ The constraints: of 6,104 neighbouring pairs on the segments, 99.0% have the rig
 Smaller pieces of a turn are not always on the same wrap as the largest piece. They are marked "unverified" in turns.json.
 Confidence (README result 6): on the hand-made segments of Scroll 1 at z 8320 and z 9984, points with higher
 confidence were more often right (area under the curve 0.73 and 0.67 per vertex); its clearest use is to flag the
-weakest tenth. Not tested at any other height or on PHerc0139.
+weakest tenth. At the pre-registered unseen height z 15232, the AUC was 0.859 per vertex and 0.861 per
+piece. The weakest tenth of vertices was 78.1% correct, compared with 95.1% overall. The pre-registered
+z 13824 confidence score has yet to be run. Confidence has not been scored on PHerc0139.
+The current download ZIP contains the original surfaces and winding export. The confidence fields
+described here are for the planned rebuilt archive.
 
 Checked with the team's tools
 All 339 surfaces load in vc_reader (villa) with the same points as the raw files. vc_object_ingest took the surfaces and
