@@ -13,7 +13,8 @@ PHerc0139, the y/x box of test 1, joint solve alone in its own process (4 cores,
 | 30 (z 3072 to 10752) | 5,778,228 | 35,583,431 | 11.69 GB, 2757 s | 4.63 GB, 2277 s | identical |
 
 Memory follows the number of relations, not the number of slabs: about 0.13 GB per million (0.5.0: 0.30). Slabs differ widely;
-single slabs between z 7936 and 9216 give three to five times the relations of slabs lower down.
+the three
+slabs looked at alone between z 7936 and 9216 give two to six times the relations of three slabs lower down.
 
 Two things said earlier here were wrong. The 7.7 GB of test 1 was the memory of computing relations, not of the joint solve.
 And the box of test 1 is not the whole cross-section: it holds 74% of the papyrus at those heights.
