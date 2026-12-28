@@ -120,3 +120,44 @@ Slabs 19 to 24 hold more patches (+35%) and, more important, group far less well
 itself), so 6 more slabs doubled the joint problem (14.9 to 28.4 million relations). Memory does not grow linearly with the
 number of slabs; it grows with the number of merged relations, which depends on how disordered the scroll is at that height.
 Any extrapolation "per slab" from test 1 alone would be far too low.
+
+## 2026-12-28 03:11-04:51  30 slabs (z 3072..10752)
+
+Slabs 25..29 extracted (about 110 s each), relations of 24..29 (60 to 80 s, peak 7.1 to 9.0 GB each), then both solves
+(dev/projA/part.sh 30), one after the other under the shared lock.
+
+| code | peak | solve time | certified | layers |
+|---|---|---|---|---|
+| 0.5.0 | 11.687 GB | 2757.4 s | yes | reference |
+| compact | 4.633 GB | 2276.9 s | yes | all 240 arrays identical |
+
+5,778,228 groups, 35,583,431 relations.
+
+## The three points, and what they say about 82 slabs
+
+| slabs | groups | relations | 0.5.0 peak | compact peak |
+|---|---|---|---|---|
+| 19 | 2,384,931 | 14,901,213 | 5.368 GB | 2.063 GB |
+| 25 | 4,619,540 | 28,388,163 | 9.348 GB | 3.828 GB |
+| 30 | 5,778,228 | 35,583,431 | 11.687 GB | 4.633 GB |
+
+Against slabs the growth is not linear (compact: +0.29 GB a slab from 19 to 25, +0.16 from 25 to 30). Against merged relations it
+is close to linear (least squares over the three points, residuals under 0.1 GB):
+compact peak = 0.22 + 0.125 GB per million relations; 0.5.0 peak = 0.80 + 0.304 GB per million.
+
+EXTRAPOLATION, not a measurement, to 82 slabs. The number of relations of the other 52+ slabs is unknown, so three rates:
+
+| relations a slab, as in | relations at 82 slabs | compact, test box | compact, box x1.34 to x1.49 (whole cross-section) | 0.5.0, test box |
+|---|---|---|---|---|
+| test 1 (0.78 M) | 64 M | 8 GB | 11 to 12 GB | 20 GB |
+| the 30-slab mean (1.19 M) | 97 M | 12 GB | 17 to 18 GB | 30 GB |
+| slabs 19 to 29 (1.88 M) | 154 M | 20 GB | 26 to 29 GB | 48 GB |
+
+So on 15 GB the compact solve would take the whole height of the test box only if the rest is on average no worse than the 30
+slabs measured, and the whole cross-section of the whole scroll only if it is about as ordered as test 1. Neither is shown.
+Also not measured here: relations of a wider box, the surface and writing stages at 82 slabs, and the run time.
+
+Disk: at test-1 density a slab takes about 0.38 GB of patches, 0.34 GB of relations and 0.2 GB of surfaces, about 75 GB for 82
+slabs; this machine has about 10 GB free. Relations compressed at zlib level 1 are about half the size (0.15 to 0.17 GB a slab).
+
+The whole-scroll solve is therefore unfinished. What is finished is the compact solve: same labels, 2.5 times less memory.
