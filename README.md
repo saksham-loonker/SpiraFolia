@@ -4,7 +4,7 @@
 
 The minimum-cut solver certifies the optimum of the wrap-numbering objective. Geometric accuracy is measured separately against reference traces and hand-labelled points. The [results](#results) include comparisons with turncount and sheetwalk. See [related work](#related-work-and-what-is-new-here) for the methods behind each approach.
 
-[Installation](#installation) · [Usage](#use) · [Surface downloads](#downloads) · [Reproduction](#reproduce) · [Limitations](#limits)
+[Installation](#installation) · [Usage](#use) · [Surface downloads](#downloads) · [Results](#results) · [Reproduction](#reproduce) · [Limitations](#limits) · [Related work](#related-work-and-what-is-new-here)]
 
 ![Turn 94 of Scroll 1, unrolled](docs/paris4_turn94.jpg)
 
